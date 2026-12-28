@@ -341,6 +341,15 @@ html[data-mode="light"] body {
   color: #0f172a !important;
 }
 
+/* Crisp native-like touch response (removes tap highlight flash & 300ms delay) */
+a,
+button,
+summary,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* Focus visibility for keyboard navigation */
 :focus-visible {
   outline: 2px solid var(--primary);
@@ -519,9 +528,11 @@ html[data-mode="light"] .liquid-shape.shape-5 {
   z-index: 2;
 }
 
-.glass-panel:hover {
-  border-color: rgba(var(--primary-rgb), 0.4);
-  box-shadow: var(--glass-shadow-hover), var(--glass-inset);
+@media (hover: hover) and (pointer: fine) {
+  .glass-panel:hover {
+    border-color: rgba(var(--primary-rgb), 0.4);
+    box-shadow: var(--glass-shadow-hover), var(--glass-inset);
+  }
 }
 
 /* Desktop-only mouse-following glass reflection */
@@ -715,7 +726,7 @@ html[data-mode="light"] .navbar-glass-scrolled {
   color: var(--text-secondary);
   font-size: var(--text-xs);
   font-weight: 500;
-  transition: all var(--duration-fast) var(--ease-glass);
+  transition: transform var(--duration-fast) var(--ease-glass), background-color var(--duration-fast) ease, border-color var(--duration-fast) ease, color var(--duration-fast) ease;
 }
 @media (min-width: 768px) and (pointer: fine) {
   .lg-chip {
@@ -951,7 +962,7 @@ html[data-mode="light"] .border-white\/15 { border-color: rgba(15, 23, 42, 0.12)
   border-radius: 1.25rem;
   padding: 1px;
   background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.4), rgba(var(--secondary-rgb), 0.35));
-  transition: all var(--duration-base) ease;
+  transition: border-color var(--duration-base) ease, box-shadow var(--duration-base) ease;
 }
 .gradient-border-card > * {
   border-radius: calc(1.25rem - 1px);
