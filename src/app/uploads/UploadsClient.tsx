@@ -67,16 +67,14 @@ export default function UploadsClient({ uploads }: Props) {
         {PLATFORM_FILTERS.map((f) => (
           <button
             key={f.label}
+            type="button"
+            data-active={activeFilter === f.label}
             onClick={() => {
               sfx.playClick();
               setActiveFilter(f.label);
             }}
             onMouseEnter={() => sfx.playHover()}
-            className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-mono font-bold tracking-wider transition-all duration-300 cursor-pointer border ${
-              activeFilter === f.label
-                ? 'bg-gradient-to-r from-primary to-secondary text-white border-transparent shadow-[0_0_15px_rgba(255,0,127,0.35)]'
-                : 'bg-white/5 border-white/5 text-gray-400 hover:text-white hover:bg-white/10'
-            }`}
+            className="lg-chip !min-h-[40px] !px-4 cursor-pointer font-mono font-bold tracking-wider"
           >
             {f.icon} {f.label.toUpperCase()}
           </button>
@@ -108,7 +106,7 @@ export default function UploadsClient({ uploads }: Props) {
                 transition={{ duration: 0.35, delay: idx * 0.04 }}
                 className="masonry-item"
               >
-                <TiltCard className={`flex flex-col bg-[#0b0814]/40 border p-5 rounded-2xl transition-all duration-300 ${getPlatformBorder(post.source)}`}>
+                <TiltCard className={`flex flex-col border p-5 rounded-2xl transition-all duration-300 ${getPlatformBorder(post.source)}`}>
                   {/* Thumbnail */}
                   <div className="relative w-full rounded-xl overflow-hidden mb-5 bg-slate-900 border border-white/5 group">
                     <div className={`aspect-video`}>

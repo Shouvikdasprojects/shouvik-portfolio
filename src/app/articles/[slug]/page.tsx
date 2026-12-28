@@ -119,11 +119,7 @@ export default async function ArticlePage({ params }: PageProps) {
       />
 
       <article className="min-h-screen pt-32 pb-24 relative overflow-hidden bg-transparent">
-        {/* Glow ambient panels */}
-        <div className="ambient-glow -top-48 -left-48 bg-primary/10 pointer-events-none" />
-        <div className="ambient-glow top-1/2 -right-48 bg-secondary/10 pointer-events-none" />
-
-        <div className="max-w-5xl mx-auto px-6 relative z-10">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
           
           {/* Back button */}
           <Link 
@@ -196,7 +192,7 @@ export default async function ArticlePage({ params }: PageProps) {
               <ArticleSharePanel slug={article.slug} title={article.title} />
 
               {/* Dynamic Article HTML Content */}
-              <div className="bg-[#0b0814]/70 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl">
+              <div className="glass-panel rounded-3xl p-6 sm:p-10">
                 <div 
                   className="prose prose-invert max-w-none text-gray-200 leading-relaxed
                     prose-h2:text-2xl prose-h2:font-black prose-h2:text-white prose-h2:mt-8 prose-h2:mb-4 prose-h2:border-b prose-h2:border-white/10 prose-h2:pb-2
@@ -213,7 +209,7 @@ export default async function ArticlePage({ params }: PageProps) {
               <ArticleReactions slug={article.slug} />
 
               {/* Author Bio Box */}
-              <div className="rounded-3xl bg-gradient-to-br from-[#0c0818] to-[#140b25] border border-white/10 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-6 shadow-xl">
+              <div className="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-6">
                 <div className="w-16 h-16 rounded-2xl overflow-hidden border-2 border-primary/40 bg-slate-900 shrink-0">
                   <SafeImage
                     src="/assets/shouvik.jpg"

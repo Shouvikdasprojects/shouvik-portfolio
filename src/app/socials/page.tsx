@@ -66,22 +66,18 @@ export default async function SocialsPage() {
       <Navbar />
 
       <section className="relative min-h-screen pt-32 pb-24 overflow-hidden bg-transparent">
-        {/* Colorful ambient background blobs */}
-        <div className="ambient-glow -top-48 -left-48 bg-primary/15 pointer-events-none" />
-        <div className="ambient-glow top-1/2 -right-48 bg-secondary/10 pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
           
           {/* Header */}
           <div className="flex flex-col items-center text-center mb-16 gap-3">
-            <span className="text-xs font-bold text-primary font-mono tracking-widest uppercase animate-pulse">
-              LET'S STAY CONNECTED
+            <span className="text-xs font-bold text-cyan-300 font-mono tracking-widest uppercase">
+              LET&rsquo;S STAY CONNECTED
             </span>
             <h1 className="text-4xl md:text-5xl font-black text-white leading-tight">
               My Official <span className="gradient-text-primary">Social Channels</span>
             </h1>
-            <p className="text-gray-400 text-sm md:text-base max-w-2xl mt-2 leading-relaxed">
-              Find and follow my personal travel vlogging, digital anime edits, creative portfolios, and tech chronicles across all platforms.
+            <p className="text-slate-300 text-sm md:text-base max-w-2xl mt-2 leading-relaxed">
+              Find and follow my personal travel vlogging, digital anime edits, open-source builds, and tech channels across all platforms.
             </p>
             
             {/* HeyLink Direct Button */}
@@ -89,12 +85,12 @@ export default async function SocialsPage() {
               href={personalInfo.heylink}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 px-6 py-2.5 rounded-full bg-gradient-to-r from-primary to-secondary text-white font-bold text-xs tracking-wider flex items-center gap-1.5 shadow-[0_0_20px_rgba(255,0,127,0.45)] cursor-pointer hover:shadow-[0_0_30px_rgba(255,0,127,0.7)] transition-all"
+              className="lg-btn-primary mt-4 text-xs"
             >
-              EXPLORE MY LINKTREE (HEYLINK) <Link2 size={14} />
+              Explore My HeyLink <Link2 size={14} />
             </a>
 
-            <div className="w-20 h-[3px] bg-gradient-to-r from-primary to-secondary rounded-full mt-6" />
+            <div className="w-20 h-[3px] bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full mt-6" />
           </div>
 
           {/* Social Platform Divisions */}
@@ -108,7 +104,7 @@ export default async function SocialsPage() {
               
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
                 {filteredYoutube.map((channel) => (
-                  <GlassCard key={channel.name} className="flex flex-col bg-[#0b0814]/40 border-white/5 relative group hover:scale-[1.02] transition-all p-4 rounded-2xl">
+                  <GlassCard key={channel.name} className="relative group hover:-translate-y-1 transition-all !p-4 rounded-2xl">
                     {/* Platform Badge */}
                     <div className="absolute top-3 right-3 bg-red-600/90 text-white text-[8px] font-bold font-mono px-2 py-0.5 rounded uppercase tracking-wider shadow-md">
                       YouTube
@@ -162,7 +158,7 @@ export default async function SocialsPage() {
                   const isYouTube = social.type === 'YouTube';
 
                   return (
-                    <GlassCard key={social.name} className="flex flex-col bg-[#0b0814]/40 border-white/5 p-6 hover:scale-[1.01] transition-transform relative group rounded-2xl">
+                    <GlassCard key={social.name} className="p-6 hover:-translate-y-1 transition-transform relative group rounded-2xl">
                       
                       {/* Platform Logo Badge */}
                       <div className="absolute top-4 right-4 text-white text-[8px] font-bold font-mono px-2 py-0.5 rounded uppercase tracking-wider shadow-md">

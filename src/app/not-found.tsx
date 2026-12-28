@@ -48,34 +48,20 @@ export default function NotFound() {
     <>
       <Navbar />
 
-      <main className="relative min-h-screen pt-28 pb-20 flex flex-col items-center justify-center overflow-hidden bg-transparent px-6">
-        {/* Ambient background glows */}
-        <div className="ambient-glow -top-48 -left-48 bg-primary/20 pointer-events-none" />
-        <div className="ambient-glow bottom-0 -right-48 bg-secondary/15 pointer-events-none" />
-        <div className="ambient-glow top-1/2 left-1/3 bg-cyan-500/10 pointer-events-none" />
-
-        {/* Floating animated radar pulses */}
-        <div className="absolute top-1/4 left-1/5 w-2 h-2 rounded-full bg-primary/70 animate-ping" style={{ animationDuration: '2.5s' }} />
-        <div className="absolute top-2/3 right-1/4 w-2 h-2 rounded-full bg-secondary/70 animate-ping" style={{ animationDuration: '3s', animationDelay: '1s' }} />
-        <div className="absolute bottom-1/4 left-1/3 w-1.5 h-1.5 rounded-full bg-cyan-400/70 animate-ping" style={{ animationDuration: '2s', animationDelay: '0.5s' }} />
-
+      <main className="relative min-h-screen pt-28 pb-20 flex flex-col items-center justify-center overflow-hidden bg-transparent px-4 sm:px-6">
         <div className="relative z-10 text-center flex flex-col items-center gap-6 max-w-2xl">
           
-          {/* Big Glitching 404 Headline */}
+          {/* Big 404 Headline */}
           <div className="relative">
-            <span className="text-[9rem] sm:text-[14rem] md:text-[16rem] font-black leading-none select-none tracking-tighter gradient-text-primary filter drop-shadow-[0_0_80px_rgba(255,0,127,0.35)] block">
+            <span className="text-[8rem] sm:text-[12rem] md:text-[14rem] font-black leading-none select-none tracking-tighter gradient-text-primary block">
               404
             </span>
-            {/* Hologram scan line */}
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div className="w-full h-[2px] bg-gradient-to-r from-transparent via-primary/60 to-transparent animate-pulse" />
-            </div>
           </div>
 
           {/* Alert Status Pill */}
-          <div className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-mono font-bold uppercase tracking-widest animate-pulse">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 text-xs font-mono font-bold uppercase tracking-widest">
             <AlertTriangle size={13} />
-            <span>SECTOR COORDINATES UNRESOLVED</span>
+            <span>Page Not Found</span>
           </div>
 
           {/* Heading & Context */}
@@ -123,35 +109,20 @@ export default function NotFound() {
 
           {/* Quick Action Navigation Grid */}
           <div className="flex flex-wrap gap-3 justify-center pt-2">
-            <Link
-              href="/"
-              onClick={() => sfx.playClick()}
-              className="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-white font-bold text-xs tracking-wider transition-all flex items-center gap-1.5 shadow-[0_0_18px_rgba(255,0,127,0.35)] cursor-pointer"
-            >
-              <Home size={13} /> Return Home
+            <Link href="/" onClick={() => sfx.playClick()} className="lg-btn-primary text-xs">
+              <Home size={14} /> Return Home
             </Link>
 
-            <Link
-              href="/projects"
-              onClick={() => sfx.playClick()}
-              className="px-5 py-2.5 rounded-xl border border-white/10 hover:border-primary/40 bg-white/5 hover:bg-primary/10 text-white font-bold text-xs tracking-wider transition-all flex items-center gap-1.5 cursor-pointer"
-            >
-              <Layers size={13} className="text-secondary" /> Explore Projects
+            <Link href="/projects" onClick={() => sfx.playClick()} className="lg-btn-glass text-xs">
+              <Layers size={14} className="text-cyan-300" /> Explore Projects
             </Link>
 
-            <Link
-              href="/articles"
-              onClick={() => sfx.playClick()}
-              className="px-5 py-2.5 rounded-xl border border-white/10 hover:border-primary/40 bg-white/5 hover:bg-primary/10 text-white font-bold text-xs tracking-wider transition-all flex items-center gap-1.5 cursor-pointer"
-            >
-              <Compass size={13} className="text-cyan-400" /> Read Discoveries
+            <Link href="/articles" onClick={() => sfx.playClick()} className="lg-btn-glass text-xs">
+              <Compass size={14} className="text-emerald-300" /> Read Articles
             </Link>
 
-            <button
-              onClick={openAIChat}
-              className="px-5 py-2.5 rounded-xl border border-primary/30 hover:border-primary bg-primary/10 hover:bg-primary/20 text-white font-bold text-xs tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-[0_0_12px_rgba(255,0,127,0.2)]"
-            >
-              <Bot size={13} className="text-primary" /> Ask AI
+            <button type="button" onClick={openAIChat} className="lg-btn-glass text-xs">
+              <Bot size={14} className="text-cyan-300" /> Ask AI
             </button>
           </div>
 

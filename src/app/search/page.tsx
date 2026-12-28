@@ -28,10 +28,6 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
       <Navbar />
       
       <section className="relative min-h-screen pt-32 pb-24 overflow-hidden bg-transparent">
-        {/* Glow ambient background assets */}
-        <div className="ambient-glow -top-48 -left-48 bg-primary/15" />
-        <div className="ambient-glow top-1/2 -right-48 bg-secondary/10" />
-
         <SearchResults 
           articles={articles} 
           projects={projectsList}

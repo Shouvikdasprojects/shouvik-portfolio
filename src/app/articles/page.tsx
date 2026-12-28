@@ -44,14 +44,10 @@ export default async function ArticlesIndexPage() {
       />
 
       {/* PREMIUM MAGAZINE HERO HEADER */}
-      <section className="relative pt-28 pb-0 overflow-hidden">
-        {/* Ambient glows */}
-        <div className="ambient-glow -top-40 -left-40 bg-primary/15" />
-        <div className="ambient-glow top-1/3 -right-40 bg-secondary/10" />
-
+      <section className="relative pt-32 pb-0 overflow-hidden">
         {/* Magazine-style header */}
-        <div className="relative z-10 max-w-7xl mx-auto px-6">
-          <div className="relative rounded-3xl overflow-hidden border border-white/6 bg-gradient-to-br from-[#0e0820]/90 via-[#090514]/90 to-[#06030f]/90 backdrop-blur-xl p-10 md:p-16">
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="glass-panel relative rounded-3xl overflow-hidden p-8 sm:p-12 md:p-14">
             
             {/* Background decorative glow ring */}
             <div className="absolute -top-32 -right-32 w-80 h-80 bg-primary/10 rounded-full blur-[80px] pointer-events-none" />
