@@ -18,8 +18,8 @@ export type AccentTheme =
   | 'cobalt-night';
 
 const THEMES: { id: AccentTheme; name: string; color: string; color2: string; desc: string }[] = [
-  { id: 'cyber-cyan', name: 'Liquid Emerald', color: '#06b6d4', color2: '#10b981', desc: 'Cyan → Emerald (Default)' },
-  { id: 'obsidian-black', name: 'Obsidian Black', color: '#09090b', color2: '#52525b', desc: 'Pure monochrome dark' },
+  { id: 'obsidian-black', name: 'Obsidian Black', color: '#09090b', color2: '#52525b', desc: 'Pure monochrome dark (Default)' },
+  { id: 'cyber-cyan', name: 'Liquid Emerald', color: '#06b6d4', color2: '#10b981', desc: 'Cyan → Emerald glass' },
   { id: 'midnight-slate', name: 'Midnight Slate', color: '#1e293b', color2: '#64748b', desc: 'Deep graphite steel' },
   { id: 'silver-frost', name: 'Silver Frost', color: '#cbd5e1', color2: '#64748b', desc: 'Minimal platinum glass' },
   { id: 'cobalt-night', name: 'Cobalt Night', color: '#2563eb', color2: '#06b6d4', desc: 'Deep royal blue' },
@@ -33,7 +33,7 @@ const THEMES: { id: AccentTheme; name: string; color: string; color2: string; de
 ];
 
 export default function ThemeAccentSwitcher({ direction = 'down' }: { direction?: 'down' | 'up' }) {
-  const [currentTheme, setCurrentTheme] = useState<AccentTheme>('cyber-cyan');
+  const [currentTheme, setCurrentTheme] = useState<AccentTheme>('obsidian-black');
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
@@ -43,7 +43,7 @@ export default function ThemeAccentSwitcher({ direction = 'down' }: { direction?
         setCurrentTheme(saved);
         document.documentElement.setAttribute('data-theme', saved);
       } else {
-        document.documentElement.setAttribute('data-theme', 'cyber-cyan');
+        document.documentElement.setAttribute('data-theme', 'obsidian-black');
       }
     } catch {}
   }, []);
