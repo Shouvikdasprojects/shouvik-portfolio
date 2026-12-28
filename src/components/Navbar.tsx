@@ -45,13 +45,34 @@ export default function Navbar() {
 
   return (
     <>
+      {/* Hidden SVG displacement filter scoped strictly to the Navbar pill (Chromium progressive enhancement) */}
+      <svg className="fixed w-0 h-0 pointer-events-none" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="liquid-navbar-refract" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.012 0.045"
+              numOctaves="2"
+              seed="7"
+              result="noise"
+            />
+            <feGaussianBlur in="noise" stdDeviation="2.2" result="softNoise" />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="softNoise"
+              scale="6"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </defs>
+      </svg>
+
       <header className="fixed top-0 inset-x-0 z-50 transition-all duration-300">
         <div className={`max-w-6xl mx-auto px-4 sm:px-6 transition-all duration-300 ${scrolled ? 'pt-3' : 'pt-5'}`}>
           <nav
-            className={`flex items-center justify-between px-4 sm:px-5 py-2.5 rounded-full transition-all duration-300 ${
-              scrolled
-                ? 'bg-[#07111f]/80 backdrop-blur-2xl border border-white/14 shadow-[0_14px_40px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.16)]'
-                : 'bg-[#07111f]/55 backdrop-blur-xl border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
+            className={`navbar-glass flex items-center justify-between px-4 sm:px-5 py-2.5 rounded-full transition-all duration-300 ${
+              scrolled ? 'navbar-glass-scrolled' : ''
             }`}
           >
             {/* Brand */}
@@ -139,7 +160,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-x-4 top-20 z-50 lg:hidden rounded-3xl bg-[#07111f]/92 backdrop-blur-2xl border border-white/15 p-4 shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
+            className="fixed inset-x-4 top-20 z-50 lg:hidden rounded-3xl glass-panel p-4 shadow-[0_24px_60px_rgba(0,0,0,0.5)]"
           >
             <div className="grid gap-1">
               {navLinks.map((link) => {

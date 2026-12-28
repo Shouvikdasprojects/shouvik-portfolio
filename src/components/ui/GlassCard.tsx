@@ -1,4 +1,6 @@
-import { ReactNode } from 'react';
+'use client';
+
+import { ReactNode, useCallback, useRef } from 'react';
 
 interface GlassCardProps {
   children: ReactNode;
@@ -6,23 +8,28 @@ interface GlassCardProps {
   hoverGlow?: boolean;
 }
 
-export default function GlassCard({ 
-  children, 
-  className = '', 
-  hoverGlow = true 
+export default function GlassCard({
+  children,
+  className = '',
+  hoverGlow = true,
 }: GlassCardProps) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  const handlePointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    if (!hoverGlow || e.pointerType !== 'mouse' || !ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    ref.current.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    ref.current.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  }, [hoverGlow]);
+
   return (
     <div
-      className={`glass-panel p-6 overflow-hidden relative group ${
-        hoverGlow ? 'card-hover-glow' : ''
+      ref={ref}
+      onPointerMove={handlePointerMove}
+      className={`glass-panel relative overflow-hidden p-6 ${
+        hoverGlow ? 'glass-specular' : ''
       } ${className}`}
     >
-      {/* Liquid glass specular top-edge sheen */}
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent pointer-events-none" />
-      {/* Liquid sweep reflection on hover */}
-      <div className="absolute -inset-x-24 -top-24 h-48 rotate-12 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 group-hover:translate-x-24 transition-all duration-700 pointer-events-none" />
-      {/* Dynamic refractive border highlight */}
-      <div className="absolute inset-0 border border-transparent group-hover:border-primary/35 rounded-[inherit] pointer-events-none transition-all duration-500" />
       <div className="relative z-10">{children}</div>
     </div>
   );

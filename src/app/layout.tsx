@@ -79,6 +79,7 @@ export const metadata: Metadata = {
 };
 
 import ScrollProgress from '@/components/ScrollProgress';
+import LiquidBackground from '@/components/ui/LiquidBackground';
 import AIAssistant from '@/components/AIAssistant';
 import BookingModal from '@/components/BookingModal';
 
@@ -182,12 +183,8 @@ export default function RootLayout({
         {/* Global scroll progress bar */}
         <ScrollProgress />
 
-        {/* Pure CSS Raindrop Liquid Glass backdrop (no WebGL lag) */}
-        <div className="liquid-backdrop" aria-hidden="true">
-          <span className="liquid-orb orb-a" />
-          <span className="liquid-orb orb-b" />
-          <span className="liquid-orb orb-c" />
-        </div>
+        {/* Pure CSS Liquid Glass shifting gradient shapes (no WebGL) */}
+        <LiquidBackground />
 
         {/* Intercepts and silences third-party deprecations */}
         <ConsoleGuard />

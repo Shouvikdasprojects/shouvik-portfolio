@@ -15,13 +15,13 @@ export type AccentTheme =
 
 const THEMES: { id: AccentTheme; name: string; color: string; color2: string; desc: string }[] = [
   { id: 'cyber-cyan', name: 'Liquid Emerald', color: '#06b6d4', color2: '#10b981', desc: 'Cyan → Emerald (Default)' },
-  { id: 'matrix-emerald', name: 'Mint Glass', color: '#10b981', color2: '#34d399', desc: 'Calm emerald mist' },
+  { id: 'matrix-emerald', name: 'Mint Glass', color: '#00e676', color2: '#10b981', desc: 'Fresh emerald mist' },
   { id: 'ice-arctic', name: 'Arctic Ice', color: '#38bdf8', color2: '#818cf8', desc: 'Frosted sky blue' },
   { id: 'hyper-violet', name: 'Violet Mist', color: '#a855f7', color2: '#ec4899', desc: 'Soft violet glow' },
   { id: 'neon-pink', name: 'Sakura Rose', color: '#ff007f', color2: '#8b5cf6', desc: 'Rose quartz accent' },
   { id: 'sunset-gold', name: 'Solar Amber', color: '#f59e0b', color2: '#f97316', desc: 'Warm amber glass' },
-  { id: 'crimson-red', name: 'Crimson Glow', color: '#f43f5e', color2: '#e11d48', desc: 'Ruby red accent' },
-  { id: 'toxic-lime', name: 'Lime Pulse', color: '#84cc16', color2: '#10b981', desc: 'Fresh citrus tint' },
+  { id: 'crimson-red', name: 'Crimson Glow', color: '#ff003c', color2: '#e11d48', desc: 'Ruby red accent' },
+  { id: 'toxic-lime', name: 'Lime Pulse', color: '#ccff00', color2: '#84cc16', desc: 'Fresh citrus tint' },
 ];
 
 export default function ThemeAccentSwitcher() {
