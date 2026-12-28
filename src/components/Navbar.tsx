@@ -109,11 +109,16 @@ export default function Navbar() {
             {/* Brand */}
             <Link
               href="/"
-              className="flex items-center gap-2 min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 justify-center sm:justify-start shrink-0 group rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+              className="flex items-center gap-2.5 min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 justify-center sm:justify-start shrink-0 group rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
             >
-              <span className="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-400 to-emerald-400 text-[#04111c] font-black text-xs flex items-center justify-center shadow-[0_0_18px_rgba(6,182,212,0.45)] group-hover:scale-105 transition-transform">
-                SD
-              </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/favicon.png?v=2"
+                alt="Shouvik Das logo"
+                width={32}
+                height={32}
+                className="w-8 h-8 rounded-lg object-cover border border-white/20 shadow-sm group-hover:scale-105 transition-transform"
+              />
               <span className="font-bold tracking-tight text-white text-sm hidden sm:inline whitespace-nowrap">
                 Shouvik{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-emerald-300">
