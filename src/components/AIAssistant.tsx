@@ -51,17 +51,25 @@ export default function AIAssistant() {
   const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_MSG]);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onOpen = () => setIsOpen(true);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) setIsOpen(false);
     };
+    const onOutside = (e: PointerEvent) => {
+      if (isOpen && panelRef.current && !panelRef.current.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
+    };
     window.addEventListener('open-ai-chat', onOpen);
     window.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onOutside);
     return () => {
       window.removeEventListener('open-ai-chat', onOpen);
       window.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onOutside);
     };
   }, [isOpen]);
 
@@ -150,6 +158,7 @@ export default function AIAssistant() {
       <AnimatePresence>
         {isOpen && (
           <motion.aside
+            ref={panelRef}
             role="dialog"
             aria-modal="true"
             aria-label="AI Portfolio Assistant"

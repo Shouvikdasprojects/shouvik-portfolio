@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Palette, Check } from 'lucide-react';
 
 export type AccentTheme =
@@ -35,6 +35,25 @@ const THEMES: { id: AccentTheme; name: string; color: string; color2: string; de
 export default function ThemeAccentSwitcher({ direction = 'down' }: { direction?: 'down' | 'up' }) {
   const [currentTheme, setCurrentTheme] = useState<AccentTheme>('obsidian-black');
   const [isOpen, setIsOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onOutside = (e: PointerEvent) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    document.addEventListener('pointerdown', onOutside);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onOutside);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     try {
@@ -59,7 +78,7 @@ export default function ThemeAccentSwitcher({ direction = 'down' }: { direction?
   const active = THEMES.find((t) => t.id === currentTheme) || THEMES[0];
 
   return (
-    <div className="relative inline-block text-left">
+    <div ref={wrapRef} className="relative inline-block text-left">
       <button
         type="button"
         onClick={() => setIsOpen((v) => !v)}
@@ -76,8 +95,6 @@ export default function ThemeAccentSwitcher({ direction = 'down' }: { direction?
       </button>
 
       {isOpen && (
-        <>
-          <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
           <div
             className={`absolute right-0 w-64 rounded-2xl bg-[#07111f]/95 backdrop-blur-2xl border border-white/15 p-2 shadow-[0_18px_48px_rgba(0,0,0,0.55)] z-[70] ${
               direction === 'up' ? 'bottom-full mb-2.5' : 'top-full mt-2.5'
@@ -114,7 +131,6 @@ export default function ThemeAccentSwitcher({ direction = 'down' }: { direction?
               ))}
             </div>
           </div>
-        </>
       )}
     </div>
   );

@@ -48,9 +48,16 @@ export default function BookingModal() {
       setIsOpen(true);
       setIsSubmitted(false);
     };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
 
     window.addEventListener('open-booking-modal', handleOpen);
-    return () => window.removeEventListener('open-booking-modal', handleOpen);
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      window.removeEventListener('open-booking-modal', handleOpen);
+      window.removeEventListener('keydown', handleKey);
+    };
   }, []);
 
   const handleBooking = async (e: React.FormEvent) => {
@@ -95,8 +102,16 @@ export default function BookingModal() {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div role="dialog" aria-modal="true" className="relative w-full max-w-xl bg-[#07111f]/95 border border-cyan-400/30 rounded-3xl p-6 sm:p-8 shadow-[0_0_60px_rgba(6,182,212,0.22)] max-h-[90dvh] overflow-y-auto scrollbar-thin scrollbar-thumb-white/10">
+    <div
+      onClick={() => setIsOpen(false)}
+      className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-xl bg-[#07111f]/95 border border-cyan-400/30 rounded-3xl p-6 sm:p-8 shadow-[0_0_60px_rgba(6,182,212,0.22)] max-h-[90dvh] overflow-y-auto scrollbar-thin scrollbar-thumb-white/10"
+      >
         
         {/* Close button */}
         <button
