@@ -177,7 +177,7 @@ export default function ResumeClient() {
                 <Sparkles size={14} /> Executive Summary
               </h2>
               <p className="text-sm text-gray-300 leading-relaxed print:text-slate-800">
-                UI/UX Architect and Full-Stack Developer with 4+ years of experience building self-hosted APIs like CodeWA and modern Next.js web applications. Creator of Anime Nation India on Instagram (25K+ Instagram followers) and 5 YouTube channels (1,594 YouTube subscribers). Specialist in Next.js 16 (App Router), React 19, NestJS 11, TypeScript, design systems, and video production.
+                UI/UX Architect and Full-Stack Developer with 4+ years of experience designing clean interfaces and building reliable APIs and modern Next.js web applications. Creator of Anime Nation India on Instagram (25K+ Instagram followers) and 5 YouTube channels (1,594 YouTube subscribers). Specialist in Next.js 16 (App Router), React 19, NestJS 11, TypeScript, design systems, and video production.
               </p>
             </div>
 

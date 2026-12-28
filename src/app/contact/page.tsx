@@ -44,7 +44,7 @@ export default function ContactPage() {
               Let&rsquo;s Build <span className="gradient-text-glow">Something Clean</span>
             </h1>
             <p className="text-slate-300 text-sm md:text-base max-w-xl mt-2 leading-relaxed">
-              Have a project in mind, want to collaborate, or need a custom Next.js / CodeWA solution? Drop a message below.
+              Have a project in mind, want to collaborate, or need a custom web app or API solution? Drop a message below.
             </p>
             <div className="w-20 h-[3px] bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full mt-2" />
           </div>

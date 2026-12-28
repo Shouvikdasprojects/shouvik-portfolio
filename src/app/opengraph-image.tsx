@@ -94,7 +94,7 @@ export default async function Image() {
               margin: 0,
             }}
           >
-            Building self-hosted APIs like CodeWA &amp; modern Next.js apps. 25K+ IG followers (Anime Nation India) · 1,594 YT subscribers (5 channels).
+            Designing clean interfaces &amp; building fast web apps, APIs &amp; Edge Cloud tools. 25K+ IG followers (Anime Nation India) · 1,594 YT subscribers (5 channels).
           </p>
         </div>
 

@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     default: 'Shouvik Das | UI/UX Architect · Web3D Developer · Anime Content Creator',
     template: '%s | Shouvik Das',
   },
-  description: 'Official portfolio of Shouvik Das — UI/UX Architect & Full-Stack Developer. Creator of CodeWA and 7 shipped apps. 25K+ Instagram followers (Anime Nation India) and 1,594 YouTube subscribers (5 channels).',
+  description: 'Official portfolio of Shouvik Das — UI/UX Architect & Full-Stack Developer from India. Building fast web apps, REST APIs, and digital content. 25K+ Instagram followers (Anime Nation India) and 1,594 YouTube subscribers (5 channels).',
   keywords: [
     // Core Identity
     'Shouvik Das', 'Shouvik Das portfolio', 'Shouvik Das developer', 'Shouvik Das India',
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Shouvik Das | UI/UX Architect · Web3D Developer · Anime Creator',
-    description: 'Shouvik Das builds self-hosted APIs like CodeWA and fast web experiences with Next.js 16 & NestJS. 25K+ Instagram followers (Anime Nation India) and 1,594 YouTube subscribers (5 channels).',
+    description: 'Shouvik Das designs clean interfaces and builds fast web apps & APIs with Next.js 16, NestJS & Edge Cloud. 25K+ Instagram followers (Anime Nation India) and 1,594 YouTube subscribers (5 channels).',
     url: 'https://shouvikdasportfolio.qzz.io',
     siteName: 'Shouvik Das',
     locale: 'en_US',
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Shouvik Das | UI/UX Architect · Full-Stack & API Builder',
-    description: 'Portfolio of Shouvik Das — Next.js 16, NestJS, CodeWA. Open to selected freelance projects.',
+    description: 'Portfolio of Shouvik Das — UI/UX Architecture, Next.js 16, NestJS & Edge Cloud. Open to selected freelance projects.',
     creator: '@shouvikdas155',
     site: '@shouvikdas155',
   },

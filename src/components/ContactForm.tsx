@@ -124,7 +124,7 @@ export default function ContactForm() {
             rows={5}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Tell me about your Next.js app, CodeWA API automation, or UI/UX redesign..."
+            placeholder="Tell me about your web app, backend API, automation tool, or UI/UX redesign..."
             className="lg-input px-4 py-3 text-sm resize-none"
             required
             disabled={status === 'submitting'}

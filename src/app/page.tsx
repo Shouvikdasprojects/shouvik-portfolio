@@ -137,9 +137,9 @@ export default async function Portfolio() {
               </h1>
 
               <p className="text-base sm:text-lg text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                UI/UX Architect, Full-Stack &amp; API Builder, and Anime Content Creator from India.
-                Building fast, self-hosted products like <strong className="text-white">CodeWA</strong>{' '}
-                and modern web experiences with Next.js, NestJS &amp; Edge Cloud.
+                UI/UX Architect, Full-Stack Developer, and Digital Content Creator from India.
+                Designing clean, responsive interfaces and building reliable APIs, automation tools,
+                and fast web apps with Next.js, NestJS &amp; Edge Cloud.
               </p>
 
               {/* Clear Primary + Secondary CTAs */}
@@ -554,7 +554,7 @@ export default async function Portfolio() {
                   Let&rsquo;s build something clean.
                 </h2>
                 <p className="text-sm text-slate-300 leading-relaxed">
-                  Need a custom Next.js app, WhatsApp API automation with CodeWA, or a UI/UX redesign?
+                  Need a custom Next.js web app, backend API automation, or a clean UI/UX redesign?
                   Send a message directly or email{' '}
                   <a
                     href={`mailto:${personalInfo.email}`}

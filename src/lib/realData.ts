@@ -10,7 +10,7 @@
 export const personalInfo = {
   name: "Shouvik Das",
   role: "Visionary UI/UX Architect & Spatial Web3D Developer",
-  bio: "I am a UI/UX Architect, Full-Stack Developer, and digital media creator from India. I specialize in fast, self-hosted APIs like CodeWA and modern web applications powered by Next.js, NestJS, and Edge Cloud. Beyond engineering, I run Anime Nation India on Instagram (25K+ followers) and 5 YouTube channels focused on anime storytelling, manga breakdowns, and travel vlogs.",
+  bio: "I am a UI/UX Architect, Full-Stack Developer, and digital media creator from India. I specialize in clean, responsive interfaces, scalable REST APIs, and modern web applications powered by Next.js, NestJS, and Edge Cloud. Beyond engineering, I run Anime Nation India on Instagram (25K+ followers) and 5 YouTube channels focused on anime storytelling, manga breakdowns, and travel vlogs.",
   email: "shouvikdaswork@gmail.com", // Your real contact email
   avatarUrl: "/assets/shouvik.webp", 
   resumeUrl: "/Shouvik_Das_Resume.pdf", 

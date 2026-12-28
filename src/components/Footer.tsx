@@ -61,7 +61,7 @@ export default function Footer() {
               </span>
             </h3>
             <p className="text-slate-300 text-xs sm:text-sm max-w-xl leading-relaxed">
-              Full-stack Next.js &amp; NestJS builds, CodeWA API automation, and clean Liquid Glass UI/UX design.
+              Full-stack Next.js &amp; NestJS builds, backend API automation, and clean Liquid Glass UI/UX design.
             </p>
           </div>
 
@@ -113,7 +113,7 @@ export default function Footer() {
             </div>
 
             <p className="text-slate-300 text-xs leading-relaxed max-w-sm">
-              Building self-hosted APIs like CodeWA, fast Next.js web apps, and anime content with{' '}
+              Building scalable APIs, fast Next.js web apps, and digital content with{' '}
               {portfolioStats.instagramAnimeNationFollowers} Instagram followers (Anime Nation India) and{' '}
               {portfolioStats.youtubeSubscribersFormatted} YouTube subscribers ({portfolioStats.youtubeChannelCount}{' '}
               channels).

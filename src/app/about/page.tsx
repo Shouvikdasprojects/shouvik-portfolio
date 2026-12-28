@@ -34,7 +34,7 @@ export default function AboutPage() {
               About <span className="gradient-text-primary">Shouvik Das</span>
             </h1>
             <p className="text-slate-300 text-sm md:text-base max-w-2xl mt-2 leading-relaxed">
-              A passionate UI/UX Designer &amp; Full-Stack Developer based in India. Building self-hosted tools like CodeWA, creating anime content, and exploring the world.
+              A passionate UI/UX Designer &amp; Full-Stack Developer based in India. Building reliable web apps, scalable APIs, and digital content while exploring the world.
             </p>
             <div className="w-24 h-[3px] bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full mt-4" />
           </div>
