@@ -177,7 +177,7 @@ export default async function Portfolio() {
                 ))}
                 <Link
                   href="/socials"
-                  className="text-xs text-cyan-300 hover:underline font-semibold px-2 py-2 transition-colors"
+                  className="inline-flex items-center min-h-[44px] md:min-h-[36px] text-xs text-cyan-300 hover:underline font-semibold px-3 py-2 transition-colors"
                 >
                   All socials →
                 </Link>

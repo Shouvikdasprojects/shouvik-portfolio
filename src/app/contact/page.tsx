@@ -31,6 +31,7 @@ export default function ContactPage() {
     <>
       <Navbar />
 
+      <main>
       <section className="relative min-h-screen pt-32 pb-24 overflow-hidden bg-transparent">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10 text-center">
           
@@ -91,6 +92,7 @@ export default function ContactPage() {
 
         </div>
       </section>
+      </main>
 
       <Footer />
     </>

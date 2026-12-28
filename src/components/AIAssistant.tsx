@@ -134,7 +134,11 @@ export default function AIAssistant() {
             exit={{ opacity: 0, scale: 0.9 }}
             onClick={() => setIsOpen(true)}
             aria-label="Open AI Assistant"
-            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#04111c] font-bold text-xs shadow-[0_10px_30px_rgba(6,182,212,0.4)] hover:shadow-[0_14px_38px_rgba(16,185,129,0.5)] hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer touch-manipulation"
+            className="fixed z-50 inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#04111c] font-bold text-xs shadow-[0_10px_30px_rgba(6,182,212,0.4)] hover:shadow-[0_14px_38px_rgba(16,185,129,0.5)] hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer touch-manipulation"
+            style={{
+              bottom: 'max(1rem, env(safe-area-inset-bottom))',
+              right: 'max(1rem, env(safe-area-inset-right))',
+            }}
           >
             <Sparkles size={14} />
             <span>Ask AI</span>

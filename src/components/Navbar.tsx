@@ -97,7 +97,7 @@ export default function Navbar() {
             {/* Brand */}
             <Link
               href="/"
-              className="flex items-center gap-2 shrink-0 group rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+              className="flex items-center gap-2 min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 justify-center sm:justify-start shrink-0 group rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
             >
               <span className="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-400 to-emerald-400 text-[#04111c] font-black text-xs flex items-center justify-center shadow-[0_0_18px_rgba(6,182,212,0.45)] group-hover:scale-105 transition-transform">
                 SD
@@ -142,7 +142,7 @@ export default function Navbar() {
                 type="button"
                 onClick={toggleMode}
                 aria-label={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-                className="w-9 h-9 rounded-full bg-white/8 hover:bg-white/16 border border-white/15 flex items-center justify-center text-cyan-300 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
+                className="w-11 h-11 lg:w-9 lg:h-9 rounded-full bg-white/8 hover:bg-white/16 border border-white/15 flex items-center justify-center text-cyan-300 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
                 title={mode === 'dark' ? 'Light Glass Mode' : 'Dark Glass Mode'}
               >
                 {mode === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
@@ -156,7 +156,7 @@ export default function Navbar() {
                 type="button"
                 onClick={openCommandPalette}
                 aria-label="Search (Command+K)"
-                className="flex items-center justify-center gap-1.5 min-w-[36px] h-9 px-2.5 rounded-full bg-white/8 hover:bg-white/16 border border-white/15 text-slate-200 hover:text-white text-xs transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
+                className="flex items-center justify-center gap-1.5 min-w-[44px] h-11 lg:min-w-[36px] lg:h-9 px-2.5 rounded-full bg-white/8 hover:bg-white/16 border border-white/15 text-slate-200 hover:text-white text-xs transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400"
               >
                 <Search size={14} className="text-cyan-300" />
                 <span className="hidden xl:inline font-mono text-[10px] text-slate-300">⌘K</span>

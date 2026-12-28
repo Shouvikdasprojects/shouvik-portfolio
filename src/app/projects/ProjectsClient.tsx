@@ -92,6 +92,7 @@ export default function ProjectsClient() {
     <>
       <Navbar />
 
+      <main>
       <section className="relative min-h-screen pt-32 pb-24 overflow-hidden bg-transparent">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
           
@@ -248,6 +249,7 @@ export default function ProjectsClient() {
 
         </div>
       </section>
+      </main>
 
       {/* Liquid Glass Project Specs Modal */}
       <AnimatePresence>
