@@ -528,33 +528,11 @@ html[data-mode="light"] .liquid-shape.shape-5 {
   z-index: 2;
 }
 
+/* Hover glow gated strictly to fine pointers (no sticky touch state) */
 @media (hover: hover) and (pointer: fine) {
   .glass-panel:hover {
     border-color: rgba(var(--primary-rgb), 0.4);
     box-shadow: var(--glass-shadow-hover), var(--glass-inset);
-  }
-}
-
-/* Desktop-only mouse-following glass reflection */
-.glass-specular::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    420px circle at var(--mx, 25%) var(--my, 20%),
-    var(--specular-color),
-    transparent 45%
-  );
-  opacity: 0;
-  transition: opacity var(--duration-base) var(--ease-glass);
-  pointer-events: none;
-  z-index: 1;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .glass-specular:hover::after {
-    opacity: 1;
   }
 }
 
