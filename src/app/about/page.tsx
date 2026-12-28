@@ -23,25 +23,20 @@ export default function AboutPage() {
       <Navbar />
 
       <section className="relative min-h-screen pt-32 pb-24 overflow-hidden bg-transparent">
-        {/* Ambient background styling */}
-        <div className="ambient-glow -top-48 -left-48 bg-primary/15 pointer-events-none" />
-        <div className="ambient-glow top-1/2 -right-48 bg-secondary/10 pointer-events-none" />
-        <div className="ambient-glow bottom-0 left-1/4 bg-blue-500/5 pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
           
           {/* Header */}
           <div className="flex flex-col items-center text-center mb-16 gap-3">
-            <span className="text-xs font-bold text-primary font-mono tracking-[0.2em] uppercase animate-pulse">
+            <span className="text-xs font-bold text-cyan-300 font-mono tracking-[0.2em] uppercase">
               GET TO KNOW ME
             </span>
             <h1 className="text-4xl md:text-6xl font-black text-white leading-tight">
               About <span className="gradient-text-primary">Shouvik Das</span>
             </h1>
-            <p className="text-gray-400 text-sm md:text-base max-w-2xl mt-2 leading-relaxed">
-              A passionate UI/UX Designer & Web3D Developer based in India. Exploring the world, creating anime universes, and crafting next-generation spatial web experiences.
+            <p className="text-slate-300 text-sm md:text-base max-w-2xl mt-2 leading-relaxed">
+              A passionate UI/UX Designer &amp; Full-Stack Developer based in India. Building self-hosted tools like CodeWA, creating anime content, and exploring the world.
             </p>
-            <div className="w-24 h-[3px] bg-gradient-to-r from-primary via-pink-500 to-secondary rounded-full mt-4" />
+            <div className="w-24 h-[3px] bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full mt-4" />
           </div>
 
           {/* Core Profile & Details Grid */}
@@ -168,15 +163,12 @@ export default function AboutPage() {
               </p>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap gap-4 mt-2">
-                <GlowButton href="/resume">
-                  VIEW FULL RESUME / CV
-                </GlowButton>
-                <a 
-                  href="/contact"
-                  className="px-6 py-3.5 rounded-full border border-primary/30 hover:border-primary bg-primary/5 hover:bg-primary/10 text-white font-bold text-xs tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
-                >
-                  GET IN TOUCH
+              <div className="flex flex-wrap gap-3 mt-2">
+                <a href="/resume" className="lg-btn-primary text-xs">
+                  View Full Resume / CV
+                </a>
+                <a href="/contact" className="lg-btn-glass text-xs">
+                  Get in Touch
                 </a>
               </div>
 
@@ -202,17 +194,17 @@ export default function AboutPage() {
                 {[
                   {
                     year: '2024–Now',
-                    title: 'Spatial Web3D Developer & Full-Stack Creator',
-                    desc: 'Building production-grade Next.js 16 + Three.js applications deployed on Cloudflare Workers edge, Vercel, and Netlify. Architecting Otaku Insider, AniSpectra, ANI Media Online.',
-                    color: 'text-primary',
-                    dot: 'bg-primary shadow-[0_0_12px_rgba(255,0,127,0.8)]',
+                    title: 'Full-Stack API Builder & UI/UX Architect',
+                    desc: 'Building production Next.js 16 + NestJS 11 apps including CodeWA v1.0.1, 7MEDIA, Otaku Insider, AniSpectra, and ANI Media Online deployed across Render, Cloudflare, and Vercel.',
+                    color: 'text-cyan-300',
+                    dot: 'bg-cyan-400 shadow-[0_0_12px_rgba(6,182,212,0.8)]',
                   },
                   {
                     year: '2023–2024',
                     title: 'UI/UX Architect & Content Ecosystem Builder',
                     desc: `Expanded into professional UI/UX architecture with Figma, React, and advanced CSS animation systems. Grew Anime Nation India to ${portfolioStats.instagramAnimeNationFollowers} Instagram followers.`,
-                    color: 'text-secondary',
-                    dot: 'bg-secondary shadow-[0_0_10px_rgba(139,92,246,0.7)]',
+                    color: 'text-emerald-300',
+                    dot: 'bg-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.7)]',
                   },
                   {
                     year: '2022–2023',

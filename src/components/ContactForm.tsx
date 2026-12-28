@@ -1,8 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import GlowButton from '@/components/ui/GlowButton';
-import { MessageSquare, Sparkles, CheckCircle2, AlertCircle } from 'lucide-react';
+import { MessageSquare, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { sfx } from '@/lib/soundEffects';
 
@@ -24,122 +23,130 @@ export default function ContactForm() {
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, message }),
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
 
       if (response.ok && data.success) {
         setStatus('success');
         setName('');
         setEmail('');
         setMessage('');
-        
         sfx.playChime();
 
-        // Celebrative confetti
         confetti({
-          particleCount: 100,
-          spread: 80,
+          particleCount: 80,
+          spread: 72,
           origin: { y: 0.6 },
-          colors: ['#ff007f', '#8b5cf6', '#0ea5e9', '#ffffff']
+          colors: ['#06b6d4', '#10b981', '#22d3ee', '#ffffff'],
+          disableForReducedMotion: true,
         });
       } else {
         setStatus('error');
         setErrorMsg(data.error || 'Something went wrong. Please try again.');
       }
-    } catch (err) {
-      console.error(err);
+    } catch {
       setStatus('error');
-      setErrorMsg('Failed to connect to the mail carrier. Please try again.');
+      setErrorMsg('Failed to connect to the mail service. Please try again.');
     }
   };
 
   return (
-    <div className="glass-panel p-6 sm:p-8 bg-[#0b0814]/50 border-white/10 relative rounded-3xl shadow-2xl">
-      
+    <div className="glass-panel p-6 sm:p-8 rounded-3xl">
       {status === 'success' && (
-        <div className="mb-6 p-4 rounded-2xl bg-green-500/10 border border-green-500/30 text-center animate-fade-in">
-          <span className="text-xs font-mono font-bold text-green-400 flex items-center justify-center gap-1.5">
-            <CheckCircle2 size={16} /> MESSAGE SENT SUCCESSFULLY!
+        <div
+          role="status"
+          className="mb-6 p-4 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-center"
+        >
+          <span className="text-xs font-mono font-bold text-emerald-300 flex items-center justify-center gap-1.5">
+            <CheckCircle2 size={16} /> MESSAGE SENT
           </span>
-          <p className="text-xs text-gray-300 mt-1">
-            Thank you for reaching out. Shouvik has received your message and will respond to your email shortly.
+          <p className="text-xs text-slate-200 mt-1">
+            Thank you for reaching out. Shouvik will respond to your email shortly.
           </p>
         </div>
       )}
 
       {status === 'error' && (
-        <div className="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-center">
-          <span className="text-xs font-mono font-bold text-red-400 flex items-center justify-center gap-1.5">
+        <div
+          role="alert"
+          className="mb-6 p-4 rounded-2xl bg-rose-500/15 border border-rose-400/35 text-center"
+        >
+          <span className="text-xs font-mono font-bold text-rose-300 flex items-center justify-center gap-1.5">
             <AlertCircle size={16} /> SUBMISSION FAILED
           </span>
-          <p className="text-xs text-gray-400 mt-1">{errorMsg}</p>
+          <p className="text-xs text-slate-200 mt-1">{errorMsg}</p>
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-6 text-left">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-5 text-left">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div className="flex flex-col gap-2">
-            <label htmlFor="name" className="text-xs font-bold font-mono text-gray-400 uppercase tracking-wider">
+            <label htmlFor="name" className="text-xs font-semibold font-mono text-slate-300 uppercase tracking-wider">
               Your Name
             </label>
-            <input 
-              type="text" 
-              id="name" 
+            <input
+              type="text"
+              id="name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Alex Miller" 
-              className="glass-input px-4 py-3 text-sm focus:border-primary rounded-xl"
-              required 
+              placeholder="e.g. Alex Miller"
+              className="lg-input px-4 py-3 text-sm"
+              required
               disabled={status === 'submitting'}
             />
           </div>
           <div className="flex flex-col gap-2">
-            <label htmlFor="email" className="text-xs font-bold font-mono text-gray-400 uppercase tracking-wider">
+            <label htmlFor="email" className="text-xs font-semibold font-mono text-slate-300 uppercase tracking-wider">
               Your Email
             </label>
-            <input 
-              type="email" 
-              id="email" 
+            <input
+              type="email"
+              id="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@company.com" 
-              className="glass-input px-4 py-3 text-sm focus:border-primary rounded-xl"
-              required 
+              placeholder="you@company.com"
+              className="lg-input px-4 py-3 text-sm"
+              required
               disabled={status === 'submitting'}
             />
           </div>
         </div>
 
         <div className="flex flex-col gap-2">
-          <label htmlFor="message" className="text-xs font-bold font-mono text-gray-400 uppercase tracking-wider">
-            Your Inquiry or Project Details
+          <label htmlFor="message" className="text-xs font-semibold font-mono text-slate-300 uppercase tracking-wider">
+            Project Details or Message
           </label>
-          <textarea 
-            id="message" 
-            rows={5} 
+          <textarea
+            id="message"
+            rows={5}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Tell me about your Web3D project, UI/UX design collaboration, video editing, or YouTube idea..." 
-            className="glass-input px-4 py-3 text-sm focus:border-primary resize-none rounded-xl"
-            required 
+            placeholder="Tell me about your Next.js app, CodeWA API automation, or UI/UX redesign..."
+            className="lg-input px-4 py-3 text-sm resize-none"
+            required
             disabled={status === 'submitting'}
           />
         </div>
 
-        <GlowButton 
+        <button
           type="submit"
-          className="w-full justify-center !py-4"
           disabled={status === 'submitting'}
-          confettiBurst={false}
+          data-loading={status === 'submitting' ? 'true' : undefined}
+          className="lg-btn-primary w-full !py-3.5"
         >
-          <MessageSquare size={16} /> 
-          {status === 'submitting' ? 'DISPATCHING MESSAGE...' : 'SEND DIRECT MESSAGE'}
-        </GlowButton>
+          {status === 'submitting' ? (
+            <>
+              <Loader2 size={16} className="animate-spin" /> Sending Message...
+            </>
+          ) : (
+            <>
+              <MessageSquare size={16} /> Send Direct Message
+            </>
+          )}
+        </button>
       </form>
     </div>
   );
