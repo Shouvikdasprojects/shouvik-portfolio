@@ -2,19 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Bot, 
-  X, 
-  Send, 
-  Sparkles, 
-  Minus, 
-  EyeOff, 
-  Eye, 
-  GripHorizontal,
-  RotateCcw,
-  MessageSquare
-} from 'lucide-react';
-import { sfx } from '@/lib/soundEffects';
+import { Bot, X, Send, RotateCcw, Copy, Check, Sparkles } from 'lucide-react';
 
 interface ChatMessage {
   id: string;
@@ -23,94 +11,103 @@ interface ChatMessage {
   timestamp: string;
 }
 
-const QUICK_QUESTIONS = [
-  'Tech Stack ⚡',
-  'Top Projects 🚀',
-  'How to Hire 💼',
-  'YouTube & Anime 🎌',
+const QUICK_PROMPTS = [
+  'CodeWA v1.0.1',
+  'Tech Stack',
+  'Top Projects',
+  'How to Hire',
+  'YouTube Channels',
 ];
+
+const WELCOME_MSG: ChatMessage = {
+  id: 'welcome',
+  sender: 'ai',
+  text: "Hi! I'm **Shouvik's AI Assistant**. Ask me about **CodeWA v1.0.1**, his projects, tech stack, YouTube channels, or how to hire him.",
+  timestamp: '',
+};
+
+function formatSafeMarkdown(text: string): string {
+  const escaped = text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+  return escaped
+    .replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-white">$1</strong>')
+    .replace(/• (.*?)(\n|$)/g, '<span class="block pl-3 relative before:content-[\'•\'] before:absolute before:left-0 before:text-cyan-300">$1</span>')
+    .replace(
+      /\[(.*?)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+|\/[^\s)]*)\)/g,
+      '<a href="$2" target="_blank" rel="noreferrer" class="text-cyan-300 underline underline-offset-2 hover:text-emerald-300 transition-colors">$1</a>',
+    )
+    .replace(/\n/g, '<br />');
+}
 
 export default function AIAssistant() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isHidden, setIsHidden] = useState(false);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [isDragging, setIsDragging] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      id: 'welcome',
-      sender: 'ai',
-      text: "Hi there! I am Shouvik's **AI Portfolio Assistant**. Ask me anything about his Web3D projects, tech stack, YouTube channels, or how to hire him!",
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-    },
-  ]);
-
-  const messagesEndRef = useRef<HTMLDivElement>(null);
-
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_MSG]);
+  const endRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const handleCustomOpen = () => {
-      sfx.playWarp();
-      setIsHidden(false);
-      setIsOpen(true);
+    const onOpen = () => setIsOpen(true);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen) setIsOpen(false);
     };
-    window.addEventListener('open-ai-chat', handleCustomOpen);
-    return () => window.removeEventListener('open-ai-chat', handleCustomOpen);
-  }, []);
+    window.addEventListener('open-ai-chat', onOpen);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('open-ai-chat', onOpen);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     if (isOpen) {
-      scrollToBottom();
+      endRef.current?.scrollIntoView({ behavior: 'smooth' });
+      const t = setTimeout(() => inputRef.current?.focus(), 80);
+      return () => clearTimeout(t);
     }
   }, [messages, isOpen]);
 
-  const handleSend = async (queryText?: string) => {
-    const textToSend = queryText || input;
-    if (!textToSend.trim() || loading) return;
+  const sendMessage = async (preset?: string) => {
+    const text = (preset ?? input).trim();
+    if (!text || loading) return;
 
-    const userMsg: ChatMessage = {
-      id: Date.now().toString(),
-      sender: 'user',
-      text: textToSend.trim(),
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-    };
-
-    setMessages(prev => [...prev, userMsg]);
-    if (!queryText) setInput('');
+    const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    setMessages((prev) => [...prev, { id: `u-${Date.now()}`, sender: 'user', text, timestamp: now }]);
+    if (!preset) setInput('');
     setLoading(true);
-    sfx.playClick();
 
     try {
       const res = await fetch('/api/ai-chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: textToSend }),
+        body: JSON.stringify({ message: text }),
       });
-
-      const data = await res.json();
-      const aiReply = data.reply || "I'm having trouble connecting right now, but you can always reach Shouvik directly at shouvikdaswork@gmail.com!";
-
-      setMessages(prev => [
+      const data = await res.json().catch(() => ({}));
+      const reply =
+        data?.reply ||
+        'Could not reach the assistant right now. Email Shouvik directly at **shouvikdaswork@gmail.com**.';
+      setMessages((prev) => [
         ...prev,
         {
-          id: (Date.now() + 1).toString(),
+          id: `a-${Date.now()}`,
           sender: 'ai',
-          text: aiReply,
+          text: reply,
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         },
       ]);
-      sfx.playChime();
-    } catch (err) {
-      console.error(err);
-      setMessages(prev => [
+    } catch {
+      setMessages((prev) => [
         ...prev,
         {
-          id: (Date.now() + 1).toString(),
+          id: `e-${Date.now()}`,
           sender: 'ai',
-          text: "Couldn't reach the AI engine. Please email Shouvik directly at **shouvikdaswork@gmail.com**!",
+          text: 'Network error. Please email **shouvikdaswork@gmail.com** directly!',
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         },
       ]);
@@ -119,243 +116,166 @@ export default function AIAssistant() {
     }
   };
 
-  // Quick formatter for basic markdown in text
-  const formatText = (text: string) => {
-    let formatted = text.replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>');
-    formatted = formatted.replace(/• (.*?)(\n|$)/g, '<li class="ml-4 list-disc text-gray-300">$1</li>');
-    formatted = formatted.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" rel="noreferrer" class="text-primary underline hover:text-white transition-colors">$1</a>');
-    formatted = formatted.replace(/\n/g, '<br />');
-    return formatted;
+  const copyReply = (id: string, text: string) => {
+    navigator.clipboard?.writeText(text).catch(() => {});
+    setCopiedId(id);
+    setTimeout(() => setCopiedId(null), 1600);
   };
 
-  // 1. Minimized / Hidden Floating Orb (Freely Draggable)
-  if (isHidden) {
-    return (
-      <aside aria-label="AI Assistant Minimized" className="fixed bottom-6 left-6 z-50 print:hidden">
-        <motion.div
-          drag
-          dragMomentum={false}
-          dragElastic={0.08}
-          onDragStart={() => setIsDragging(true)}
-          onDragEnd={() => setTimeout(() => setIsDragging(false), 150)}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.92 }}
-          className="cursor-grab active:cursor-grabbing select-none"
-        >
-          <button
-            onClick={() => {
-              if (isDragging) return;
-              sfx.playWarp();
-              setIsHidden(false);
-            }}
-            className="group relative flex items-center justify-center w-11 h-11 rounded-full bg-[#0d0820]/95 backdrop-blur-2xl border border-primary/50 hover:border-primary text-primary hover:text-white shadow-[0_0_25px_rgba(255,0,127,0.4)] transition-all cursor-grab active:cursor-grabbing"
-            title="Drag anywhere or click to open AI Assistant"
-          >
-            <Bot size={19} className="animate-pulse" />
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
-            <span className="absolute left-14 px-2.5 py-1 rounded-xl bg-[#090518]/95 border border-white/10 text-[10px] font-mono text-gray-200 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-xl">
-              Drag anywhere • Click to open AI
-            </span>
-          </button>
-        </motion.div>
-      </aside>
-    );
-  }
-
   return (
-    <aside aria-label="AI Portfolio Assistant" className="fixed bottom-6 left-6 z-50 print:hidden">
-      {/* 2. Draggable Launcher Pill */}
-      {!isOpen && (
-        <motion.div
-          drag
-          dragMomentum={false}
-          dragElastic={0.08}
-          onDragStart={() => setIsDragging(true)}
-          onDragEnd={() => setTimeout(() => setIsDragging(false), 150)}
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          className="inline-flex items-center gap-1 p-1 pr-2 rounded-full bg-[#0d0820]/95 backdrop-blur-2xl border border-primary/40 hover:border-primary shadow-[0_0_30px_rgba(255,0,127,0.35)] cursor-grab active:cursor-grabbing select-none"
-        >
-          {/* Drag handle icon */}
-          <div className="pl-2 pr-1 text-gray-500 hover:text-gray-300 cursor-grab" title="Drag to move anywhere">
-            <GripHorizontal size={14} />
-          </div>
-
-          {/* Main open button */}
-          <button
-            onClick={() => {
-              if (isDragging) return;
-              sfx.playWarp();
-              setIsOpen(true);
-            }}
-            className="flex items-center gap-2 text-white text-xs font-bold font-mono transition-all cursor-pointer py-1"
+    <div className="print:hidden">
+      {/* Clean Floating Trigger Pill */}
+      <AnimatePresence>
+        {!isOpen && (
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.9 }}
+            onClick={() => setIsOpen(true)}
+            aria-label="Open AI Assistant"
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#04111c] font-bold text-xs shadow-[0_10px_30px_rgba(6,182,212,0.4)] hover:shadow-[0_14px_38px_rgba(16,185,129,0.5)] hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer touch-manipulation"
           >
-            <div className="relative flex items-center justify-center w-6 h-6 rounded-full bg-primary/20 border border-primary/40">
-              <Bot size={13} className="text-primary animate-pulse" />
-              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            </div>
-            <span className="tracking-wide">Ask AI</span>
-            <Sparkles size={12} className="text-secondary" />
-          </button>
+            <Sparkles size={14} />
+            <span>Ask AI</span>
+          </motion.button>
+        )}
+      </AnimatePresence>
 
-          {/* Hide button */}
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              sfx.playClick();
-              setIsHidden(true);
-            }}
-            className="w-5 h-5 ml-1 rounded-full bg-white/5 hover:bg-white/15 text-gray-400 hover:text-white flex items-center justify-center text-[10px] transition-colors cursor-pointer"
-            title="Hide AI Assistant"
-          >
-            <EyeOff size={11} />
-          </button>
-        </motion.div>
-      )}
-
-      {/* 3. Draggable Chat Window Drawer */}
+      {/* Clean Responsive Liquid Glass Chat Drawer */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            drag
-            dragMomentum={false}
-            dragElastic={0.05}
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+          <motion.aside
+            role="dialog"
+            aria-modal="true"
+            aria-label="AI Portfolio Assistant"
+            initial={{ opacity: 0, y: 16, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="flex flex-col w-[92vw] sm:w-[380px] h-[520px] max-h-[82vh] bg-[#070412]/98 backdrop-blur-3xl border border-primary/30 rounded-3xl shadow-[0_0_60px_rgba(255,0,127,0.3)] overflow-hidden"
+            exit={{ opacity: 0, y: 16, scale: 0.96 }}
+            transition={{ duration: 0.2 }}
+            className="fixed bottom-3 right-3 left-3 sm:left-auto sm:bottom-6 sm:right-6 sm:w-[390px] max-h-[78dvh] z-50 flex flex-col rounded-3xl overflow-hidden bg-[#07111f]/92 backdrop-blur-2xl border border-white/15 shadow-[0_24px_70px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.2)]"
           >
-            {/* Header (Acts as drag bar) */}
-            <div className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-primary/15 via-secondary/15 to-transparent border-b border-white/8 cursor-grab active:cursor-grabbing select-none">
-              <div className="flex items-center gap-2">
-                <GripHorizontal size={14} className="text-gray-500 mr-0.5" />
-                <div className="relative w-7 h-7 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center">
-                  <Bot size={15} className="text-primary" />
-                  <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-emerald-400" />
-                </div>
-                <div>
-                  <h3 className="text-xs font-bold text-white flex items-center gap-1.5 leading-none">
-                    Shouvik AI <span className="text-[9px] font-mono text-emerald-400 bg-emerald-400/10 px-1 py-0.2 rounded">ONLINE</span>
-                  </h3>
-                  <span className="text-[9px] text-gray-400 font-mono">Portfolio Knowledge Engine</span>
+            {/* Header */}
+            <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/10">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-400 to-emerald-400 text-[#04111c] flex items-center justify-center shrink-0">
+                  <Bot size={16} />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-sm font-bold text-white leading-tight truncate">Ask Shouvik AI</p>
+                  <p className="text-[10px] font-mono text-emerald-300 leading-tight">Online · Portfolio Knowledge</p>
                 </div>
               </div>
-
-              {/* Action Controls: Hide & Close */}
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1 shrink-0">
                 <button
-                  onClick={() => {
-                    sfx.playClick();
-                    setIsOpen(false);
-                    setIsHidden(true);
-                  }}
-                  className="w-6 h-6 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-colors cursor-pointer"
-                  title="Hide Assistant"
+                  type="button"
+                  onClick={() => setMessages([WELCOME_MSG])}
+                  title="Clear chat"
+                  aria-label="Clear chat"
+                  className="w-8 h-8 rounded-full bg-white/6 hover:bg-white/14 flex items-center justify-center text-slate-300 hover:text-white cursor-pointer"
                 >
-                  <EyeOff size={12} />
+                  <RotateCcw size={14} />
                 </button>
                 <button
-                  onClick={() => {
-                    sfx.playClick();
-                    setIsOpen(false);
-                  }}
-                  className="w-6 h-6 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-colors cursor-pointer"
-                  title="Close Chat"
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  title="Close"
+                  aria-label="Close AI Assistant"
+                  className="w-8 h-8 rounded-full bg-white/6 hover:bg-white/14 flex items-center justify-center text-slate-300 hover:text-white cursor-pointer"
                 >
-                  <X size={13} />
+                  <X size={15} />
                 </button>
               </div>
             </div>
 
-            {/* Messages Feed */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-3.5 scrollbar-thin scrollbar-thumb-white/10">
+            {/* Messages */}
+            <div className="flex-1 overflow-y-auto px-4 py-3.5 space-y-3 overscroll-contain">
               {messages.map((m) => (
-                <div
-                  key={m.id}
-                  className={`flex gap-2.5 ${m.sender === 'user' ? 'justify-end' : 'justify-start'}`}
-                >
-                  {m.sender === 'ai' && (
-                    <div className="w-6 h-6 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center shrink-0 mt-0.5">
-                      <Bot size={12} className="text-primary" />
-                    </div>
-                  )}
-
+                <div key={m.id} className={`flex flex-col ${m.sender === 'user' ? 'items-end' : 'items-start'}`}>
                   <div
-                    className={`max-w-[82%] rounded-2xl px-4 py-2.5 text-xs leading-relaxed ${
+                    className={`relative group max-w-[88%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-[13px] leading-relaxed ${
                       m.sender === 'user'
-                        ? 'bg-primary text-white rounded-br-none shadow-[0_0_15px_rgba(255,0,127,0.3)]'
-                        : 'bg-white/[0.04] border border-white/8 text-gray-200 rounded-bl-none'
+                        ? 'bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#04111c] font-medium rounded-br-sm'
+                        : 'bg-white/8 border border-white/10 text-slate-200 rounded-bl-sm'
                     }`}
                   >
-                    <div
-                      dangerouslySetInnerHTML={{ __html: formatText(m.text) }}
-                    />
-                    <span className={`text-[9px] font-mono block mt-1.5 ${m.sender === 'user' ? 'text-pink-200' : 'text-gray-500'}`}>
-                      {m.timestamp}
-                    </span>
+                    {m.sender === 'ai' ? (
+                      <div dangerouslySetInnerHTML={{ __html: formatSafeMarkdown(m.text) }} />
+                    ) : (
+                      <span>{m.text}</span>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-2 mt-1 px-1">
+                    {m.timestamp && <span className="text-[10px] text-slate-400 font-mono">{m.timestamp}</span>}
+                    {m.sender === 'ai' && m.id !== 'welcome' && (
+                      <button
+                        type="button"
+                        onClick={() => copyReply(m.id, m.text)}
+                        className="inline-flex items-center gap-1 text-[10px] text-slate-400 hover:text-cyan-300 cursor-pointer"
+                      >
+                        {copiedId === m.id ? <Check size={11} className="text-emerald-400" /> : <Copy size={11} />}
+                        {copiedId === m.id ? 'Copied' : 'Copy'}
+                      </button>
+                    )}
                   </div>
                 </div>
               ))}
 
               {loading && (
-                <div className="flex gap-2.5 justify-start items-center">
-                  <div className="w-6 h-6 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center shrink-0">
-                    <Bot size={12} className="text-primary" />
-                  </div>
-                  <div className="bg-white/[0.04] border border-white/8 rounded-2xl rounded-bl-none px-4 py-3 text-xs flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary animate-ping" />
-                    <span className="text-gray-400 font-mono text-[10px]">Thinking...</span>
+                <div className="flex items-start">
+                  <div className="px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-white/8 border border-white/10 flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-bounce" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-sky-300 animate-bounce [animation-delay:0.15s]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-bounce [animation-delay:0.3s]" />
                   </div>
                 </div>
               )}
-
-              <div ref={messagesEndRef} />
+              <div ref={endRef} />
             </div>
 
-            {/* Quick Question Chips */}
-            <div className="px-4 py-2 border-t border-white/5 bg-black/20 flex gap-1.5 overflow-x-auto scrollbar-none">
-              {QUICK_QUESTIONS.map((q) => (
+            {/* Quick Prompt Chips */}
+            <div className="px-3.5 pb-2 flex items-center gap-1.5 overflow-x-auto">
+              {QUICK_PROMPTS.map((chip) => (
                 <button
-                  key={q}
-                  onClick={() => handleSend(q)}
+                  key={chip}
+                  type="button"
                   disabled={loading}
-                  className="shrink-0 text-[10px] font-mono px-2.5 py-1 rounded-full bg-white/5 hover:bg-primary/20 border border-white/10 hover:border-primary/40 text-gray-300 hover:text-white transition-all cursor-pointer whitespace-nowrap"
+                  onClick={() => sendMessage(chip)}
+                  className="shrink-0 px-3 py-1.5 rounded-full bg-white/6 hover:bg-white/14 border border-white/10 text-[11px] font-medium text-slate-200 transition-all cursor-pointer touch-manipulation disabled:opacity-50"
                 >
-                  {q}
+                  {chip}
                 </button>
               ))}
             </div>
 
-            {/* Input Bar */}
-            <div className="p-3 border-t border-white/8 bg-[#040209]/80">
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  handleSend();
-                }}
-                className="flex items-center gap-2"
+            {/* Composer */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                sendMessage();
+              }}
+              className="flex items-center gap-2 p-3 border-t border-white/10"
+            >
+              <input
+                ref={inputRef}
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Ask anything about Shouvik…"
+                className="flex-1 min-w-0 px-3.5 py-2.5 rounded-full bg-white/8 border border-white/12 focus:border-cyan-400/60 text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none"
+              />
+              <button
+                type="submit"
+                disabled={loading || !input.trim()}
+                aria-label="Send message"
+                className="w-10 h-10 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#04111c] flex items-center justify-center shrink-0 hover:opacity-95 active:scale-95 transition-all cursor-pointer disabled:opacity-40"
               >
-                <input
-                  type="text"
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask about skills, projects, rates..."
-                  className="flex-1 bg-white/5 border border-white/10 focus:border-primary px-3.5 py-2.5 rounded-xl text-xs text-white placeholder:text-gray-500 focus:outline-none transition-colors"
-                  disabled={loading}
-                />
-                <button
-                  type="submit"
-                  disabled={!input.trim() || loading}
-                  className="p-2.5 rounded-xl bg-primary hover:bg-primary/90 disabled:opacity-40 text-white transition-all shadow-[0_0_12px_rgba(255,0,127,0.3)] cursor-pointer shrink-0"
-                >
-                  <Send size={13} />
-                </button>
-              </form>
-            </div>
-
-          </motion.div>
+                <Send size={15} />
+              </button>
+            </form>
+          </motion.aside>
         )}
       </AnimatePresence>
-    </aside>
+    </div>
   );
 }

@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Official 3D Portfolio & Spatial Web Application Showcase of Shouvik Das.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#040209',
-    theme_color: '#ff007f',
+    background_color: '#060b16',
+    theme_color: '#06b6d4',
     icons: [
       {
         src: '/favicon.png',

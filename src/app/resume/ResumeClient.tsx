@@ -43,7 +43,7 @@ export default function ResumeClient() {
       particleCount: 50,
       spread: 60,
       origin: { y: 0.8 },
-      colors: ['#ff007f', '#8b5cf6', '#0ea5e9']
+      colors: ['#06b6d4', '#10b981', '#22d3ee']
     });
     setTimeout(() => setCopied(false), 2500);
   };
@@ -76,7 +76,7 @@ export default function ResumeClient() {
         <div className="max-w-5xl mx-auto px-6 relative z-10 print:max-w-full print:px-0">
           
           {/* Action Toolbar Header */}
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-8 p-4 rounded-2xl bg-[#090611]/80 border border-white/10 backdrop-blur-xl shadow-xl print:hidden">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-8 p-4 rounded-2xl glass-panel print:hidden">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping" />
               <span className="text-xs font-mono font-bold text-white tracking-wider">
@@ -90,7 +90,7 @@ export default function ResumeClient() {
             <div className="flex flex-wrap items-center gap-2.5">
               <button
                 onClick={handlePrint}
-                className="px-4 py-2 rounded-xl bg-primary/10 hover:bg-primary text-white text-xs font-mono font-bold border border-primary/30 hover:border-primary flex items-center gap-1.5 transition-all cursor-pointer shadow-[0_0_12px_rgba(255,0,127,0.2)]"
+                className="px-4 py-2 rounded-xl bg-primary/15 hover:bg-primary hover:text-[#04111c] text-white text-xs font-mono font-bold border border-primary/35 hover:border-primary flex items-center gap-1.5 transition-all cursor-pointer shadow-[0_0_14px_rgba(6,182,212,0.28)]"
               >
                 <Printer size={14} /> Print / Save as PDF
               </button>
@@ -149,8 +149,8 @@ export default function ResumeClient() {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-1.5 text-right font-mono text-xs text-gray-400 print:text-slate-600">
-                <a href="https://heylink.me/ShouvikDas/" target="_blank" rel="noreferrer" className="text-primary hover:underline flex items-center justify-end gap-1">
+              <div className="flex flex-col gap-1.5 text-left md:text-right font-mono text-xs text-gray-400 print:text-slate-600">
+                <a href="https://heylink.me/ShouvikDas/" target="_blank" rel="noreferrer" className="text-primary hover:underline flex items-center md:justify-end gap-1">
                   heylink.me/ShouvikDas <ExternalLink size={10} />
                 </a>
                 <a href="https://x.com/shouvikdas155" target="_blank" rel="noreferrer" className="hover:text-white">

@@ -39,7 +39,7 @@ export default function FloatingActionDock() {
   };
 
   return (
-    <aside aria-label="Quick Actions Dock" className="fixed bottom-6 right-6 z-40 print:hidden flex flex-col items-end gap-2">
+    <aside aria-label="Quick Actions Dock" className="fixed bottom-4 right-3 sm:bottom-6 sm:right-6 z-40 print:hidden flex flex-col items-end gap-2 scale-90 sm:scale-100 origin-bottom-right">
       <AnimatePresence>
         {isExpanded && (
           <motion.div

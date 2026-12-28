@@ -39,6 +39,7 @@ export default function BookingModal() {
   const [email, setEmail] = useState('');
   const [note, setNote] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -57,11 +58,11 @@ export default function BookingModal() {
     if (!name.trim() || !email.trim()) return;
 
     setLoading(true);
+    setSubmitError(null);
     sfx.playClick();
 
     try {
-      // Send booking inquiry to contact API
-      await fetch('/api/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -71,16 +72,21 @@ export default function BookingModal() {
         }),
       });
 
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data?.success === false) {
+        throw new Error(data?.error || 'Could not send booking request. Please try again or email shouvikdaswork@gmail.com.');
+      }
+
       setIsSubmitted(true);
       sfx.playChime();
       confetti({
-        particleCount: 80,
-        spread: 70,
+        particleCount: 70,
+        spread: 65,
         origin: { y: 0.6 },
-        colors: ['#ff007f', '#8b5cf6', '#0ea5e9'],
+        colors: ['#06b6d4', '#10b981', '#22d3ee'],
       });
-    } catch {
-      setIsSubmitted(true);
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : 'Network error. Please email shouvikdaswork@gmail.com directly.');
     } finally {
       setLoading(false);
     }
@@ -90,7 +96,7 @@ export default function BookingModal() {
 
   return (
     <div className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-xl bg-[#080415]/95 border border-primary/30 rounded-3xl p-6 sm:p-8 shadow-[0_0_60px_rgba(255,0,127,0.25)] max-h-[90vh] overflow-y-auto scrollbar-thin scrollbar-thumb-white/10">
+      <div role="dialog" aria-modal="true" className="relative w-full max-w-xl bg-[#07111f]/95 border border-cyan-400/30 rounded-3xl p-6 sm:p-8 shadow-[0_0_60px_rgba(6,182,212,0.22)] max-h-[90dvh] overflow-y-auto scrollbar-thin scrollbar-thumb-white/10">
         
         {/* Close button */}
         <button
@@ -218,10 +224,16 @@ export default function BookingModal() {
               </div>
             </div>
 
+            {submitError && (
+              <div role="alert" className="px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-400/35 text-xs text-rose-200">
+                {submitError}
+              </div>
+            )}
+
             <button
               type="submit"
               disabled={loading}
-              className="w-full mt-2 py-3 rounded-xl bg-primary hover:bg-primary/90 text-white font-bold text-xs tracking-wider flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(255,0,127,0.4)] cursor-pointer disabled:opacity-50"
+              className="w-full mt-2 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:opacity-95 text-[#04111c] font-bold text-xs tracking-wider flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(6,182,212,0.35)] cursor-pointer disabled:opacity-50"
             >
               {loading ? 'Submitting Schedule...' : 'Confirm Call Booking Request'} <ArrowRight size={14} />
             </button>

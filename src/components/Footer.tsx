@@ -96,14 +96,6 @@ export default function Footer() {
               </button>
 
               <button
-                onClick={openTerminal}
-                className="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-emerald-500/15 border border-white/10 hover:border-emerald-500/40 text-gray-300 hover:text-emerald-400 font-mono text-xs transition-all flex items-center gap-1.5 cursor-pointer"
-                title="Open Developer Terminal (Shortcut: ~)"
-              >
-                <Terminal size={14} /> <span>CLI ~</span>
-              </button>
-
-              <button
                 onClick={openCommandPalette}
                 className="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-primary/15 border border-white/10 hover:border-primary/40 text-gray-300 hover:text-primary font-mono text-xs transition-all flex items-center gap-1.5 cursor-pointer"
                 title="Command Palette (Shortcut: ⌘K)"

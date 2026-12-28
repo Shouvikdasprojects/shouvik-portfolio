@@ -3,444 +3,377 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Search, 
-  X, 
-  Sparkles, 
-  ExternalLink, 
-  FileText, 
-  Download, 
-  Printer, 
-  Mail, 
-  Volume2, 
-  VolumeX, 
-  Compass, 
-  Film, 
-  Layers, 
-  ChevronRight,
-  Command,
-  ArrowRight,
+import {
+  Search,
+  X,
+  Compass,
+  Layers,
+  Tv,
+  Sparkles,
+  FileText,
+  Download,
+  Mail,
+  Copy,
+  Check,
+  Calendar,
   Bot,
-  Terminal,
-  Calendar
+  Sun,
+  Moon,
+  ChevronRight,
+  ExternalLink,
+  Command,
 } from 'lucide-react';
 import { projectsList, socialLinks, youtubeChannels, personalInfo } from '@/lib/realData';
-import { sfx } from '@/lib/soundEffects';
 
 interface CommandItem {
   id: string;
   title: string;
   subtitle?: string;
-  category: 'Navigation' | 'Projects' | 'Socials & Media' | 'Actions';
+  category: 'Quick Actions' | 'Navigation' | 'Projects' | 'Socials & YouTube';
   icon: React.ReactNode;
   action: () => void;
   badge?: string;
 }
 
+function toSlug(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[^\w\s-]/g, '')
+    .replace(/[\s_-]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+const CATEGORIES: CommandItem['category'][] = [
+  'Quick Actions',
+  'Navigation',
+  'Projects',
+  'Socials & YouTube',
+];
+
 export default function CommandPalette() {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [activeCategory, setActiveCategory] = useState<'All' | CommandItem['category']>('All');
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [isMuted, setIsMuted] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
-  // Sync mute state on mount
-  useEffect(() => {
-    setIsMuted(sfx.getMuted());
-  }, [isOpen]);
+  const showToast = (msg: string) => {
+    setToast(msg);
+    setTimeout(() => setToast(null), 2200);
+  };
 
-  // Global keydown listener for Cmd+K / Ctrl+K and Escape
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
+    const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setIsOpen((prev) => {
-          if (!prev) sfx.playWarp();
-          return !prev;
-        });
+        setIsOpen((prev) => !prev);
       } else if (e.key === 'Escape' && isOpen) {
         e.preventDefault();
         setIsOpen(false);
       }
     };
+    const onCustomOpen = () => setIsOpen(true);
 
-    const handleCustomOpen = () => {
-      sfx.playWarp();
-      setIsOpen(true);
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    window.addEventListener('open-command-palette', handleCustomOpen);
-
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('open-command-palette', onCustomOpen);
     return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('open-command-palette', handleCustomOpen);
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('open-command-palette', onCustomOpen);
     };
   }, [isOpen]);
 
-  // Focus input when opened
   useEffect(() => {
     if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 50);
       document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-      setQuery('');
-      setSelectedIndex(0);
+      const t = setTimeout(() => inputRef.current?.focus(), 60);
+      return () => clearTimeout(t);
     }
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
+    document.body.style.overflow = '';
+    setQuery('');
+    setActiveCategory('All');
+    setSelectedIndex(0);
   }, [isOpen]);
 
-  // All searchable commands
-  const allCommands = useMemo<CommandItem[]>(() => {
-    const list: CommandItem[] = [
-      // 1. Actions
+  const closeAndRun = (fn: () => void) => {
+    setIsOpen(false);
+    fn();
+  };
+
+  const allItems: CommandItem[] = useMemo(() => {
+    const actions: CommandItem[] = [
       {
-        id: 'action-book-call',
-        title: 'Schedule a 1-on-1 Call',
-        subtitle: 'Open 1-Click Discovery Call Scheduler (IST, EST, PST, GMT)',
-        category: 'Actions',
-        icon: <Calendar size={16} className="text-cyan-400" />,
-        action: () => {
-          setIsOpen(false);
-          window.dispatchEvent(new CustomEvent('open-booking-modal'));
-        },
-        badge: '1-CLICK'
-      },
-      {
-        id: 'action-ai-assistant',
+        id: 'act-ai',
         title: 'Ask AI Portfolio Assistant',
-        subtitle: 'Interactive AI chat about Shouvik’s skills, projects & availability',
-        category: 'Actions',
-        icon: <Bot size={16} className="text-primary animate-pulse" />,
-        action: () => {
-          setIsOpen(false);
-          window.dispatchEvent(new CustomEvent('open-ai-chat'));
-        },
-        badge: 'AI LIVE'
+        subtitle: 'Instant answers about projects, skills & hiring',
+        category: 'Quick Actions',
+        icon: <Bot size={16} className="text-cyan-300" />,
+        badge: 'AI',
+        action: () => closeAndRun(() => window.dispatchEvent(new CustomEvent('open-ai-chat'))),
       },
       {
-        id: 'action-developer-terminal',
-        title: 'Open CyberOS Developer Terminal',
-        subtitle: 'Interactive retro terminal shell (Shortcut: ~)',
-        category: 'Actions',
-        icon: <Terminal size={16} className="text-emerald-400" />,
-        action: () => {
-          setIsOpen(false);
-          window.dispatchEvent(new CustomEvent('open-terminal'));
-        },
-        badge: 'CLI ~'
+        id: 'act-book',
+        title: 'Book a Discovery Call',
+        subtitle: 'Schedule a 1-on-1 meeting with Shouvik',
+        category: 'Quick Actions',
+        icon: <Calendar size={16} className="text-emerald-300" />,
+        action: () => closeAndRun(() => window.dispatchEvent(new CustomEvent('open-booking-modal'))),
       },
       {
-        id: 'action-resume-view',
-        title: 'Open Executive Resume / CV',
-        subtitle: 'View full interactive resume and verified credentials',
-        category: 'Actions',
-        icon: <FileText size={16} className="text-primary" />,
-        action: () => { router.push('/resume'); setIsOpen(false); },
-        badge: 'HOT'
-      },
-      {
-        id: 'action-resume-download',
-        title: 'Download Resume PDF',
-        subtitle: 'Save Shouvik_Das_Resume.pdf to your device',
-        category: 'Actions',
-        icon: <Download size={16} className="text-emerald-400" />,
-        action: () => {
-          const a = document.createElement('a');
-          a.href = personalInfo.resumeUrl;
-          a.download = 'Shouvik_Das_Resume.pdf';
-          a.click();
-          setIsOpen(false);
-        },
-        badge: 'PDF'
-      },
-      {
-        id: 'action-copy-email',
-        title: 'Copy Email Address',
+        id: 'act-email',
+        title: 'Copy Contact Email',
         subtitle: personalInfo.email,
-        category: 'Actions',
-        icon: <Mail size={16} className="text-cyan-400" />,
+        category: 'Quick Actions',
+        icon: <Copy size={16} className="text-cyan-300" />,
         action: () => {
-          navigator.clipboard.writeText(personalInfo.email);
-          sfx.playChime();
-          alert(`📋 Copied: ${personalInfo.email}`);
-          setIsOpen(false);
-        }
-      },
-      {
-        id: 'action-toggle-sound',
-        title: isMuted ? 'Turn Sound FX ON' : 'Mute Sound FX',
-        subtitle: 'Cyberpunk Web Audio synthesizer',
-        category: 'Actions',
-        icon: isMuted ? <VolumeX size={16} className="text-gray-400" /> : <Volume2 size={16} className="text-primary animate-pulse" />,
-        action: () => {
-          const newState = sfx.toggleMute();
-          setIsMuted(newState);
+          navigator.clipboard?.writeText(personalInfo.email).catch(() => {});
+          showToast(`Copied ${personalInfo.email}`);
         },
-        badge: isMuted ? 'MUTED' : 'ACTIVE'
-      },
-
-      // 2. Navigation
-      {
-        id: 'nav-home',
-        title: 'Home',
-        subtitle: 'Landing page & Hero Section',
-        category: 'Navigation',
-        icon: <Compass size={16} className="text-pink-500" />,
-        action: () => { router.push('/'); setIsOpen(false); }
       },
       {
-        id: 'nav-about',
-        title: 'About Shouvik',
-        subtitle: 'Creative journey, hobbies, travel logs & skills',
-        category: 'Navigation',
-        icon: <Sparkles size={16} className="text-yellow-400" />,
-        action: () => { router.push('/about'); setIsOpen(false); }
-      },
-      {
-        id: 'nav-projects',
-        title: 'Projects Showcase',
-        subtitle: 'Explore 3D Web & Full-Stack builds',
-        category: 'Navigation',
-        icon: <Layers size={16} className="text-secondary" />,
-        action: () => { router.push('/projects'); setIsOpen(false); }
-      },
-      {
-        id: 'nav-articles',
-        title: 'Tech Discoveries Blog',
-        subtitle: 'Real-time AI & tech articles',
-        category: 'Navigation',
-        icon: <FileText size={16} className="text-blue-400" />,
-        action: () => { router.push('/articles'); setIsOpen(false); }
-      },
-      {
-        id: 'nav-uploads',
-        title: 'Latest Uploads Stream',
-        subtitle: 'Videos, vlogs, and reels feed',
-        category: 'Navigation',
-        icon: <Film size={16} className="text-red-400" />,
-        action: () => { router.push('/uploads'); setIsOpen(false); }
-      },
-      {
-        id: 'nav-contact',
-        title: 'Contact / Hire Me',
-        subtitle: 'Send direct inquiry or collaborate',
-        category: 'Navigation',
-        icon: <Mail size={16} className="text-primary" />,
-        action: () => { router.push('/contact'); setIsOpen(false); }
-      },
-
-      // 3. Projects
-      ...projectsList.map((p) => ({
-        id: `proj-${p.title}`,
-        title: p.title,
-        subtitle: p.description,
-        category: 'Projects' as const,
-        icon: <Layers size={16} className="text-primary" />,
+        id: 'act-mode',
+        title: 'Toggle Dark / Light Glass Mode',
+        subtitle: 'Switch between dark & frosted light glass',
+        category: 'Quick Actions',
+        icon: <Sun size={16} className="text-amber-300" />,
         action: () => {
-          if (p.demoUrl) window.open(p.demoUrl, '_blank');
-          else router.push('/projects');
-          setIsOpen(false);
+          const cur = document.documentElement.getAttribute('data-mode') === 'light' ? 'light' : 'dark';
+          const next = cur === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-mode', next);
+          try { localStorage.setItem('shouvik_color_mode', next); } catch {}
+          showToast(`Switched to ${next === 'light' ? 'Light' : 'Dark'} Glass`);
         },
-        badge: 'LAUNCH'
-      })),
-
-      // 4. Socials & YouTube
-      ...youtubeChannels.map((yt) => ({
-        id: `yt-${yt.name}`,
-        title: yt.name,
-        subtitle: `${yt.focus} • ${yt.subscribers}`,
-        category: 'Socials & Media' as const,
-        icon: <Film size={16} className="text-red-500" />,
-        action: () => {
-          if (yt.url) window.open(yt.url, '_blank');
-          setIsOpen(false);
-        },
-        badge: 'YOUTUBE'
-      })),
-      ...socialLinks.map((s) => ({
-        id: `soc-${s.name}`,
-        title: s.name,
-        subtitle: `${s.username} • ${s.description}`,
-        category: 'Socials & Media' as const,
-        icon: <ExternalLink size={16} className="text-cyan-400" />,
-        action: () => {
-          if (s.url) window.open(s.url, '_blank');
-          setIsOpen(false);
-        },
-        badge: s.type.toUpperCase()
-      }))
+      },
+      {
+        id: 'act-resume',
+        title: 'Download Resume PDF',
+        subtitle: 'Shouvik_Das_Resume.pdf',
+        category: 'Quick Actions',
+        icon: <Download size={16} className="text-emerald-300" />,
+        action: () =>
+          closeAndRun(() => {
+            const a = document.createElement('a');
+            a.href = personalInfo.resumeUrl;
+            a.download = 'Shouvik_Das_Resume.pdf';
+            a.click();
+          }),
+      },
     ];
 
-    return list;
-  }, [router, isMuted]);
+    const nav: CommandItem[] = [
+      { id: 'nav-home', title: 'Home', subtitle: 'Overview & flagship work', category: 'Navigation', icon: <Compass size={16} className="text-cyan-300" />, action: () => closeAndRun(() => router.push('/')) },
+      { id: 'nav-projects', title: 'Projects', subtitle: `${projectsList.length} shipped apps & case studies`, category: 'Navigation', icon: <Layers size={16} className="text-cyan-300" />, action: () => closeAndRun(() => router.push('/projects')) },
+      { id: 'nav-about', title: 'About', subtitle: 'Bio, experience & capabilities', category: 'Navigation', icon: <Sparkles size={16} className="text-emerald-300" />, action: () => closeAndRun(() => router.push('/about')) },
+      { id: 'nav-articles', title: 'Articles & News', subtitle: 'Tech writing & latest updates', category: 'Navigation', icon: <FileText size={16} className="text-cyan-300" />, action: () => closeAndRun(() => router.push('/articles')) },
+      { id: 'nav-socials', title: 'Socials Directory', subtitle: 'All channels & creator links', category: 'Navigation', icon: <Tv size={16} className="text-emerald-300" />, action: () => closeAndRun(() => router.push('/socials')) },
+      { id: 'nav-resume', title: 'Executive Resume', subtitle: 'Interactive CV & print view', category: 'Navigation', icon: <FileText size={16} className="text-cyan-300" />, action: () => closeAndRun(() => router.push('/resume')) },
+      { id: 'nav-contact', title: 'Contact', subtitle: 'Send a direct message', category: 'Navigation', icon: <Mail size={16} className="text-emerald-300" />, action: () => closeAndRun(() => router.push('/contact')) },
+    ];
 
-  // Filter commands by query
-  const filteredCommands = useMemo(() => {
-    if (!query.trim()) return allCommands;
-    const clean = query.toLowerCase().trim();
-    return allCommands.filter(
-      (cmd) =>
-        cmd.title.toLowerCase().includes(clean) ||
-        (cmd.subtitle && cmd.subtitle.toLowerCase().includes(clean)) ||
-        cmd.category.toLowerCase().includes(clean)
-    );
-  }, [allCommands, query]);
+    const projects: CommandItem[] = projectsList.map((p, i) => ({
+      id: `proj-${i}`,
+      title: p.title,
+      subtitle: p.techStack.slice(0, 4).join(' · '),
+      category: 'Projects',
+      badge: i === 0 ? 'FLAGSHIP' : 'CASE STUDY',
+      icon: <Layers size={16} className="text-cyan-300" />,
+      action: () => closeAndRun(() => router.push(`/projects/${toSlug(p.title)}`)),
+    }));
 
-  // Handle arrow key navigation
-  const handleKeyDown = (e: React.KeyboardEvent) => {
+    const socials: CommandItem[] = [
+      ...youtubeChannels.map((ch, i) => ({
+        id: `yt-${i}`,
+        title: ch.name,
+        subtitle: ch.focus,
+        category: 'Socials & YouTube' as const,
+        badge: 'YT',
+        icon: <Tv size={16} className="text-emerald-300" />,
+        action: () => closeAndRun(() => window.open(ch.url, '_blank', 'noreferrer')),
+      })),
+      ...socialLinks.slice(0, 8).map((s, i) => ({
+        id: `soc-${i}`,
+        title: s.name,
+        subtitle: s.username || s.url,
+        category: 'Socials & YouTube' as const,
+        icon: <ExternalLink size={15} className="text-cyan-300" />,
+        action: () => closeAndRun(() => window.open(s.url, '_blank', 'noreferrer')),
+      })),
+    ];
+
+    return [...actions, ...nav, ...projects, ...socials];
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [router]);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return allItems.filter((item) => {
+      if (activeCategory !== 'All' && item.category !== activeCategory) return false;
+      if (!q) return true;
+      return (
+        item.title.toLowerCase().includes(q) ||
+        (item.subtitle || '').toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q)
+      );
+    });
+  }, [allItems, query, activeCategory]);
+
+  useEffect(() => {
+    setSelectedIndex(0);
+  }, [query, activeCategory]);
+
+  const handleListKeyDown = (e: React.KeyboardEvent) => {
+    if (!filtered.length) return;
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      sfx.playHover();
-      setSelectedIndex((prev) => (prev + 1) % Math.max(1, filteredCommands.length));
+      setSelectedIndex((i) => (i + 1) % filtered.length);
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      sfx.playHover();
-      setSelectedIndex((prev) => (prev - 1 + filteredCommands.length) % Math.max(1, filteredCommands.length));
+      setSelectedIndex((i) => (i - 1 + filtered.length) % filtered.length);
     } else if (e.key === 'Enter') {
       e.preventDefault();
-      if (filteredCommands[selectedIndex]) {
-        sfx.playClick();
-        filteredCommands[selectedIndex].action();
-      }
+      filtered[selectedIndex]?.action();
     }
   };
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-[#040209]/80 backdrop-blur-2xl"
-          onClick={() => setIsOpen(false)}
-        >
+    <>
+      {/* In-app Liquid Glass Toast (replaces native alert) */}
+      <AnimatePresence>
+        {toast && (
           <motion.div
-            initial={{ scale: 0.95, y: -20, opacity: 0 }}
-            animate={{ scale: 1, y: 0, opacity: 1 }}
-            exit={{ scale: 0.95, y: -20, opacity: 0 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 260 }}
-            className="relative w-full max-w-2xl bg-[#090614]/95 border border-white/10 rounded-2xl shadow-[0_0_60px_rgba(255,0,127,0.25)] overflow-hidden flex flex-col max-h-[75vh]"
-            onClick={(e) => e.stopPropagation()}
-            onKeyDown={handleKeyDown}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 16 }}
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] px-4 py-2.5 rounded-full bg-[#07111f]/92 backdrop-blur-2xl border border-emerald-400/40 text-xs font-semibold text-white flex items-center gap-2 shadow-[0_12px_36px_rgba(0,0,0,0.45)]"
           >
-            {/* Ambient inner glows */}
-            <div className="absolute -top-24 -left-24 w-48 h-48 bg-primary/20 rounded-full filter blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-24 -right-24 w-48 h-48 bg-secondary/20 rounded-full filter blur-3xl pointer-events-none" />
+            <Check size={14} className="text-emerald-400" />
+            {toast}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-            {/* Search Input Bar */}
-            <div className="relative flex items-center gap-3 px-5 py-4 border-b border-white/10 shrink-0">
-              <Search size={18} className="text-primary animate-pulse shrink-0" />
-              <input
-                ref={inputRef}
-                type="text"
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setSelectedIndex(0);
-                }}
-                placeholder="Type a command, project, channel, or page... (↑↓ to navigate)"
-                className="w-full bg-transparent text-sm text-white placeholder-gray-500 outline-none font-mono"
-              />
-              {query && (
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
+            onClick={() => setIsOpen(false)}
+            className="fixed inset-0 z-[100] flex items-start justify-center p-3 sm:p-6 pt-[8vh] sm:pt-[12vh] bg-black/65 backdrop-blur-md"
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Command Center"
+              initial={{ opacity: 0, scale: 0.96, y: -10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: -10 }}
+              transition={{ duration: 0.18 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-2xl max-h-[84dvh] flex flex-col rounded-3xl overflow-hidden bg-[#07111f]/92 backdrop-blur-2xl border border-white/15 shadow-[0_28px_80px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.18)]"
+            >
+              {/* Search Header */}
+              <div className="flex items-center gap-3 px-4 sm:px-5 py-3.5 border-b border-white/10">
+                <Search size={18} className="text-cyan-300 shrink-0" />
+                <input
+                  ref={inputRef}
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  onKeyDown={handleListKeyDown}
+                  placeholder="Search projects, pages, actions, channels…"
+                  className="w-full bg-transparent text-sm sm:text-base text-white placeholder:text-slate-400 focus:outline-none"
+                />
                 <button
-                  onClick={() => setQuery('')}
-                  className="text-gray-500 hover:text-white text-xs font-mono p-1"
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  aria-label="Close Command Center"
+                  className="w-9 h-9 rounded-full bg-white/8 hover:bg-white/16 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white shrink-0 cursor-pointer"
                 >
-                  CLEAR
+                  <X size={16} />
                 </button>
-              )}
-              <div className="flex items-center gap-1 bg-white/5 border border-white/10 px-2 py-1 rounded text-[10px] font-mono text-gray-400 shrink-0">
-                <span>ESC</span>
               </div>
-            </div>
 
-            {/* Results List */}
-            <div className="overflow-y-auto p-3 space-y-1 scrollbar-thin scrollbar-thumb-white/10 flex-1">
-              {filteredCommands.length === 0 ? (
-                <div className="text-center py-12 text-gray-500 font-mono text-xs">
-                  No commands or projects match &ldquo;{query}&rdquo;
-                </div>
-              ) : (
-                filteredCommands.map((cmd, idx) => {
-                  const isSelected = selectedIndex === idx;
-                  return (
-                    <div
-                      key={cmd.id}
-                      onClick={() => {
-                        sfx.playClick();
-                        cmd.action();
-                      }}
-                      onMouseEnter={() => {
-                        setSelectedIndex(idx);
-                        sfx.playHover();
-                      }}
-                      className={`flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl cursor-pointer transition-all duration-150 ${
-                        isSelected
-                          ? 'bg-gradient-to-r from-primary/20 via-secondary/15 to-transparent border border-primary/40 shadow-[0_0_15px_rgba(255,0,127,0.15)] translate-x-1'
-                          : 'hover:bg-white/5 border border-transparent'
-                      }`}
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${isSelected ? 'bg-primary/20 text-white' : 'bg-white/5 text-gray-400'}`}>
-                          {cmd.icon}
-                        </div>
-                        <div className="min-w-0">
-                          <span className={`text-xs font-bold font-mono block truncate ${isSelected ? 'text-white' : 'text-gray-200'}`}>
-                            {cmd.title}
-                          </span>
-                          {cmd.subtitle && (
-                            <span className="text-[10px] text-gray-500 font-mono block truncate">
-                              {cmd.subtitle}
-                            </span>
+              {/* Touch-friendly Category Chips */}
+              <div className="flex items-center gap-1.5 px-4 sm:px-5 py-2.5 border-b border-white/10 overflow-x-auto no-scrollbar">
+                {(['All', ...CATEGORIES] as const).map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveCategory(cat)}
+                    className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer touch-manipulation ${
+                      activeCategory === cat
+                        ? 'bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#04111c] font-bold shadow-[0_0_14px_rgba(6,182,212,0.3)]'
+                        : 'bg-white/6 hover:bg-white/12 border border-white/10 text-slate-300'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+
+              {/* Scrollable Results (Touch-Friendly 48px+ rows) */}
+              <div ref={listRef} className="flex-1 overflow-y-auto p-2.5 sm:p-3 space-y-1 overscroll-contain">
+                {filtered.length === 0 ? (
+                  <div className="py-12 text-center text-sm text-slate-400">
+                    No matches for &ldquo;{query}&rdquo;. Try searching <strong>CodeWA</strong>, <strong>Resume</strong>, or <strong>Email</strong>.
+                  </div>
+                ) : (
+                  filtered.map((item, idx) => {
+                    const isSelected = idx === selectedIndex;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onMouseEnter={() => setSelectedIndex(idx)}
+                        onClick={item.action}
+                        className={`w-full min-h-[50px] flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-left transition-all cursor-pointer touch-manipulation ${
+                          isSelected
+                            ? 'bg-gradient-to-r from-cyan-500/18 to-emerald-500/16 border border-cyan-400/30'
+                            : 'border border-transparent hover:bg-white/6 active:bg-white/12'
+                        }`}
+                      >
+                        <span className="w-9 h-9 rounded-xl bg-white/8 border border-white/10 flex items-center justify-center shrink-0">
+                          {item.icon}
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-2">
+                            <span className="text-sm font-semibold text-white truncate">{item.title}</span>
+                            {item.badge && (
+                              <span className="shrink-0 px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-[10px] font-mono font-bold text-cyan-200">
+                                {item.badge}
+                              </span>
+                            )}
+                          </div>
+                          {item.subtitle && (
+                            <p className="text-xs text-slate-400 truncate mt-0.5">{item.subtitle}</p>
                           )}
                         </div>
-                      </div>
+                        <ChevronRight size={15} className="text-slate-400 shrink-0" />
+                      </button>
+                    );
+                  })
+                )}
+              </div>
 
-                      <div className="flex items-center gap-2 shrink-0">
-                        {cmd.badge && (
-                          <span className={`text-[8px] font-mono font-bold px-2 py-0.5 rounded uppercase tracking-wider ${
-                            cmd.badge === 'HOT' ? 'bg-primary text-white' :
-                            cmd.badge === 'PDF' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' :
-                            'bg-white/5 text-gray-400 border border-white/10'
-                          }`}>
-                            {cmd.badge}
-                          </span>
-                        )}
-                        <span className="text-[9px] font-mono text-gray-500 hidden sm:inline-block">
-                          {cmd.category}
-                        </span>
-                        <ChevronRight size={12} className={`transition-transform ${isSelected ? 'text-primary translate-x-0.5' : 'text-gray-600'}`} />
-                      </div>
-                    </div>
-                  );
-                })
-              )}
-            </div>
-
-            {/* Footer Navigation Hints */}
-            <div className="px-4 py-3 bg-[#06040d] border-t border-white/5 flex justify-between items-center text-[10px] font-mono text-gray-500 shrink-0">
-              <div className="flex items-center gap-3">
-                <span className="flex items-center gap-1">
-                  <span className="bg-white/10 px-1.5 py-0.5 rounded text-gray-300">↑↓</span> to navigate
+              {/* Footer Hints */}
+              <div className="hidden sm:flex items-center justify-between px-5 py-2.5 border-t border-white/10 text-[11px] font-mono text-slate-400">
+                <span className="flex items-center gap-1.5">
+                  <Command size={12} className="text-cyan-300" /> Command Center · {filtered.length} items
                 </span>
-                <span className="flex items-center gap-1">
-                  <span className="bg-white/10 px-1.5 py-0.5 rounded text-gray-300">↵</span> to execute
+                <span className="flex items-center gap-3">
+                  <span>↑↓ Navigate</span>
+                  <span>↵ Select</span>
+                  <span>Esc Close</span>
                 </span>
               </div>
-              <div className="flex items-center gap-1 text-primary">
-                <Sparkles size={10} />
-                <span>COMMAND CENTER</span>
-              </div>
-            </div>
+            </motion.div>
           </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

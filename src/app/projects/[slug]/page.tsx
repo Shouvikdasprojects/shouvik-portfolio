@@ -44,11 +44,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   if (!project) {
     return {
-      title: 'Project Case Study Not Found | Shouvik Das',
+      title: 'Project Case Study Not Found',
     };
   }
 
-  const title = `${project.title} — Architectural Case Study & System Specs | Shouvik Das`;
+  const title = `${project.title} — Architectural Case Study & System Specs`;
   const description = project.details?.tagline || project.description;
 
   return {
@@ -160,14 +160,26 @@ export default async function ProjectCaseStudyPage({ params }: { params: Promise
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
                 <span className="text-xs font-mono font-bold text-white">LIVE AT EDGE RUNTIME</span>
               </div>
-              <a
-                href={project.demoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="px-6 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-white font-bold text-xs tracking-wider flex items-center gap-1.5 shadow-[0_0_15px_rgba(255,0,127,0.4)] transition-all cursor-pointer"
-              >
-                Launch Live App <ExternalLink size={13} />
-              </a>
+              <div className="flex flex-wrap items-center gap-2.5">
+                {'githubUrl' in project && project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs tracking-wider border border-white/15 flex items-center gap-1.5 transition-all cursor-pointer"
+                  >
+                    Source Code <ExternalLink size={13} />
+                  </a>
+                )}
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-6 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-[#04111c] font-bold text-xs tracking-wider flex items-center gap-1.5 shadow-[0_0_18px_var(--primary-glow)] transition-all cursor-pointer"
+                >
+                  Launch Live App <ExternalLink size={13} />
+                </a>
+              </div>
             </div>
           </div>
 

@@ -1,10 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { Suspense } from 'react';
-import Background3D from '@/components/3d/Background3D';
 import ConsoleGuard from '@/components/ui/ConsoleGuard';
 import CommandPalette from '@/components/CommandPalette';
-import FloatingActionDock from '@/components/FloatingActionDock';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://shouvikdasportfolio.qzz.io'),
@@ -54,22 +51,13 @@ export const metadata: Metadata = {
     siteName: 'Shouvik Das',
     locale: 'en_US',
     type: 'website',
-    images: [
-      {
-        url: 'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=1200&auto=format&fit=crop&q=80',
-        width: 1200,
-        height: 630,
-        alt: 'Shouvik Das — UI/UX Architect & Web3D Developer Portfolio',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Shouvik Das | UI/UX Architect · Web3D Developer',
-    description: 'India\'s premier 3D portfolio — Next.js 16, Three.js, 25K+ creator audience. Open for hire.',
+    title: 'Shouvik Das | UI/UX Architect · Full-Stack & API Builder',
+    description: 'Portfolio of Shouvik Das — Next.js 16, NestJS, CodeWA, 25K+ creator audience. Open for projects.',
     creator: '@shouvikdas155',
     site: '@shouvikdas155',
-    images: ['https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=1200&auto=format&fit=crop&q=80'],
   },
   verification: {
     google: 'wlSD6-PTK-u0iUrOjISyX4u0xX3PQMMXllSrNZ_vVEs',
@@ -91,9 +79,7 @@ export const metadata: Metadata = {
 };
 
 import ScrollProgress from '@/components/ScrollProgress';
-import SpotlightCursor from '@/components/SpotlightCursor';
 import AIAssistant from '@/components/AIAssistant';
-import DeveloperTerminal from '@/components/DeveloperTerminal';
 import BookingModal from '@/components/BookingModal';
 
 export default function RootLayout({
@@ -175,35 +161,39 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className="scroll-smooth bg-[#040209]" data-scroll-behavior="smooth">
+    <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* Preconnect for performance */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Prevent theme flash on load */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var m=localStorage.getItem('shouvik_color_mode');if(m==='light'||m==='dark'){document.documentElement.setAttribute('data-mode',m);}else{document.documentElement.setAttribute('data-mode','dark');}}catch(e){}})();`,
+          }}
+        />
         {/* Rich Schema JSON-LD */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph) }}
         />
       </head>
-      <body className="antialiased font-sans bg-transparent">
+      <body className="antialiased font-sans">
         {/* Global scroll progress bar */}
         <ScrollProgress />
 
-        {/* Cursor spotlight effect */}
-        <SpotlightCursor />
+        {/* Pure CSS Raindrop Liquid Glass backdrop (no WebGL lag) */}
+        <div className="liquid-backdrop" aria-hidden="true">
+          <span className="liquid-orb orb-a" />
+          <span className="liquid-orb orb-b" />
+          <span className="liquid-orb orb-c" />
+        </div>
 
-        {/* Intercepts and silences three-party deprecations */}
+        {/* Intercepts and silences third-party deprecations */}
         <ConsoleGuard />
 
-        {/* Global Continuous 3D WebGL cosmos fixed in the background */}
-        <Suspense fallback={null}>
-          <Background3D />
-        </Suspense>
-
-        {/* Global Standout Features */}
+        {/* Global Search (⌘K) */}
         <CommandPalette />
-        <FloatingActionDock />
 
         {/* 1-Click Meeting / Discovery Call Booking Modal */}
         <BookingModal />
@@ -211,9 +201,6 @@ export default function RootLayout({
         {/* AI Portfolio Assistant */}
         <AIAssistant />
 
-        {/* Retro Developer Terminal (Shortcut: ` or ~) */}
-        <DeveloperTerminal />
-        
         {/* Main layout contents */}
         {children}
       </body>

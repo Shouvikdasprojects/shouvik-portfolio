@@ -1,16 +1,32 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 
+function escHtml(value: unknown): string {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 export async function POST(request: Request) {
   try {
-    const { name, email, message } = await request.json();
+    const body = await request.json();
+    const name = String(body?.name ?? '').trim();
+    const email = String(body?.email ?? '').trim();
+    const message = String(body?.message ?? '').trim();
 
     if (!name || !email || !message) {
-      return NextResponse.json({ 
-        success: false, 
-        error: "Please fill in all fields (name, email, message)." 
+      return NextResponse.json({
+        success: false,
+        error: "Please fill in all fields (name, email, message)."
       }, { status: 400 });
     }
+
+    const safeName = escHtml(name);
+    const safeEmail = escHtml(email);
+    const safeMessage = escHtml(message);
 
     console.log(`✉️ Contact Form Submission:
     Name: ${name}
@@ -46,25 +62,21 @@ export async function POST(request: Request) {
         },
       });
 
-      // Dispatch mail
+      // Dispatch mail (use authenticated smtpUser as From to prevent spoofing/DMARC rejection)
       await transporter.sendMail({
-        from: `"${name}" <${email}>`,
+        from: `"Shouvik Das Portfolio" <${smtpUser}>`,
         to: recipientEmail,
         replyTo: email,
-        subject: `💼 Portfolio Contact Form: Message from ${name}`,
-        text: `You received a new message from your portfolio contact form:
-        
-Name: ${name}
-Email: ${email}
-Message: ${message}`,
+        subject: `Portfolio Contact: Message from ${name}`,
+        text: `You received a new message from your portfolio contact form:\n\nName: ${name}\nEmail: ${email}\nMessage: ${message}`,
         html: `
-          <div style="font-family: sans-serif; padding: 20px; border: 1px solid #eee; border-radius: 8px; max-width: 600px; background-color: #0c0a18; color: #fff;">
-            <h2 style="color: #ff007f; margin-bottom: 20px; font-weight: 900; border-bottom: 1px solid #221c38; padding-bottom: 10px;">💼 New Portfolio Inquiry</h2>
-            <p style="margin: 8px 0;"><strong style="color: #ff007f;">Name:</strong> ${name}</p>
-            <p style="margin: 8px 0;"><strong style="color: #ff007f;">Email:</strong> <a href="mailto:${email}" style="color: #8b5cf6; text-decoration: none;">${email}</a></p>
-            <hr style="border: 0; border-top: 1px solid #221c38; margin: 20px 0;" />
-            <p><strong style="color: #ff007f;">Message:</strong></p>
-            <p style="white-space: pre-wrap; background: #161226; padding: 15px; border-radius: 6px; color: #e2e8f0; line-height: 1.6; border: 1px solid #261f42;">${message}</p>
+          <div style="font-family: sans-serif; padding: 20px; border: 1px solid #1e293b; border-radius: 12px; max-width: 600px; background-color: #060b16; color: #f8fafc;">
+            <h2 style="color: #06b6d4; margin-bottom: 18px; font-weight: 800; border-bottom: 1px solid #1e293b; padding-bottom: 10px;">New Portfolio Inquiry</h2>
+            <p style="margin: 8px 0;"><strong style="color: #22d3ee;">Name:</strong> ${safeName}</p>
+            <p style="margin: 8px 0;"><strong style="color: #22d3ee;">Email:</strong> <a href="mailto:${safeEmail}" style="color: #34d399; text-decoration: none;">${safeEmail}</a></p>
+            <hr style="border: 0; border-top: 1px solid #1e293b; margin: 18px 0;" />
+            <p><strong style="color: #22d3ee;">Message:</strong></p>
+            <p style="white-space: pre-wrap; background: #0f172a; padding: 14px; border-radius: 8px; color: #e2e8f0; line-height: 1.6; border: 1px solid #1e293b;">${safeMessage}</p>
           </div>
         `,
       });
@@ -104,9 +116,9 @@ Message: ${message}`,
           to: recipientEmail,
           subject: `💼 Portfolio Contact Form Submission from ${name}`,
           html: `<p>You received a new message from your portfolio contact form:</p>
-                 <p><strong>Name:</strong> ${name}</p>
-                 <p><strong>Email:</strong> ${email}</p>
-                 <p><strong>Message:</strong> ${message}</p>`
+                 <p><strong>Name:</strong> ${safeName}</p>
+                 <p><strong>Email:</strong> ${safeEmail}</p>
+                 <p><strong>Message:</strong> ${safeMessage}</p>`
         }),
       });
 
@@ -120,7 +132,13 @@ Message: ${message}`,
       Name: ${name}
       Email: ${email}
       Message: ${message}`);
-      console.warn("⚠️ Nodemailer SMTP, Formspree Endpoint, or Resend Key is not configured! Submission logged in server console. To enable direct Gmail delivery, check walkthrough.md!");
+      console.warn("⚠️ Nodemailer SMTP, Formspree Endpoint, or Resend Key is not configured!");
+      if (process.env.NODE_ENV === 'production') {
+        return NextResponse.json({
+          success: false,
+          error: "Email delivery service is not configured right now. Please email shouvikdaswork@gmail.com directly."
+        }, { status: 503 });
+      }
     }
 
     return NextResponse.json({ 

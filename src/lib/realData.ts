@@ -175,7 +175,7 @@ export const youtubeChannels = [
     avatar: "https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg", // YouTube Logo
     recentVideo: {
       title: "Kiyotaka vs Nanase 🔥💯 | Classroom of the Elite Season 4 Episode 11 #anime #animeedits #shorts",
-      thumbnail: "https://i.ytimg.com/vi/lcv3oai1dco/maxresdefault.jpg",
+      thumbnail: "/assets/animenation.jpg",
       views: "Click to watch",
       published: "Active"
     }
@@ -188,7 +188,7 @@ export const youtubeChannels = [
     avatar: "https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg", // YouTube Logo
     recentVideo: {
       title: "☆𝗠𝗮𝗸𝗶 & 𝗨𝗺𝗶 𝗦𝗹𝗲𝗲𝗽 𝗧𝗼𝗴𝗲𝘁𝗵𝗲er👀✨?」- Class De-2 Banme Ni Kawai EP9 #anime #shorts",
-      thumbnail: "https://i.ytimg.com/vi/JW7GB5i164o/maxresdefault.jpg",
+      thumbnail: "/assets/7media.jpg",
       views: "Click to watch",
       published: "Active"
     }
@@ -209,6 +209,39 @@ export const youtubeChannels = [
 ];
 
 export const projectsList = [
+  {
+    title: "CodeWA v1.0.1",
+    description: "A modern self-hosted WhatsApp API Gateway engineered with NestJS 11, React 19, and a low-RAM Baileys 7.2.4 engine (~30–80 MB/session). Ships with 208 REST endpoints, 15-locale frosted dashboard, built-in anti-ban guardrails, HMAC-SHA256 webhooks, 12 sandboxed plugins, and n8n community nodes — Render Free Tier & Neon PostgreSQL ready with zero Docker required.",
+    techStack: ["NestJS 11", "TypeScript 6", "React 19", "Baileys 7.2.4", "PostgreSQL (Neon)", "Socket.IO", "n8n", "Render", "Cloudflare Pages", "Tailwind CSS v4"],
+    imageUrl: "/assets/codewa.png",
+    demoUrl: "https://codewa-website.pages.dev",
+    githubUrl: "https://github.com/Shouvikdasprojects/CodeWA",
+    featured: true,
+    details: {
+      tagline: "Self-Hosted WhatsApp API Gateway — Low-RAM Baileys, Anti-Ban Guardrails & 208 REST Endpoints.",
+      overview: "CodeWA is a production-ready, MIT-licensed self-hosted WhatsApp HTTP API, WebSocket, and HMAC webhook gateway designed to run free on Render's 512 MB RAM tier with Neon Serverless PostgreSQL — no Docker required. Its ecosystem spans 4 repositories: CodeWA Core, CodeWA-website (docs & 208-endpoint API Reference hub), CodeWA-plugins (12 worker-thread sandboxed extensions), and CodeWA-n8n community nodes.",
+      features: [
+        { title: "208 REST Endpoints Across 24 Groups", desc: "Complete Swagger/OpenAPI coverage for sessions, messages, groups, contacts, channels, labels, templates, status/stories, media conversion, catalog, and analytics." },
+        { title: "Low-RAM Baileys 7.2.4 (+ 5 Core Patches)", desc: "Runs cleanly inside 512 MB RAM (~30–80 MB/session) with explicit pairing, status-ack, event-buffer, sync-actions, and own-catalog patches enforced on every build." },
+        { title: "Built-In Anti-Ban Guardrails", desc: "Enables gradual daily warmup caps (SEND_PACING_ENABLED=true) and realistic human typing simulation (SIMULATE_TYPING=true) out of the box." },
+        { title: "HMAC-SHA256 Webhooks & SSRF Protection", desc: "Every webhook event carries a verified HMAC signature header with DNS/IP SSRF guards and custom header spoofing protection." },
+        { title: "12 Sandboxed Plugins & n8n Nodes", desc: "Drop-in worker-thread extensions (Chatwoot, Typebot, AI responder, FAQ bot, Google Sheets, Supabase OTP) plus official CodeWA-n8n community nodes." },
+        { title: "15-Locale Liquid Glass Dashboard", desc: "React 19 + Vite dashboard with QR/pairing linking, live message tester, number checker, API key scoping, and dark/light theme support." }
+      ],
+      techStack: {
+        frontend: ["React 19", "Vite 8", "TypeScript 6", "i18next (15 Locales)", "Cloudflare Pages"],
+        backend: ["NestJS 11", "Node.js 22 LTS", "TypeORM", "Socket.IO", "Baileys 7.2.4"],
+        apis: ["208 REST Endpoints", "Swagger / OpenAPI 3", "HMAC-SHA256 Webhooks", "n8n Community Nodes"],
+        media: ["Media Conversion Pipeline", "QR & Pairing Code Auth", "Worker-Thread Plugin Sandbox"],
+        deployment: ["Render Free Tier (No Docker)", "Neon PostgreSQL (14-Day Pruning)", "UptimeRobot Keep-Alive", "Google Search Console SEO"]
+      },
+      achievements: [
+        "Built and shipped a 4-repository open-source ecosystem (Core, Website, Plugins, n8n) with MIT compliance, full SEO/GEO discovery (llms.txt, JSON-LD, sitemap.xml), and live health monitoring.",
+        "Optimized Render 512 MB Free Tier deployment with NODE_OPTIONS=--max-old-space-size=384, automatic Neon retention pruning, and 5 explicit Baileys build patches.",
+        "Achieved >97% logo compression (1.07 MB → 26 KB) and a 208-endpoint searchable API Reference hub on Cloudflare Pages."
+      ]
+    }
+  },
   {
     title: "7MEDIA",
     description: "A high-performance cinematic entertainment platform powered by Next.js 15, PostgreSQL, and Cloudflare Edge. Features 4K multi-server playback, live AniList anime calendar, synchronized watch parties, robust 2FA security, canvas-rendered story generators, and sub-200ms edge caching.",
@@ -400,51 +433,6 @@ export const projectsList = [
         "Performance Optimization: Utilized component-level state management, debounced API calls for search, and asynchronous data fetching to reduce load times."
       ]
     }
-  },
-  {
-    title: "SVK Downloader",
-    description: "An advanced, high-performance video and audio downloading tool. Safely intercepts and extracts streams from YouTube, Instagram, X (Twitter), and TikTok into crisp MP4 and MP3 formats at high speeds.",
-    techStack: ["Next.js 16", "React 19", "Tailwind CSS v4", "Edge Runtime", "Stream Piping", "REST APIs"],
-    imageUrl: "https://images.unsplash.com/photo-1584438784894-089d6a128f3e?w=800&auto=format&fit=crop&q=80",
-    demoUrl: "https://svk-downloader.pages.dev",
-    featured: true,
-    details: {
-      tagline: "Universal Hardware-Accelerated Video, Audio & Media Stream Extractor.",
-      overview: "SVK Downloader is an ultra-fast, universal media extraction engine engineered with Next.js 16 and React 19. Designed for content creators, researchers, and media professionals, it features an intelligent provider classifier that automatically detects links from YouTube, Instagram Reels, TikTok, Twitter/X, and Facebook. It parses high-definition streams and proxies downloads directly to client browsers without ads, third-party redirects, or CORS barriers.",
-      features: [
-        { title: "Universal Platform Classifier", desc: "Instantly recognizes and extracts metadata from YouTube Shorts, Instagram Reels, TikTok, Twitter/X videos, and direct media streams." },
-        { title: "1080p MP4 & 320kbps MP3 Profiles", desc: "Offers selectable video resolutions (1080p, 720p, 480p) and dedicated audio stream extraction at 320kbps quality." },
-        { title: "Edge Stream Piping Proxy", desc: "Utilizes serverless edge stream handlers to bypass cross-origin browser constraints and deliver instant direct downloads." },
-        { title: "Local Session History", desc: "Maintains a client-side localStorage history queue allowing users to recall and re-download recent media sessions offline." },
-        { title: "1-Click Clipboard Detection", desc: "Smart paste input bar with auto-validation and real-time visual platform badge indicators." }
-      ],
-      techStack: {
-        frontend: ["Next.js 16 (App Router)", "React 19", "TypeScript", "Tailwind CSS v4", "Lucide React", "Framer Motion"],
-        backend: ["Next.js Edge API Routes", "Serverless Stream Piping", "Universal Media Parser"],
-        deployment: ["Vercel", "Cloudflare Workers (OpenNext)", "GitHub CI/CD"]
-      },
-      achievements: [
-        "Zero-Ad Stream Architecture: Engineered direct stream piping that eliminates unwanted popups, external redirects, and malicious download buttons.",
-        "Edge-Native Performance: Built with Next.js Edge runtime, ensuring sub-50ms extraction and instant response times globally.",
-        "Full Standalone Repository: Packaged as a clean, modular repository with zero binary dependencies, ready for instant Cloudflare and Vercel deployments."
-      ]
-    }
-  },
-  {
-    title: "Project Nexus 3D",
-    description: "A prototype Web3D multiplayer showroom environment. Users can interact in real-time, customizing assets inside a fully hardware-accelerated 3D lobby.",
-    techStack: ["React Three Fiber", "Three.js", "WebSockets", "Node.js", "GSAP"],
-    imageUrl: "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=800&auto=format&fit=crop&q=80",
-    demoUrl: "https://heylink.me/ShouvikDas/", // Replace with active project URL
-    featured: true
-  },
-  {
-    title: "Aether AI Writer",
-    description: "An automatic content generation engine that crawls public APIs and uses LLMs to compose engaging technical documentation in real-time.",
-    techStack: ["Next.js App Router", "Gemini API", "MongoDB Atlas", "Serverless Crons"],
-    imageUrl: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80",
-    demoUrl: "/articles",
-    featured: false
   }
 ];
 

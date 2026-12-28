@@ -39,10 +39,10 @@ export default function GlowButton({
     // Celebrative confetti burst if enabled
     if (confettiBurst) {
       confetti({
-        particleCount: 60,
-        spread: 60,
+        particleCount: 55,
+        spread: 62,
         origin: { y: 0.8 },
-        colors: ['#a855f7', '#0ea5e9', '#ec4899', '#ffffff'],
+        colors: ['#06b6d4', '#10b981', '#22d3ee', '#34d399', '#ffffff'],
         disableForReducedMotion: true
       });
     }
@@ -58,18 +58,21 @@ export default function GlowButton({
 
   const innerContent = (
     <>
-      {/* 1. Neon glowing border wrapper */}
-      <span className="absolute inset-0 bg-gradient-to-r from-primary via-accent to-secondary animate-gradient bg-[length:200%_auto] rounded-full p-[2px]">
-        <span className="absolute inset-0 bg-[#07050f] rounded-full transition-opacity duration-300 group-hover:opacity-0" />
+      {/* 1. Liquid glass gradient border wrapper */}
+      <span className="absolute inset-0 bg-gradient-to-r from-primary via-accent to-secondary animate-gradient bg-[length:200%_auto] rounded-full p-[1.5px]">
+        <span className="absolute inset-[1.5px] bg-[#060f1e]/92 backdrop-blur-xl rounded-full transition-opacity duration-300 group-hover:opacity-0" />
       </span>
 
-      {/* 2. Glassmorphic internal contents */}
-      <span className="relative z-10 flex items-center justify-center gap-2 group-hover:text-[#07050f] font-semibold text-sm tracking-wider">
+      {/* 2. Liquid shine sweep */}
+      <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/35 to-transparent pointer-events-none" />
+
+      {/* 3. Glassmorphic internal contents */}
+      <span className="relative z-10 flex items-center justify-center gap-2 group-hover:text-[#04111c] font-semibold text-sm tracking-wider transition-colors duration-300">
         {children}
       </span>
-      
-      {/* 3. Glowing backdrop flare */}
-      <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[200%] bg-gradient-to-r from-primary to-secondary rounded-full filter blur-xl opacity-0 group-hover:opacity-30 transition-opacity duration-500 pointer-events-none" />
+
+      {/* 4. Glowing backdrop flare */}
+      <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[125%] h-[200%] bg-gradient-to-r from-primary to-secondary rounded-full filter blur-xl opacity-0 group-hover:opacity-35 transition-opacity duration-500 pointer-events-none" />
     </>
   );
 

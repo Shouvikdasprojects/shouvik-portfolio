@@ -4,225 +4,171 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight, Search, Volume2, VolumeX, Command, Calendar } from 'lucide-react';
-import { sfx } from '@/lib/soundEffects';
+import { Menu, X, Search, ArrowUpRight, Sun, Moon } from 'lucide-react';
 import ThemeAccentSwitcher from '@/components/ThemeAccentSwitcher';
-import AmbientAudioPlayer from '@/components/AmbientAudioPlayer';
 
 const navLinks = [
   { name: 'Home', href: '/' },
-  { name: 'About', href: '/about' },
   { name: 'Projects', href: '/projects' },
-  { name: 'Resume', href: '/resume' }, // Dedicated Executive CV
+  { name: 'About', href: '/about' },
+  { name: 'Articles', href: '/articles' },
   { name: 'Socials', href: '/socials' },
-  { name: 'Blog', href: '/articles' },
-  { name: 'Uploads', href: '/uploads' },
+  { name: 'Resume', href: '/resume' },
   { name: 'Contact', href: '/contact' },
 ];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
+  const [mode, setMode] = useState<'dark' | 'light'>('dark');
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-
-    setIsMuted(sfx.getMuted());
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    const cur = document.documentElement.getAttribute('data-mode');
+    if (cur === 'light' || cur === 'dark') setMode(cur);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const toggleSound = () => {
-    const next = sfx.toggleMute();
-    setIsMuted(next);
+  const toggleMode = () => {
+    const next = mode === 'dark' ? 'light' : 'dark';
+    setMode(next);
+    document.documentElement.setAttribute('data-mode', next);
+    try { localStorage.setItem('shouvik_color_mode', next); } catch {}
   };
 
   const openCommandPalette = () => {
-    sfx.playWarp();
     window.dispatchEvent(new CustomEvent('open-command-palette'));
-  };
-
-  const openBookingModal = () => {
-    sfx.playWarp();
-    window.dispatchEvent(new CustomEvent('open-booking-modal'));
   };
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-        <div className={`max-w-7xl mx-auto px-4 sm:px-6 transition-all duration-300 ${scrolled ? 'py-3' : 'py-5'}`}>
-          <nav className="glass-panel px-6 py-3 rounded-full flex items-center justify-between shadow-2xl relative border border-white/10 bg-[#080515]/80 backdrop-blur-xl">
-          
-          {/* Brand Logo */}
-          <Link 
-            href="/" 
-            className="relative group flex items-center gap-2"
-            onClick={() => sfx.playClick()}
-            onMouseEnter={() => sfx.playHover()}
+      <header className="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+        <div className={`max-w-6xl mx-auto px-4 sm:px-6 transition-all duration-300 ${scrolled ? 'pt-3' : 'pt-5'}`}>
+          <nav
+            className={`flex items-center justify-between px-4 sm:px-5 py-2.5 rounded-full transition-all duration-300 ${
+              scrolled
+                ? 'bg-[#07111f]/80 backdrop-blur-2xl border border-white/14 shadow-[0_14px_40px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.16)]'
+                : 'bg-[#07111f]/55 backdrop-blur-xl border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
+            }`}
           >
-            <span className="text-xl font-black tracking-widest font-mono text-white transition-colors duration-300">
-              S<span className="text-primary transition-colors duration-300">D</span>.
-            </span>
-            <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-gradient-to-r from-primary to-secondary group-hover:w-full transition-all duration-300 shadow-[0_0_10px_rgba(255,0,127,0.8)]" />
-          </Link>
-
-          {/* Desktop Navigation Links */}
-          <div className="hidden lg:flex items-center gap-6">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href || (link.href !== '/' && pathname?.startsWith(link.href));
-              
-              return (
-                <Link 
-                  key={link.name} 
-                  href={link.href}
-                  onClick={() => sfx.playClick()}
-                  onMouseEnter={() => sfx.playHover()}
-                  className={`text-sm font-semibold tracking-wide relative group transition-all duration-300 ${
-                    isActive 
-                      ? 'text-primary drop-shadow-[0_0_8px_rgba(255,0,127,0.5)] font-bold' 
-                      : 'text-gray-300 hover:text-primary'
-                  }`}
-                >
-                  {link.name}
-                  {isActive ? (
-                    <motion.span 
-                      layoutId="activeNavUnderline"
-                      className="absolute -bottom-1 left-0 w-full h-[2.5px] bg-primary shadow-[0_0_10px_rgba(255,0,127,0.8)] rounded-full"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    />
-                  ) : (
-                    <span className="absolute -bottom-1 left-0 w-0 h-[1.5px] bg-primary/40 group-hover:w-full transition-all duration-300" />
-                  )}
-                </Link>
-              );
-            })}
-          </div>
-
-          {/* Right Action Hub: Color Switcher + Ambient Audio + Cmd Palette + Book Call + Hire Me */}
-          <div className="hidden md:flex items-center gap-2.5">
-            {/* Cyber Accent Color Theme Switcher */}
-            <ThemeAccentSwitcher />
-
-            {/* Ambient Synth Audio Player */}
-            <AmbientAudioPlayer />
-
-            {/* Command Palette Trigger */}
-            <button
-              onClick={openCommandPalette}
-              onMouseEnter={() => sfx.playHover()}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-400 hover:text-white text-xs font-mono transition-all cursor-pointer"
-              title="Search & Commands (⌘K)"
-            >
-              <Search size={12} className="text-primary" />
-              <kbd className="text-[9px] bg-black/40 px-1 py-0.5 rounded text-gray-400 border border-white/10">⌘K</kbd>
-            </button>
-
-            {/* 1-Click Book a Call Button */}
-            <button
-              onClick={openBookingModal}
-              onMouseEnter={() => sfx.playHover()}
-              className="px-3 py-1.5 rounded-xl border border-white/10 hover:border-primary/40 bg-white/5 hover:bg-white/10 text-gray-200 hover:text-white text-xs font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer"
-              title="Schedule a 1-on-1 Discovery Call"
-            >
-              <Calendar size={12} className="text-cyan-400" />
-              <span className="hidden xl:inline">Book Call</span>
-            </button>
-
-            {/* Hire Me CTA */}
-            <Link 
-              href="/contact"
-              onClick={() => sfx.playClick()}
-              onMouseEnter={() => sfx.playHover()}
-              className="px-4 py-1.5 rounded-xl border border-primary/40 hover:border-primary bg-primary/10 hover:bg-primary text-white hover:text-white font-bold text-xs tracking-wider transition-all duration-300 flex items-center gap-1 shadow-[0_0_15px_rgba(255,0,127,0.35)] hover:shadow-[0_0_25px_rgba(255,0,127,0.6)] cursor-pointer neon-border"
-            >
-              HIRE ME <ArrowUpRight size={13} />
+            {/* Brand */}
+            <Link href="/" className="flex items-center gap-2.5 group">
+              <span className="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-400 to-emerald-400 text-[#04111c] font-black text-xs flex items-center justify-center shadow-[0_0_18px_rgba(6,182,212,0.45)] group-hover:scale-105 transition-transform">
+                SD
+              </span>
+              <span className="font-bold tracking-tight text-white text-sm hidden sm:inline">
+                Shouvik <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-emerald-300">Das</span>
+              </span>
             </Link>
-          </div>
 
-          {/* Mobile Navigation Toggle Button */}
-          <div className="flex md:hidden items-center gap-2">
-            <button
-              onClick={openCommandPalette}
-              className="p-2 text-gray-400 hover:text-white rounded-lg bg-white/5 border border-white/10"
-              title="Search"
-            >
-              <Search size={18} />
-            </button>
-            <button
-              onClick={() => {
-                sfx.playClick();
-                setIsOpen(!isOpen);
-              }}
-              className="text-gray-300 hover:text-white p-2"
-              aria-label="Toggle menu"
-            >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-        </nav>
-      </div>
-    </header>
+            {/* Desktop Links */}
+            <div className="hidden lg:flex items-center gap-1">
+              {navLinks.map((link) => {
+                const isActive = pathname === link.href || (link.href !== '/' && pathname?.startsWith(link.href));
+                return (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                      isActive ? 'text-white' : 'text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="liquidNavPill"
+                        transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-white/10 border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
+                      />
+                    )}
+                    <span className="relative z-10">{link.name}</span>
+                  </Link>
+                );
+              })}
+            </div>
 
-      {/* Mobile Drawer Menu */}
+            {/* Right Controls */}
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={toggleMode}
+                aria-label={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                className="w-8 h-8 rounded-full bg-white/8 hover:bg-white/15 border border-white/15 flex items-center justify-center text-cyan-300 transition-all cursor-pointer"
+                title={mode === 'dark' ? 'Light Glass Mode' : 'Dark Glass Mode'}
+              >
+                {mode === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
+              </button>
+              <div className="hidden sm:block">
+                <ThemeAccentSwitcher />
+              </div>
+              <button
+                type="button"
+                onClick={openCommandPalette}
+                aria-label="Search (Cmd+K)"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/6 hover:bg-white/12 border border-white/10 text-slate-300 hover:text-white text-xs transition-all cursor-pointer"
+              >
+                <Search size={13} className="text-cyan-300" />
+                <span className="hidden md:inline font-mono text-[10px] text-slate-400">⌘K</span>
+              </button>
+              <Link
+                href="/contact"
+                className="hidden sm:inline-flex items-center gap-1 px-4 py-1.5 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#04111c] font-bold text-xs shadow-[0_0_20px_rgba(16,185,129,0.35)] hover:shadow-[0_0_28px_rgba(6,182,212,0.55)] hover:-translate-y-0.5 transition-all"
+              >
+                Hire Me <ArrowUpRight size={13} />
+              </Link>
+              <button
+                type="button"
+                onClick={() => setIsOpen((v) => !v)}
+                aria-label={isOpen ? 'Close menu' : 'Open menu'}
+                className="lg:hidden w-9 h-9 rounded-full bg-white/6 hover:bg-white/12 border border-white/10 flex items-center justify-center text-white cursor-pointer"
+              >
+                {isOpen ? <X size={16} /> : <Menu size={16} />}
+              </button>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      {/* Mobile Liquid Glass Drawer */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 w-full h-screen bg-[#06040d]/98 backdrop-blur-2xl z-40 md:hidden flex flex-col justify-center items-center gap-6 px-6"
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.22 }}
+            className="fixed inset-x-4 top-20 z-50 lg:hidden rounded-3xl bg-[#07111f]/92 backdrop-blur-2xl border border-white/15 p-4 shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
           >
-            <button
-              onClick={() => setIsOpen(false)}
-              className="absolute top-6 right-6 text-gray-300 hover:text-white p-2"
-              aria-label="Close menu"
-            >
-              <X size={28} />
-            </button>
-
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href || (link.href !== '/' && pathname?.startsWith(link.href));
-              
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => {
-                    sfx.playClick();
-                    setIsOpen(false);
-                  }}
-                  className={`text-xl font-bold transition-all duration-300 ${
-                    isActive 
-                      ? 'text-primary drop-shadow-[0_0_8px_rgba(255,0,127,0.5)]' 
-                      : 'text-gray-200 hover:text-primary'
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
-            
-            <div className="flex gap-4 mt-4 w-full max-w-xs justify-center">
-              <button
-                onClick={() => {
-                  setIsOpen(false);
-                  openCommandPalette();
-                }}
-                className="flex-1 py-3 rounded-xl bg-white/5 border border-white/10 text-white font-bold text-xs flex items-center justify-center gap-1.5"
-              >
-                <Search size={14} /> SEARCH
-              </button>
-
+            <div className="grid gap-1">
+              {navLinks.map((link) => {
+                const isActive = pathname === link.href || (link.href !== '/' && pathname?.startsWith(link.href));
+                return (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    onClick={() => setIsOpen(false)}
+                    className={`px-4 py-2.5 rounded-2xl text-sm font-medium transition-all ${
+                      isActive
+                        ? 'bg-gradient-to-r from-cyan-500/20 to-emerald-500/20 text-cyan-200 border border-cyan-400/25'
+                        : 'text-slate-300 hover:bg-white/8 hover:text-white'
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                );
+              })}
+              <div className="flex items-center justify-between px-4 py-2 mt-1 border-t border-white/10">
+                <span className="text-xs text-slate-400 font-medium">Accent Theme</span>
+                <ThemeAccentSwitcher />
+              </div>
               <Link
                 href="/contact"
                 onClick={() => setIsOpen(false)}
-                className="flex-1 py-3 rounded-xl bg-primary text-white font-bold text-xs tracking-wider hover:opacity-90 transition-opacity flex items-center justify-center gap-1.5 shadow-[0_0_20px_rgba(255,0,127,0.5)] cursor-pointer"
+                className="mt-1 px-4 py-2.5 rounded-2xl text-center text-sm font-bold bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#04111c]"
               >
-                HIRE ME <ArrowUpRight size={14} />
+                Hire Me →
               </Link>
             </div>
           </motion.div>

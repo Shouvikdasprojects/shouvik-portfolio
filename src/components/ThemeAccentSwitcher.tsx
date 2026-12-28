@@ -1,101 +1,100 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Palette, Check, Sparkles } from 'lucide-react';
-import { sfx } from '@/lib/soundEffects';
+import { Palette, Check } from 'lucide-react';
 
-export type CyberTheme = 
-  | 'neon-pink' 
-  | 'cyber-cyan' 
-  | 'matrix-emerald' 
-  | 'sunset-gold'
+export type AccentTheme =
+  | 'cyber-cyan'
+  | 'matrix-emerald'
+  | 'ice-arctic'
   | 'hyper-violet'
+  | 'neon-pink'
+  | 'sunset-gold'
   | 'crimson-red'
-  | 'toxic-lime'
-  | 'ice-arctic';
+  | 'toxic-lime';
 
-const THEMES: { id: CyberTheme; name: string; color: string; desc: string }[] = [
-  { id: 'neon-pink', name: 'Neon Pink', color: '#ff007f', desc: 'Signature Cyber Magenta' },
-  { id: 'cyber-cyan', name: 'Cyber Cyan', color: '#00f0ff', desc: 'Electric Neo-Tokyo Blue' },
-  { id: 'matrix-emerald', name: 'Matrix Emerald', color: '#00e676', desc: 'Terminal Code Green' },
-  { id: 'sunset-gold', name: 'Sunset Gold', color: '#f59e0b', desc: 'Solar Flare Amber' },
-  { id: 'hyper-violet', name: 'Hyper Violet', color: '#a855f7', desc: 'Synthwave Deep Purple' },
-  { id: 'crimson-red', name: 'Crimson Red', color: '#ff003c', desc: 'Blood Moon Cyber Red' },
-  { id: 'toxic-lime', name: 'Toxic Lime', color: '#ccff00', desc: 'Acid Chartreuse Neon' },
-  { id: 'ice-arctic', name: 'Ice Arctic', color: '#38bdf8', desc: 'Glacier Diamond Frost' },
+const THEMES: { id: AccentTheme; name: string; color: string; color2: string; desc: string }[] = [
+  { id: 'cyber-cyan', name: 'Liquid Emerald', color: '#06b6d4', color2: '#10b981', desc: 'Cyan → Emerald (Default)' },
+  { id: 'matrix-emerald', name: 'Mint Glass', color: '#10b981', color2: '#34d399', desc: 'Calm emerald mist' },
+  { id: 'ice-arctic', name: 'Arctic Ice', color: '#38bdf8', color2: '#818cf8', desc: 'Frosted sky blue' },
+  { id: 'hyper-violet', name: 'Violet Mist', color: '#a855f7', color2: '#ec4899', desc: 'Soft violet glow' },
+  { id: 'neon-pink', name: 'Sakura Rose', color: '#ff007f', color2: '#8b5cf6', desc: 'Rose quartz accent' },
+  { id: 'sunset-gold', name: 'Solar Amber', color: '#f59e0b', color2: '#f97316', desc: 'Warm amber glass' },
+  { id: 'crimson-red', name: 'Crimson Glow', color: '#f43f5e', color2: '#e11d48', desc: 'Ruby red accent' },
+  { id: 'toxic-lime', name: 'Lime Pulse', color: '#84cc16', color2: '#10b981', desc: 'Fresh citrus tint' },
 ];
 
 export default function ThemeAccentSwitcher() {
-  const [currentTheme, setCurrentTheme] = useState<CyberTheme>('neon-pink');
+  const [currentTheme, setCurrentTheme] = useState<AccentTheme>('cyber-cyan');
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    const saved = localStorage.getItem('shouvik_cyber_theme') as CyberTheme;
-    if (saved && THEMES.some(t => t.id === saved)) {
-      setCurrentTheme(saved);
-      document.documentElement.setAttribute('data-theme', saved);
-    }
+    try {
+      const saved = localStorage.getItem('shouvik_cyber_theme') as AccentTheme | null;
+      if (saved && THEMES.some((t) => t.id === saved)) {
+        setCurrentTheme(saved);
+        document.documentElement.setAttribute('data-theme', saved);
+      } else {
+        document.documentElement.setAttribute('data-theme', 'cyber-cyan');
+      }
+    } catch {}
   }, []);
 
-  const changeTheme = (theme: CyberTheme) => {
-    sfx.playWarp();
+  const changeTheme = (theme: AccentTheme) => {
     setCurrentTheme(theme);
-    localStorage.setItem('shouvik_cyber_theme', theme);
+    try { localStorage.setItem('shouvik_cyber_theme', theme); } catch {}
     document.documentElement.setAttribute('data-theme', theme);
     window.dispatchEvent(new CustomEvent('theme-changed', { detail: theme }));
     setIsOpen(false);
   };
 
+  const active = THEMES.find((t) => t.id === currentTheme) || THEMES[0];
+
   return (
     <div className="relative inline-block text-left">
       <button
-        onClick={() => {
-          sfx.playClick();
-          setIsOpen(!isOpen);
-        }}
-        onMouseEnter={() => sfx.playHover()}
-        className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-primary/40 text-xs font-mono font-bold text-gray-300 hover:text-white transition-all cursor-pointer shadow-sm"
-        title="Switch Cyber Glow Accent Theme"
+        type="button"
+        onClick={() => setIsOpen((v) => !v)}
+        aria-label="Switch accent theme"
+        aria-expanded={isOpen}
+        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/8 hover:bg-white/14 border border-white/15 hover:border-primary/50 text-xs font-medium text-slate-300 hover:text-white transition-all cursor-pointer"
+        title={`Accent: ${active.name}`}
       >
         <span
-          className="w-2.5 h-2.5 rounded-full animate-pulse shadow-sm"
-          style={{ backgroundColor: THEMES.find(t => t.id === currentTheme)?.color || '#ff007f' }}
+          className="w-3 h-3 rounded-full shadow-sm"
+          style={{ background: `linear-gradient(135deg, ${active.color}, ${active.color2})` }}
         />
-        <Palette size={12} className="text-gray-400" />
+        <Palette size={13} className="text-slate-400" />
       </button>
 
       {isOpen && (
         <>
-          <div
-            className="fixed inset-0 z-40"
-            onClick={() => setIsOpen(false)}
-          />
-          <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-[#080415]/95 backdrop-blur-2xl border border-white/15 p-2.5 shadow-[0_10px_40px_rgba(0,0,0,0.85)] z-50 animate-in fade-in zoom-in-95 duration-150">
-            <div className="px-2.5 py-1.5 text-[9px] font-mono font-bold text-gray-400 uppercase tracking-widest border-b border-white/5 mb-1.5 flex items-center justify-between">
-              <span>CYBER THEMES (8)</span>
-              <Sparkles size={10} className="text-primary" />
+          <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
+          <div className="absolute right-0 mt-2.5 w-64 rounded-2xl bg-[#07111f]/95 backdrop-blur-2xl border border-white/15 p-2 shadow-[0_18px_48px_rgba(0,0,0,0.55)] z-50">
+            <div className="px-3 py-1.5 text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest border-b border-white/10 mb-1.5">
+              Liquid Glass Accents
             </div>
 
-            <div className="grid grid-cols-1 gap-1 max-h-72 overflow-y-auto pr-1">
+            <div className="grid grid-cols-1 gap-0.5 max-h-72 overflow-y-auto">
               {THEMES.map((theme) => (
                 <button
                   key={theme.id}
+                  type="button"
                   onClick={() => changeTheme(theme.id)}
-                  onMouseEnter={() => sfx.playHover()}
-                  className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-mono transition-all cursor-pointer ${
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-all cursor-pointer ${
                     currentTheme === theme.id
-                      ? 'bg-white/10 text-white font-bold'
-                      : 'text-gray-400 hover:bg-white/5 hover:text-gray-200'
+                      ? 'bg-white/12 text-white font-semibold'
+                      : 'text-slate-300 hover:bg-white/6 hover:text-white'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
                     <span
-                      className="w-3.5 h-3.5 rounded-full shadow-sm shrink-0"
-                      style={{ backgroundColor: theme.color }}
+                      className="w-4 h-4 rounded-full shadow-sm shrink-0 border border-white/25"
+                      style={{ background: `linear-gradient(135deg, ${theme.color}, ${theme.color2})` }}
                     />
                     <div className="text-left">
                       <div className="leading-tight">{theme.name}</div>
-                      <div className="text-[9px] text-gray-500 font-sans">{theme.desc}</div>
+                      <div className="text-[10px] text-slate-400">{theme.desc}</div>
                     </div>
                   </div>
                   {currentTheme === theme.id && <Check size={14} className="text-emerald-400 shrink-0" />}

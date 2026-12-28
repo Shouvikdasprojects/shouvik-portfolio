@@ -106,7 +106,7 @@ export default async function SocialsPage() {
                 <svg className="w-5.5 h-5.5 fill-red-500 inline-block mr-2" viewBox="0 0 24 24"><path d="M23.498 6.163c-.272-1.016-1.07-1.815-2.086-2.086C19.57 3.5 12 3.5 12 3.5s-7.57 0-9.412.514C1.57 4.29 0.772 5.088.5 6.103.045 7.919.045 12 .045 12s0 4.081.455 5.897c.272 1.016 1.07 1.815 2.086 2.086 1.842.514 9.412.514 9.412.514s7.57 0 9.412-.514c1.016-.272 1.815-1.07 2.086-2.086.455-1.816.455-5.897.455-5.897s0-4.081-.455-5.897zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> YouTube Channels Portfolio
               </h2>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
                 {filteredYoutube.map((channel) => (
                   <GlassCard key={channel.name} className="flex flex-col bg-[#0b0814]/40 border-white/5 relative group hover:scale-[1.02] transition-all p-4 rounded-2xl">
                     {/* Platform Badge */}
