@@ -21,47 +21,44 @@ const firaCode = Fira_Code({
 export const metadata: Metadata = {
   metadataBase: new URL('https://shouvikdasportfolio.qzz.io'),
   title: {
-    default: 'Shouvik Das | UI/UX Architect · Web3D Developer · Anime Content Creator',
+    default: 'Shouvik Das | UI/UX Architect · Full-Stack Developer · Content Creator',
     template: '%s | Shouvik Das',
   },
-  description: 'Official portfolio of Shouvik Das — UI/UX Architect & Full-Stack Developer from India. Building fast web apps, REST APIs, and digital content. 25K+ Instagram followers (Anime Nation India) and 1,594 YouTube subscribers (5 channels).',
+  description: 'Official portfolio of Shouvik Das — UI/UX Architect, Full-Stack Developer, and Digital Content Creator from India. Building fast web apps, REST APIs, and automation tools with Next.js 16, NestJS & Edge Cloud. 25K+ Instagram followers (Anime Nation India) and 1,594 YouTube subscribers (5 channels).',
   keywords: [
-    // Core Identity
-    'Shouvik Das', 'Shouvik Das portfolio', 'Shouvik Das developer', 'Shouvik Das India',
-    'Shouvik Das Web3D', 'Shouvik Das anime', 'Shouvik Das Next.js',
-    // Roles
-    'UI UX Architect India', 'Web3D Developer India', 'Spatial web developer', 
-    'Three.js developer India', 'Next.js developer West Bengal',
-    'React developer India', 'Frontend developer India', 'Creative developer portfolio',
-    // Technologies
-    'Next.js 16 portfolio', 'Three.js portfolio', 'React Three Fiber developer',
-    'Tailwind CSS developer', 'TypeScript developer India', 'Framer Motion developer',
-    'Supabase developer', 'Cloudflare Workers developer',
-    // Content Creator
-    'Anime content creator India', 'Anime Nation India', 'YouTube anime channel India',
-    'Manga explanation YouTube', 'Anime Nation India Instagram',
-    // Projects
-    'Otaku Insider anime app', 'AniSpectra', 'ANI Media Online', 'AniOtakuMedia',
-    'anime tracking platform', 'anime watchlist app Next.js',
-    // Portfolio type
-    '3D portfolio website', 'immersive portfolio', 'interactive portfolio India',
-    'WebGL portfolio', 'glassmorphism portfolio', 'anime developer portfolio',
-    // Hire
-    'hire UI UX designer India', 'hire web developer West Bengal India',
-    'freelance Next.js developer', 'freelance Three.js developer',
+    'Shouvik Das',
+    'Shouvik Das portfolio',
+    'Shouvik Das developer',
+    'Shouvik Das India',
+    'Shouvik Das GitHub',
+    'UI UX Architect India',
+    'Full-Stack Developer India',
+    'Next.js 16 developer',
+    'React 19 developer',
+    'NestJS API developer',
+    'TypeScript developer India',
+    'Tailwind CSS Liquid Glass',
+    'Cloudflare Workers developer',
+    'Vercel developer India',
+    'West Bengal web developer',
+    'Freelance Next.js developer',
+    'Digital content creator India',
+    'Anime Nation India',
+    'YouTube anime creator India',
+    'Manga explanations YouTube',
   ],
   authors: [{ name: 'Shouvik Das', url: 'https://shouvikdasportfolio.qzz.io' }],
   creator: 'Shouvik Das',
   publisher: 'Shouvik Das',
-  category: 'Portfolio, Technology, Design',
+  category: 'Portfolio, Software Engineering, Design',
   icons: {
     icon: '/favicon.png',
     shortcut: '/favicon.png',
     apple: '/favicon.png',
   },
   openGraph: {
-    title: 'Shouvik Das | UI/UX Architect · Web3D Developer · Anime Creator',
-    description: 'Shouvik Das designs clean interfaces and builds fast web apps & APIs with Next.js 16, NestJS & Edge Cloud. 25K+ Instagram followers (Anime Nation India) and 1,594 YouTube subscribers (5 channels).',
+    title: 'Shouvik Das | UI/UX Architect · Full-Stack Developer · Content Creator',
+    description: 'Clean interfaces, fast web apps, REST APIs & Edge Cloud tools by Shouvik Das. 25K+ Instagram followers (Anime Nation India) · 1,594 YouTube subscribers (5 channels).',
     url: 'https://shouvikdasportfolio.qzz.io',
     siteName: 'Shouvik Das',
     locale: 'en_US',
@@ -69,8 +66,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Shouvik Das | UI/UX Architect · Full-Stack & API Builder',
-    description: 'Portfolio of Shouvik Das — UI/UX Architecture, Next.js 16, NestJS & Edge Cloud. Open to selected freelance projects.',
+    title: 'Shouvik Das | UI/UX Architect · Full-Stack Developer',
+    description: 'UI/UX Architecture, Next.js 16, NestJS & Edge Cloud. Open to selected freelance projects.',
     creator: '@shouvikdas155',
     site: '@shouvikdas155',
   },
@@ -113,11 +110,11 @@ export default function RootLayout({
         "@id": "https://shouvikdasportfolio.qzz.io/#website",
         "url": "https://shouvikdasportfolio.qzz.io/",
         "name": "Shouvik Das",
-        "description": "India's premier 3D portfolio — UI/UX Architecture, Spatial Web3D Development, and anime content creation by Shouvik Das.",
+        "description": "Official portfolio of Shouvik Das — UI/UX Architecture, Full-Stack & API development, and digital content creation.",
         "publisher": { "@id": "https://shouvikdasportfolio.qzz.io/#person" },
         "potentialAction": [{
           "@type": "SearchAction",
-          "target": { "@type": "EntryPoint", "urlTemplate": "https://shouvikdasportfolio.qzz.io/articles?q={search_term_string}" },
+          "target": { "@type": "EntryPoint", "urlTemplate": "https://shouvikdasportfolio.qzz.io/search?query={search_term_string}" },
           "query-input": "required name=search_term_string"
         }],
         "inLanguage": "en-US"
@@ -129,28 +126,29 @@ export default function RootLayout({
         "givenName": "Shouvik",
         "familyName": "Das",
         "image": "https://shouvikdasportfolio.qzz.io/assets/shouvik.webp",
-        "description": "India-based UI/UX Architect, Full-Stack Developer, and content creator. 25K+ Instagram followers (Anime Nation India) and 1,594 YouTube subscribers (5 channels).",
+        "description": "India-based UI/UX Architect, Full-Stack Developer, and digital content creator. 25K+ Instagram followers (Anime Nation India) and 1,594 YouTube subscribers (5 channels).",
         "url": "https://shouvikdasportfolio.qzz.io",
         "email": "shouvikdaswork@gmail.com",
-        "jobTitle": "UI/UX Architect & Spatial Web3D Developer",
-        "worksFor": { "@type": "Organization", "name": "Freelance / Self-Employed" },
+        "jobTitle": "UI/UX Architect & Full-Stack Developer",
+        "worksFor": { "@type": "Organization", "name": "Independent / Freelance" },
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "West Bengal",
           "addressCountry": "IN"
         },
         "sameAs": [
-          "https://www.instagram.com/shouvik_das_official",
+          "https://github.com/Shouvikdasprojects",
           "https://x.com/shouvikdas155",
+          "https://www.instagram.com/shouvik_das_official",
+          "https://www.instagram.com/animenationindia",
           "https://www.facebook.com/share/1EWixcZYDr/",
-          "https://heylink.me/ShouvikDas/",
           "https://www.youtube.com/@shouvikdasvlogss",
-          "https://www.instagram.com/animenationindia"
+          "https://heylink.me/ShouvikDas/"
         ],
         "knowsAbout": [
-          "Three.js", "React Three Fiber", "Next.js 16", "UI/UX Architecture",
-          "Tailwind CSS", "Spatial Web Development", "Anime Content Creation",
-          "Video Editing", "Cinematography", "TypeScript", "Supabase"
+          "Next.js 16", "React 19", "NestJS 11", "TypeScript", "Tailwind CSS",
+          "UI/UX Architecture", "REST APIs", "PostgreSQL", "Supabase", "MongoDB",
+          "Cloudflare Workers", "Vercel", "Digital Content Creation", "Video Editing"
         ]
       },
       {
@@ -158,18 +156,18 @@ export default function RootLayout({
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What does Shouvik Das specialize in?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Shouvik Das specializes in UI/UX Architecture, Spatial Web3D Development using Three.js and React Three Fiber, and anime/digital content creation across YouTube and Instagram." }
+            "name": "Who is Shouvik Das and what does he specialize in?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Shouvik Das is a UI/UX Architect, Full-Stack Developer, and digital content creator from West Bengal, India. He specializes in Next.js 16, React 19, NestJS 11, REST APIs, and clean responsive design systems." }
           },
           {
             "@type": "Question",
-            "name": "Is Shouvik Das available for hire?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes! Shouvik Das is available for Web3D contracts, UI/UX design collaborations, Next.js frontend projects, and creative digital media productions. Contact via shouvikdaswork@gmail.com." }
+            "name": "Is Shouvik Das available for freelance projects?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes — Shouvik Das is open to selected freelance projects. Contact directly via shouvikdaswork@gmail.com or https://shouvikdasportfolio.qzz.io/contact." }
           },
           {
             "@type": "Question",
             "name": "What tech stack does Shouvik Das use?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Primary stack includes Next.js 16, React 19, Three.js, React Three Fiber, TypeScript, Tailwind CSS, Framer Motion, Supabase, MongoDB, Cloudflare Workers, and Drizzle ORM." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Primary stack includes Next.js 16, React 19, TypeScript, NestJS 11, Tailwind CSS v4, Framer Motion, PostgreSQL (Neon), Supabase, MongoDB, Drizzle ORM, Cloudflare Workers/Pages, and Vercel." }
           }
         ]
       }

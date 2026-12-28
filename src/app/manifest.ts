@@ -2,13 +2,13 @@ import { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Shouvik Das | UI/UX Architect & Web3D Developer',
+    name: 'Shouvik Das | UI/UX Architect & Full-Stack Developer',
     short_name: 'Shouvik Das',
-    description: 'Official 3D Portfolio & Spatial Web Application Showcase of Shouvik Das.',
+    description: 'Official portfolio of Shouvik Das — UI/UX Architect, Full-Stack Developer & Digital Content Creator.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#060b16',
-    theme_color: '#06b6d4',
+    background_color: '#050507',
+    theme_color: '#09090b',
     icons: [
       {
         src: '/favicon.png',

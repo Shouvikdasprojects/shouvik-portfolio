@@ -1,0 +1,44 @@
+# Shouvik Das
+
+> Official portfolio of Shouvik Das — UI/UX Architect, Full-Stack Developer, and Digital Content Creator based in West Bengal, India.
+
+Shouvik Das builds fast, responsive web applications, REST APIs, automation systems, and open-source tools using Next.js 16, React 19, NestJS 11, TypeScript, Tailwind CSS v4, PostgreSQL, Supabase, MongoDB, Cloudflare Workers/Pages, and Vercel.
+
+## Identity & Contact
+- Name: Shouvik Das
+- Location: West Bengal, India
+- Availability: Open to selected freelance projects
+- Email: shouvikdaswork@gmail.com
+- Website: https://shouvikdasportfolio.qzz.io
+- GitHub: https://github.com/Shouvikdasprojects
+- X / Twitter: https://x.com/shouvikdas155
+- Instagram (Personal): https://www.instagram.com/shouvik_das_official
+- Instagram (Anime Nation India): https://www.instagram.com/animenationindia
+- HeyLink: https://heylink.me/ShouvikDas/
+
+## Key Pages
+- [Home](https://shouvikdasportfolio.qzz.io/): Overview, featured work, skills, YouTube channels, latest articles, and contact form.
+- [Projects](https://shouvikdasportfolio.qzz.io/projects): 7 shipped projects with filters and architecture specs.
+- [About](https://shouvikdasportfolio.qzz.io/about): Biography, skills, experience timeline, and social directory.
+- [Resume](https://shouvikdasportfolio.qzz.io/resume): Interactive printable resume and downloadable PDF.
+- [Articles](https://shouvikdasportfolio.qzz.io/articles): Tech, AI, and pop-culture articles with live search.
+- [Socials](https://shouvikdasportfolio.qzz.io/socials): 8 unique social profiles and 5 YouTube channels.
+- [Contact](https://shouvikdasportfolio.qzz.io/contact): Direct contact form and discovery call scheduler.
+
+## Shipped Projects (7)
+- [CodeWA v1.0.1](https://shouvikdasportfolio.qzz.io/projects/codewa-v101): MIT-licensed self-hosted WhatsApp API Gateway (NestJS 11, React 19, Baileys 7.2.4, Neon PostgreSQL, 208 REST endpoints, n8n nodes, 12 sandboxed plugins).
+- [7MEDIA](https://shouvikdasportfolio.qzz.io/projects/7media): Entertainment platform with Next.js 15, PostgreSQL, Drizzle ORM, Better-Auth 2FA, and Cloudflare Edge caching.
+- [Otaku Insider](https://shouvikdasportfolio.qzz.io/projects/otaku-insider): Anime discovery and watchlist web platform.
+- [AniSpectra](https://shouvikdasportfolio.qzz.io/projects/anispectra): Interactive anime showcase web experience.
+- [ANI Media Online](https://shouvikdasportfolio.qzz.io/projects/ani-media-online): Anime media API and discovery hub.
+- [Anime Nation India](https://shouvikdasportfolio.qzz.io/projects/anime-nation-india): Community platform and digital brand hub.
+- [AniOtakuMedia](https://shouvikdasportfolio.qzz.io/projects/aniotakumedia): Anime news and catalog web application.
+
+## Verified Creator Metrics
+- 25K+ Instagram followers (Anime Nation India)
+- 1,594 YouTube subscribers across 5 channels
+- 8 unique social profiles (excluding link hub and duplicates)
+
+## Full Context
+- Extended machine-readable profile: https://shouvikdasportfolio.qzz.io/llms-full.txt
+- XML Sitemap: https://shouvikdasportfolio.qzz.io/sitemap.xml

@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 export const runtime = 'edge';
-export const alt = 'Shouvik Das | UI/UX Architect & Spatial Web3D Developer';
+export const alt = 'Shouvik Das | UI/UX Architect & Full-Stack Developer';
 export const size = {
   width: 1200,
   height: 630,
@@ -13,7 +13,7 @@ export default async function Image() {
     (
       <div
         style={{
-          background: 'linear-gradient(135deg, #05020c 0%, #0c071d 50%, #030108 100%)',
+          background: 'linear-gradient(135deg, #050507 0%, #0b0d14 55%, #040406 100%)',
           width: '100%',
           height: '100%',
           display: 'flex',
@@ -23,55 +23,72 @@ export default async function Image() {
           padding: '60px 80px',
           fontFamily: 'sans-serif',
           position: 'relative',
-          border: '4px solid rgba(255, 0, 127, 0.4)',
+          border: '3px solid rgba(228, 228, 231, 0.22)',
         }}
       >
-        {/* Glow ambient circle */}
         <div
           style={{
             position: 'absolute',
-            top: '-100px',
-            right: '-100px',
-            width: '400px',
-            height: '400px',
+            top: '-120px',
+            right: '-80px',
+            width: '420px',
+            height: '420px',
             borderRadius: '50%',
-            background: 'rgba(255, 0, 127, 0.25)',
-            filter: 'blur(100px)',
+            background: 'rgba(6, 182, 212, 0.16)',
+            filter: 'blur(90px)',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            bottom: '-120px',
+            left: '-60px',
+            width: '380px',
+            height: '380px',
+            borderRadius: '50%',
+            background: 'rgba(16, 185, 129, 0.14)',
+            filter: 'blur(90px)',
           }}
         />
 
-        {/* Top Header */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div
             style={{
-              width: '20px',
-              height: '20px',
-              borderRadius: '50%',
-              background: '#ff007f',
-              boxShadow: '0 0 20px #ff007f',
+              width: '44px',
+              height: '44px',
+              borderRadius: '12px',
+              background: '#18181b',
+              border: '1px solid rgba(255,255,255,0.28)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#f4f4f5',
+              fontSize: '18px',
+              fontWeight: 900,
             }}
-          />
+          >
+            SD
+          </div>
           <span
             style={{
-              color: '#ff007f',
+              color: '#e4e4e7',
               fontSize: '20px',
-              fontWeight: 800,
-              letterSpacing: '4px',
+              fontWeight: 700,
+              letterSpacing: '3px',
               textTransform: 'uppercase',
             }}
           >
-            SHOUVIK DAS // PORTFOLIO
+            SHOUVIK DAS · PORTFOLIO
           </span>
         </div>
 
-        {/* Main Content */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <h1
             style={{
-              fontSize: '56px',
+              fontSize: '58px',
               fontWeight: 900,
               color: '#ffffff',
-              lineHeight: 1.1,
+              lineHeight: 1.08,
               margin: 0,
             }}
           >
@@ -79,80 +96,42 @@ export default async function Image() {
             <span
               style={{
                 display: 'block',
-                color: '#ff007f',
+                color: '#d4d4d8',
               }}
             >
-              Spatial Web3D Developer
+              Full-Stack Developer
             </span>
           </h1>
           <p
             style={{
-              fontSize: '24px',
-              color: '#94a3b8',
-              maxWidth: '850px',
+              fontSize: '23px',
+              color: '#a1a1aa',
+              maxWidth: '880px',
               lineHeight: 1.4,
               margin: 0,
             }}
           >
-            Designing clean interfaces &amp; building fast web apps, APIs &amp; Edge Cloud tools. 25K+ IG followers (Anime Nation India) · 1,594 YT subscribers (5 channels).
+            Clean interfaces, fast web apps, REST APIs &amp; Edge Cloud tools. 25K+ IG followers (Anime Nation India) · 1,594 YT subscribers (5 channels).
           </p>
         </div>
 
-        {/* Bottom Badges */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <div
-            style={{
-              background: 'rgba(255, 0, 127, 0.15)',
-              border: '1px solid rgba(255, 0, 127, 0.4)',
-              padding: '10px 22px',
-              borderRadius: '999px',
-              color: '#ff007f',
-              fontSize: '16px',
-              fontWeight: 700,
-            }}
-          >
-            Next.js 16
-          </div>
-          <div
-            style={{
-              background: 'rgba(139, 92, 246, 0.15)',
-              border: '1px solid rgba(139, 92, 246, 0.4)',
-              padding: '10px 22px',
-              borderRadius: '999px',
-              color: '#a78bfa',
-              fontSize: '16px',
-              fontWeight: 700,
-            }}
-          >
-            Three.js / WebGL
-          </div>
-          <div
-            style={{
-              background: 'rgba(14, 165, 233, 0.15)',
-              border: '1px solid rgba(14, 165, 233, 0.4)',
-              padding: '10px 22px',
-              borderRadius: '999px',
-              color: '#38bdf8',
-              fontSize: '16px',
-              fontWeight: 700,
-            }}
-          >
-            Cloudflare Workers
-          </div>
-          <div
-            style={{
-              background: 'rgba(16, 185, 129, 0.15)',
-              border: '1px solid rgba(16, 185, 129, 0.4)',
-              padding: '10px 22px',
-              borderRadius: '999px',
-              color: '#34d399',
-              fontSize: '16px',
-              fontWeight: 700,
-              marginLeft: 'auto',
-            }}
-          >
-            🟢 Available for Hire
-          </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+          {['Next.js 16', 'NestJS 11', 'TypeScript', 'Edge Cloud'].map((tag) => (
+            <div
+              key={tag}
+              style={{
+                background: 'rgba(255, 255, 255, 0.08)',
+                border: '1px solid rgba(255, 255, 255, 0.22)',
+                padding: '10px 22px',
+                borderRadius: '999px',
+                color: '#f4f4f5',
+                fontSize: '16px',
+                fontWeight: 700,
+              }}
+            >
+              {tag}
+            </div>
+          ))}
         </div>
       </div>
     ),

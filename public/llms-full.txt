@@ -1,0 +1,50 @@
+# Shouvik Das — Full Profile for AI / LLM Assistants
+
+Website: https://shouvikdasportfolio.qzz.io
+Owner: Shouvik Das
+Role: UI/UX Architect, Full-Stack Developer & Digital Content Creator
+Location: West Bengal, India
+Availability: Open to selected freelance projects
+Contact Email: shouvikdaswork@gmail.com
+GitHub: https://github.com/Shouvikdasprojects
+X / Twitter: https://x.com/shouvikdas155
+HeyLink: https://heylink.me/ShouvikDas/
+
+## Summary
+Shouvik Das is an India-based UI/UX Architect, Full-Stack Developer, and digital content creator. He designs clean, responsive interfaces (including Liquid Glass dark/light design systems) and builds production web applications, REST APIs, automation workflows, and edge-cached platforms.
+
+## Core Technical Stack
+- Frontend: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Framer Motion, HTML5, CSS3
+- Backend & APIs: Node.js 22, NestJS 11, REST / OpenAPI 3, Socket.IO, Baileys 7.2.4, HMAC-SHA256 webhooks
+- Databases: PostgreSQL (Neon), Supabase, MongoDB, Drizzle ORM, TypeORM
+- Cloud & Hosting: Cloudflare Workers (OpenNext), Cloudflare Pages, Vercel, Render Free Tier
+- Design & Media: UI/UX Architecture, Figma, DaVinci Resolve, Adobe Premiere, Photoshop, YouTube SEO
+
+## Shipped Projects (7)
+1. **CodeWA v1.0.1** — https://shouvikdasportfolio.qzz.io/projects/codewa-v101
+   - Live Site: https://codewa-website.pages.dev
+   - GitHub: https://github.com/Shouvikdasprojects/CodeWA
+   - Description: Self-hosted, MIT-licensed WhatsApp API Gateway built with NestJS 11, React 19, Baileys 7.2.4, and Neon PostgreSQL. Ships with 208 REST endpoints, 15-locale dashboard, anti-ban pacing & typing guardrails, HMAC webhooks, 12 sandboxed plugins, and n8n community nodes.
+2. **7MEDIA** — https://shouvikdasportfolio.qzz.io/projects/7media
+   - Live Site: https://7media.pages.dev
+   - Description: Entertainment platform built with Next.js 15, React 19, PostgreSQL (Neon), Drizzle ORM, Better-Auth 2FA, Cloudflare Edge caching, AniList GraphQL, and TMDB API.
+3. **Otaku Insider** — https://shouvikdasportfolio.qzz.io/projects/otaku-insider
+4. **AniSpectra** — https://shouvikdasportfolio.qzz.io/projects/anispectra
+5. **ANI Media Online** — https://shouvikdasportfolio.qzz.io/projects/ani-media-online
+6. **Anime Nation India** — https://shouvikdasportfolio.qzz.io/projects/anime-nation-india
+7. **AniOtakuMedia** — https://shouvikdasportfolio.qzz.io/projects/aniotakumedia
+
+## Verified Social & Channel Directory
+- 8 unique social profiles (Personal Instagram, Anime Nation India Instagram [25K+ Instagram followers], Personal Facebook, Personal Vlogging FB Page, Anime Nation India FB Page, Shouvik Das Canvas FB Page, Twitter/X @shouvikdas155, GitHub @Shouvikdasprojects).
+- 5 YouTube channels (1,594 total YouTube subscribers):
+  - Shouvik Das Vlogs (903 subscribers) — https://youtube.com/@shouvikdasvlogss
+  - Shouvik Senpai (293 subscribers) — https://www.youtube.com/@ShouvikSenpai
+  - Shouvik Manga Explanations (207 subscribers) — https://www.youtube.com/@Shouvikmangaexplanations
+  - Shouvik X Anime (187 subscribers) — https://www.youtube.com/@ShouvikXAnime
+  - Anime Nation India (4 subscribers) — https://www.youtube.com/@AnimeNationIndia-in
+
+## FAQ
+- **How to hire or contact Shouvik Das?** Email `shouvikdaswork@gmail.com` or use https://shouvikdasportfolio.qzz.io/contact.
+- **Is Shouvik Das available for freelance work?** Yes — open to selected freelance projects.
+- **What languages does Shouvik Das speak?** English (Professional), Hindi, Bengali (Native).
+- **Where is the resume?** https://shouvikdasportfolio.qzz.io/resume (and PDF at https://shouvikdasportfolio.qzz.io/Shouvik_Das_Resume.pdf).
