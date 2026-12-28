@@ -59,29 +59,29 @@ const skillPillars = [
 ];
 
 const rollingRow1 = [
-  { name: 'HTML5', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg' },
-  { name: 'CSS3', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg' },
-  { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
-  { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg' },
-  { name: 'React 19', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
-  { name: 'Next.js 16', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg' },
-  { name: 'Tailwind CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg' },
-  { name: 'Framer Motion', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/framermotion/framermotion-original.svg' },
-  { name: 'Three.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/threejs/threejs-original.svg' },
-  { name: 'Figma', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg' },
+  { name: 'HTML5', abbr: 'H5', color: '#e34f26' },
+  { name: 'CSS3', abbr: 'C3', color: '#1572b6' },
+  { name: 'JavaScript', abbr: 'JS', color: '#f7df1e' },
+  { name: 'TypeScript', abbr: 'TS', color: '#3178c6' },
+  { name: 'React 19', abbr: 'R', color: '#06b6d4' },
+  { name: 'Next.js 16', abbr: 'N', color: '#0f172a' },
+  { name: 'Tailwind CSS', abbr: 'TW', color: '#06b6d4' },
+  { name: 'Framer Motion', abbr: 'FM', color: '#10b981' },
+  { name: 'Three.js', abbr: '3D', color: '#0ea5e9' },
+  { name: 'Figma', abbr: 'FG', color: '#14b8a6' },
 ];
 
 const rollingRow2 = [
-  { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
-  { name: 'NestJS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg' },
-  { name: 'MongoDB', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg' },
-  { name: 'PostgreSQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
-  { name: 'Supabase', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg' },
-  { name: 'Socket.IO', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/socketio/socketio-original.svg' },
-  { name: 'Cloudflare', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cloudflare/cloudflare-original.svg' },
-  { name: 'Vercel', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg' },
-  { name: 'Git', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg' },
-  { name: 'GitHub', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg' },
+  { name: 'Node.js', abbr: 'NJ', color: '#22c55e' },
+  { name: 'NestJS', abbr: 'NS', color: '#0ea5e9' },
+  { name: 'MongoDB', abbr: 'MG', color: '#10b981' },
+  { name: 'PostgreSQL', abbr: 'PG', color: '#3b82f6' },
+  { name: 'Supabase', abbr: 'SB', color: '#10b981' },
+  { name: 'Socket.IO', abbr: 'IO', color: '#06b6d4' },
+  { name: 'Cloudflare', abbr: 'CF', color: '#f59e0b' },
+  { name: 'Vercel', abbr: 'V', color: '#0f172a' },
+  { name: 'Git', abbr: 'G', color: '#f97316' },
+  { name: 'GitHub', abbr: 'GH', color: '#334155' },
 ];
 
 export default async function Portfolio() {
@@ -190,7 +190,7 @@ export default async function Portfolio() {
                 <div className="relative aspect-[4/4.2] rounded-[1.5rem] overflow-hidden bg-slate-900">
                   <SafeImage
                     src={personalInfo.avatarUrl}
-                    fallbackSrc="/assets/shouvik.jpg"
+                    fallbackSrc="/assets/shouvik.webp"
                     alt={`${personalInfo.name} portrait`}
                     priority
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
@@ -264,7 +264,7 @@ export default async function Portfolio() {
                 <div className="lg:col-span-7 relative aspect-video rounded-2xl overflow-hidden bg-slate-900 border border-white/15">
                   <SafeImage
                     src={flagship.imageUrl}
-                    fallbackSrc="/assets/codewa.png"
+                    fallbackSrc="/assets/codewa.webp"
                     alt={flagship.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
@@ -335,7 +335,7 @@ export default async function Portfolio() {
                   <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-900 border border-white/12">
                     <SafeImage
                       src={proj.imageUrl}
-                      fallbackSrc="/assets/7media.jpg"
+                      fallbackSrc="/assets/7media.webp"
                       alt={proj.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
@@ -403,22 +403,19 @@ export default async function Portfolio() {
             ))}
           </div>
 
-          {/* Rolling Translucent Tech Stack Marquee (zero backdrop-filter for performance) */}
+          {/* Rolling Translucent Tech Stack Marquee (zero backdrop-filter, local badges) */}
           <div className="mt-10 space-y-3.5">
             <div className="tech-marquee-wrap py-1">
               <div className="tech-marquee-track">
                 {[...rollingRow1, ...rollingRow1].map((tech, i) => (
                   <div key={`r1-${tech.name}-${i}`} className="tech-glass-pill">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={tech.icon}
-                      alt={tech.name}
-                      width={20}
-                      height={20}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-5 h-5 object-contain shrink-0"
-                    />
+                    <span
+                      aria-hidden="true"
+                      className="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-mono font-bold text-white shrink-0 border border-white/25"
+                      style={{ backgroundColor: tech.color }}
+                    >
+                      {tech.abbr}
+                    </span>
                     <span className="text-xs font-semibold text-white">{tech.name}</span>
                   </div>
                 ))}
@@ -428,16 +425,13 @@ export default async function Portfolio() {
               <div className="tech-marquee-track reverse">
                 {[...rollingRow2, ...rollingRow2].map((tech, i) => (
                   <div key={`r2-${tech.name}-${i}`} className="tech-glass-pill">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={tech.icon}
-                      alt={tech.name}
-                      width={20}
-                      height={20}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-5 h-5 object-contain shrink-0"
-                    />
+                    <span
+                      aria-hidden="true"
+                      className="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-mono font-bold text-white shrink-0 border border-white/25"
+                      style={{ backgroundColor: tech.color }}
+                    >
+                      {tech.abbr}
+                    </span>
                     <span className="text-xs font-semibold text-white">{tech.name}</span>
                   </div>
                 ))}

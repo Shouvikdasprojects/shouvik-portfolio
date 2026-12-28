@@ -1,7 +1,22 @@
 import type { Metadata } from 'next';
+import { Outfit, Fira_Code } from 'next/font/google';
 import './globals.css';
 import ConsoleGuard from '@/components/ui/ConsoleGuard';
 import CommandPalette from '@/components/CommandPalette';
+
+const outfit = Outfit({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800', '900'],
+  variable: '--font-outfit',
+  display: 'swap',
+});
+
+const firaCode = Fira_Code({
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
+  variable: '--font-fira-code',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://shouvikdasportfolio.qzz.io'),
@@ -113,7 +128,7 @@ export default function RootLayout({
         "name": "Shouvik Das",
         "givenName": "Shouvik",
         "familyName": "Das",
-        "image": "https://shouvikdasportfolio.qzz.io/assets/shouvik.jpg",
+        "image": "https://shouvikdasportfolio.qzz.io/assets/shouvik.webp",
         "description": "India-based UI/UX Architect, Full-Stack Developer, and content creator. 25K+ Instagram followers (Anime Nation India) and 1,594 YouTube subscribers (5 channels).",
         "url": "https://shouvikdasportfolio.qzz.io",
         "email": "shouvikdaswork@gmail.com",
@@ -162,11 +177,8 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={`${outfit.variable} ${firaCode.variable} scroll-smooth`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        {/* Preconnect for performance */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* Prevent theme flash on load */}
         <script
           dangerouslySetInnerHTML={{

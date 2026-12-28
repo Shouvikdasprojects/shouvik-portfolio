@@ -7,7 +7,7 @@ import { getSocialStats } from '@/lib/db';
 import { ExternalLink, Sparkles, Link2 } from 'lucide-react';
 
 export const metadata = {
-  title: 'Social Hub & YouTube Channels | Shouvik Das',
+  title: 'Social Hub & YouTube Channels',
   description: 'Explore all official personal social platforms, vlogging channels, and communities managed by Shouvik Das, covering travel diaries, tech logs, and video edits.',
 };
 
@@ -117,7 +117,7 @@ export default async function SocialsPage() {
                           src={channel.avatar} 
                           alt={channel.name} 
                           className="w-full h-full object-cover" 
-                          fallbackSrc="/assets/shouvik.jpg"
+                          fallbackSrc="/assets/shouvik.webp"
                         />
                       </div>
                       
@@ -177,7 +177,7 @@ export default async function SocialsPage() {
                               src={social.avatar} 
                               alt={social.name} 
                               className="w-full h-full object-cover" 
-                              fallbackSrc="/assets/shouvik.jpg"
+                              fallbackSrc="/assets/shouvik.webp"
                             />
                           </div>
                           <div className="text-left">

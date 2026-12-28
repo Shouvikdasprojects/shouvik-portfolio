@@ -452,7 +452,7 @@ export default function SearchResults({
                           src={p.imageUrl}
                           alt={p.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                          fallbackSrc="/assets/anispectra-logo.png"
+                          fallbackSrc="/assets/anispectra-logo.webp"
                         />
                         {p.featured && (
                           <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-primary text-white text-[9px] font-mono font-bold tracking-wider">
@@ -543,7 +543,7 @@ export default function SearchResults({
                           src={s.avatar}
                           alt={s.name}
                           className="w-full h-full object-cover"
-                          fallbackSrc="/assets/shouvik.jpg"
+                          fallbackSrc="/assets/shouvik.webp"
                         />
                       </div>
                       <div>

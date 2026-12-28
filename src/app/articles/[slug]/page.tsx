@@ -152,10 +152,10 @@ export default async function ArticlePage({ params }: PageProps) {
           <div className="flex items-center gap-3.5 pb-8 mb-8 border-b border-white/10">
             <div className="w-11 h-11 rounded-full overflow-hidden border border-primary/40 p-0.5 bg-slate-900 shrink-0">
               <SafeImage
-                src="/assets/shouvik.jpg"
+                src="/assets/shouvik.webp"
                 alt="Shouvik Das"
                 className="w-full h-full object-cover rounded-full"
-                fallbackSrc="/assets/shouvik.jpg"
+                fallbackSrc="/assets/shouvik.webp"
               />
             </div>
             <div>
@@ -212,10 +212,10 @@ export default async function ArticlePage({ params }: PageProps) {
               <div className="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-6">
                 <div className="w-16 h-16 rounded-2xl overflow-hidden border-2 border-primary/40 bg-slate-900 shrink-0">
                   <SafeImage
-                    src="/assets/shouvik.jpg"
+                    src="/assets/shouvik.webp"
                     alt="Shouvik Das"
                     className="w-full h-full object-cover"
-                    fallbackSrc="/assets/shouvik.jpg"
+                    fallbackSrc="/assets/shouvik.webp"
                   />
                 </div>
                 <div className="flex flex-col gap-1.5 text-left">

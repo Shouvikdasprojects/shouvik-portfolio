@@ -80,10 +80,10 @@ export default function FeaturedArticleHero({ article }: FeaturedArticleHeroProp
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full overflow-hidden border border-primary/40 p-0.5 bg-slate-900 shrink-0">
                   <SafeImage
-                    src="/assets/shouvik.jpg"
+                    src="/assets/shouvik.webp"
                     alt="Shouvik Das"
                     className="w-full h-full object-cover rounded-full"
-                    fallbackSrc="/assets/shouvik.jpg"
+                    fallbackSrc="/assets/shouvik.webp"
                   />
                 </div>
                 <div>

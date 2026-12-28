@@ -18,7 +18,7 @@ export default async function SocialDirectoryServer() {
                   src={channel.avatar} 
                   alt={channel.name} 
                   className="w-full h-full object-cover" 
-                  fallbackSrc={channel.name.includes("Anime Nation India") ? "/assets/animenation.jpg" : "/assets/shouvik.jpg"}
+                  fallbackSrc={channel.name.includes("Anime Nation India") ? "/assets/animenation.webp" : "/assets/shouvik.webp"}
                 />
               </div>
               <div className="text-left">
@@ -53,7 +53,7 @@ export default async function SocialDirectoryServer() {
                   src={social.avatar} 
                   alt={social.name} 
                   className="w-full h-full object-cover" 
-                  fallbackSrc={social.name.includes("Anime Nation India") ? "/assets/animenation.jpg" : "/assets/shouvik.jpg"}
+                  fallbackSrc={social.name.includes("Anime Nation India") ? "/assets/animenation.webp" : "/assets/shouvik.webp"}
                 />
               </div>
               <div className="text-left">
@@ -88,7 +88,7 @@ export default async function SocialDirectoryServer() {
                   src={social.avatar} 
                   alt={social.name} 
                   className="w-full h-full object-cover" 
-                  fallbackSrc={social.name.includes("Anime Nation India") ? "/assets/animenation.jpg" : "/assets/shouvik.jpg"}
+                  fallbackSrc={social.name.includes("Anime Nation India") ? "/assets/animenation.webp" : "/assets/shouvik.webp"}
                 />
               </div>
               <div className="text-left">
@@ -123,7 +123,7 @@ export default async function SocialDirectoryServer() {
                   src={social.avatar} 
                   alt={social.name} 
                   className="w-full h-full object-cover" 
-                  fallbackSrc="/assets/shouvik.jpg"
+                  fallbackSrc="/assets/shouvik.webp"
                 />
               </div>
               <div className="text-left">

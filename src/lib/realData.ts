@@ -12,7 +12,7 @@ export const personalInfo = {
   role: "Visionary UI/UX Architect & Spatial Web3D Developer",
   bio: "I am a UI/UX Architect, Full-Stack Developer, and digital media creator from India. I specialize in fast, self-hosted APIs like CodeWA and modern web applications powered by Next.js, NestJS, and Edge Cloud. Beyond engineering, I run Anime Nation India on Instagram (25K+ followers) and 5 YouTube channels focused on anime storytelling, manga breakdowns, and travel vlogs.",
   email: "shouvikdaswork@gmail.com", // Your real contact email
-  avatarUrl: "/assets/shouvik.jpg", 
+  avatarUrl: "/assets/shouvik.webp", 
   resumeUrl: "/Shouvik_Das_Resume.pdf", 
   heylink: "https://heylink.me/ShouvikDas/", // HeyLink register
   github: "https://github.com/Shouvikdasprojects",
@@ -44,7 +44,7 @@ export const socialLinks = [
     url: "https://www.instagram.com/animenationindia",
     username: "@animenationindia",
     description: "Anime community hubs, daily reels, and viral Indian otaku discussions.",
-    avatar: "/assets/animenation.jpg",
+    avatar: "/assets/animenation.webp",
     followers: "25K+",
     gradient: "from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]",
     type: "Instagram"
@@ -76,7 +76,7 @@ export const socialLinks = [
     url: "https://www.facebook.com/animenationindia",
     username: "@animenationindia",
     description: "Official Facebook page for Anime Nation India, featuring trailers, reviews, and otaku updates.",
-    avatar: "/assets/animenation.jpg",
+    avatar: "/assets/animenation.webp",
     followers: "12K+",
     gradient: "from-[#1877F2] to-[#00c6ff]",
     type: "Facebook"
@@ -175,7 +175,7 @@ export const youtubeChannels = [
     avatar: "https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg", // YouTube Logo
     recentVideo: {
       title: "Kiyotaka vs Nanase 🔥💯 | Classroom of the Elite Season 4 Episode 11 #anime #animeedits #shorts",
-      thumbnail: "/assets/animenation.jpg",
+      thumbnail: "/assets/animenation.webp",
       views: "Click to watch",
       published: "Active"
     }
@@ -188,7 +188,7 @@ export const youtubeChannels = [
     avatar: "https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg", // YouTube Logo
     recentVideo: {
       title: "☆𝗠𝗮𝗸𝗶 & 𝗨𝗺𝗶 𝗦𝗹𝗲𝗲𝗽 𝗧𝗼𝗴𝗲𝘁𝗵𝗲er👀✨?」- Class De-2 Banme Ni Kawai EP9 #anime #shorts",
-      thumbnail: "/assets/7media.jpg",
+      thumbnail: "/assets/7media.webp",
       views: "Click to watch",
       published: "Active"
     }
@@ -198,7 +198,7 @@ export const youtubeChannels = [
     url: "https://www.youtube.com/@AnimeNationIndia-in",
     subscribers: "4",
     focus: "📌Main Channel: Anime trailers, trailers review, news, and updates.",
-    avatar: "/assets/animenation.jpg", // Brand logo, keep!
+    avatar: "/assets/animenation.webp", // Brand logo, keep!
     recentVideo: {
       title: "Elfaria So Cute 🥰 🥺| Wistoria: Wand and Sword Season 2  #anime #animeedit #shorts",
       thumbnail: "https://i.ytimg.com/vi/EAL30btHzm4/maxresdefault.jpg",
@@ -213,7 +213,7 @@ export const projectsList = [
     title: "CodeWA v1.0.1",
     description: "A modern self-hosted WhatsApp API Gateway engineered with NestJS 11, React 19, and a low-RAM Baileys 7.2.4 engine (~30–80 MB/session). Ships with 208 REST endpoints, 15-locale frosted dashboard, built-in anti-ban guardrails, HMAC-SHA256 webhooks, 12 sandboxed plugins, and n8n community nodes — Render Free Tier & Neon PostgreSQL ready with zero Docker required.",
     techStack: ["NestJS 11", "TypeScript 6", "React 19", "Baileys 7.2.4", "PostgreSQL (Neon)", "Socket.IO", "n8n", "Render", "Cloudflare Pages", "Tailwind CSS v4"],
-    imageUrl: "/assets/codewa.png",
+    imageUrl: "/assets/codewa.webp",
     demoUrl: "https://codewa-website.pages.dev",
     githubUrl: "https://github.com/Shouvikdasprojects/CodeWA",
     featured: true,
@@ -246,7 +246,7 @@ export const projectsList = [
     title: "7MEDIA",
     description: "A high-performance cinematic entertainment platform powered by Next.js 15, PostgreSQL, and Cloudflare Edge. Features 4K multi-server playback, live AniList anime calendar, synchronized watch parties, robust 2FA security, canvas-rendered story generators, and sub-200ms edge caching.",
     techStack: ["Next.js 15", "React 19", "PostgreSQL (Neon)", "Drizzle ORM", "Better-Auth", "Cloudflare Edge", "AniList GraphQL", "TMDB API", "HTML5 Canvas", "Tailwind CSS v4"],
-    imageUrl: "/assets/7media.jpg",
+    imageUrl: "/assets/7media.webp",
     demoUrl: "https://7media.pages.dev",
     featured: true,
     details: {
@@ -278,7 +278,7 @@ export const projectsList = [
     title: "Otaku Insider",
     description: "Otaku Insider is a next-generation anime tracking and discovery platform. Featuring a blazingly fast edge-optimized runtime on Cloudflare Workers, it connects directly with AniList GraphQL and Neon Serverless Postgres with Drizzle ORM to provide real-time seasonal schedules, personalized watchlists, and secure Better-Auth authentication.",
     techStack: ["Next.js 16", "React 19", "Cloudflare Workers", "Neon Postgres", "Drizzle ORM", "Better-Auth", "AniList GraphQL", "Tailwind CSS v4"],
-    imageUrl: "/assets/otaku-insider.jpg",
+    imageUrl: "/assets/otaku-insider.webp",
     demoUrl: "https://otaku-insider.shouvikdaswork.workers.dev",
     featured: true,
     details: {
@@ -309,7 +309,7 @@ export const projectsList = [
     title: "AniSpectra",
     description: "AniSpectra is a premium, modern web application designed for anime enthusiasts. It serves as a cinematic discovery platform providing real-time updates on trending anime, seasonal releases, news, and official trailers. Users can seamlessly browse an extensive database, read detailed reviews, and build a personalized, cloud-synced watchlist.",
     techStack: ["Next.js 15", "React 19", "Tailwind CSS v4", "Firebase", "GraphQL", "REST API"],
-    imageUrl: "/assets/anispectra-logo.png",
+    imageUrl: "/assets/anispectra-logo.webp",
     demoUrl: "https://anispectra.netlify.app/",
     featured: true,
     details: {
@@ -342,7 +342,7 @@ export const projectsList = [
     title: "ANI Media Online",
     description: "ANI Media Online (AMO) is a premium, high-performance anime database and discovery platform. It allows users to explore trending anime, watch official trailers, track release schedules in real-time, and manage a personalized cloud-based watchlist.",
     techStack: ["Next.js", "React 18", "Tailwind CSS", "Supabase", "GraphQL", "REST API"],
-    imageUrl: "/assets/amo-logo.png",
+    imageUrl: "/assets/amo-logo.webp",
     demoUrl: "https://ani-media-online.vercel.app",
     featured: true,
     details: {
@@ -372,7 +372,7 @@ export const projectsList = [
     title: "Anime Nation India",
     description: "Anime Nation India is a cross-platform (Web, Android, iOS) anime & manga ecosystem. Featuring an interactive 3D UI, it combines extensive media tracking, real-time news aggregation, and an advanced custom streaming player simulation interface.",
     techStack: ["Next.js 16", "Three.js", "Kotlin & Swift", "Node.js", "MongoDB", "Express.js"],
-    imageUrl: "/assets/animenation.jpg",
+    imageUrl: "/assets/animenation.webp",
     demoUrl: "https://www.animenationindia.online",
     featured: true,
     details: {
@@ -406,7 +406,7 @@ export const projectsList = [
     title: "AniOtakuMedia",
     description: "Developed a premium anime tracking platform featuring a responsive 3D UI, integrating Jikan REST and AniList GraphQL APIs. Built a dynamic live search, custom caching system to prevent rate limits, and connected a backend database for users to save personalized watchlists.",
     techStack: ["React.js", "GraphQL", "REST API", "CSS3", "Node.js"],
-    imageUrl: "/assets/aniotakumedia.png",
+    imageUrl: "/assets/aniotakumedia.webp",
     demoUrl: "https://aniotakumedia.vercel.app/", // Real dynamic URL
     featured: true,
     details: {
@@ -467,7 +467,7 @@ export const recentUploadsList = [
     description: "Dynamic reel showcasing anime cosplayer highlights from the local Indian convention.",
     source: "Anime Nation India (Insta)",
     url: "https://www.instagram.com/animenationindia",
-    imageUrl: "/assets/animenation.jpg",
+    imageUrl: "/assets/animenation.webp",
     type: "Photo"
   },
   {

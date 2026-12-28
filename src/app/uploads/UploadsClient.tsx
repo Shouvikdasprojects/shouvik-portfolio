@@ -114,7 +114,7 @@ export default function UploadsClient({ uploads }: Props) {
                         src={post.imageUrl ?? ''} 
                         alt={post.title} 
                         className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" 
-                        fallbackSrc={post.source.includes("Anime Nation India") ? "/assets/animenation.jpg" : "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=600&auto=format&fit=crop&q=60"}
+                        fallbackSrc={post.source.includes("Anime Nation India") ? "/assets/animenation.webp" : "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=600&auto=format&fit=crop&q=60"}
                       />
                     </div>
                     

@@ -5,7 +5,7 @@ import { getSocialPosts } from '@/lib/db';
 import UploadsClient from './UploadsClient';
 
 export const metadata = {
-  title: 'My Latest Uploads & Activities | Shouvik Das',
+  title: 'Latest Uploads & Activities',
   description: 'Stay updated with my latest anime music edits, travel vlogs, food photography, and digital art uploads across YouTube, Facebook, and Instagram.',
 };
 

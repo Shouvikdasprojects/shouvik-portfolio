@@ -8,10 +8,10 @@ import { Metadata } from 'next';
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'Global Discoveries Blog | Shouvik Das',
+  title: 'Global Discoveries Blog',
   description: 'Explore dynamic, AI-powered pop-culture, science, tech, and anime articles generated in real-time by Shouvik Das\'s automated portfolio. Search the live internet.',
   openGraph: {
-    title: 'Global Discoveries Blog | Shouvik Das',
+    title: 'Global Discoveries Blog',
     description: 'Explore dynamic, AI-powered pop-culture, science, tech, and anime articles generated in real-time. With live internet search.',
     url: 'https://shouvikdasportfolio.qzz.io/articles',
     type: 'website',

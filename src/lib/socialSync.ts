@@ -103,7 +103,7 @@ const YOUTUBE_DEFAULTS: Record<string, { name: string; avatar: string; subscribe
   },
   "AnimeNationIndia-in": {
     name: "Anime Nation India (YT)",
-    avatar: "/assets/animenation.jpg",
+    avatar: "/assets/animenation.webp",
     subscribers: "4 subscribers",
     rawSubCount: 4
   }
@@ -115,7 +115,7 @@ const INSTAGRAM_DEFAULTS: Record<string, { avatar: string; followers: string }> 
     followers: "10K+ Followers"
   },
   animenationindia: {
-    avatar: "/assets/animenation.jpg",
+    avatar: "/assets/animenation.webp",
     followers: "25K+ Followers"
   }
 };
@@ -130,7 +130,7 @@ const FACEBOOK_DEFAULTS: Record<string, { avatar: string; followers: string }> =
     followers: "12K+ followers"
   },
   animenationindia: {
-    avatar: "/assets/animenation.jpg",
+    avatar: "/assets/animenation.webp",
     followers: "12K+ followers"
   },
   shouvikdascanvas: {
@@ -351,7 +351,7 @@ export async function getRealTimeSocialRegistry() {
     // A. Fetch Channel Header details (DP avatar, Subscribers, Name)
     const apiDetails = await fetchYouTubeChannelDetails(chId, handle);
     if (apiDetails) {
-      const finalAvatar = channel.name.includes("Anime Nation India") ? "/assets/animenation.jpg" : (apiDetails.avatar || channel.avatar);
+      const finalAvatar = channel.name.includes("Anime Nation India") ? "/assets/animenation.webp" : (apiDetails.avatar || channel.avatar);
       
       updatedYoutubeChannels[i] = {
         ...channel,
@@ -478,7 +478,7 @@ export async function getRealTimeSocialRegistry() {
     if (animeInstaData) {
       updatedSocialLinks[instaAnimeIdx] = {
         ...updatedSocialLinks[instaAnimeIdx],
-        avatar: "/assets/animenation.jpg",
+        avatar: "/assets/animenation.webp",
         followers: animeInstaData.followers || updatedSocialLinks[instaAnimeIdx].followers
       };
 
@@ -486,7 +486,7 @@ export async function getRealTimeSocialRegistry() {
         await upsertSocialStat({
           id: 'instagram_anime',
           name: 'Anime Nation India (Insta)',
-          avatar: '/assets/animenation.jpg',
+          avatar: '/assets/animenation.webp',
           followers: animeInstaData.followers || updatedSocialLinks[instaAnimeIdx].followers,
           rawCount: 25000
         });
@@ -556,7 +556,7 @@ export async function getRealTimeSocialRegistry() {
       const displayFollowers = animeFbData.followers || updatedSocialLinks[fbAnimeIdx].followers;
       updatedSocialLinks[fbAnimeIdx] = {
         ...updatedSocialLinks[fbAnimeIdx],
-        avatar: "/assets/animenation.jpg",
+        avatar: "/assets/animenation.webp",
         followers: displayFollowers
       };
 
@@ -564,7 +564,7 @@ export async function getRealTimeSocialRegistry() {
         await upsertSocialStat({
           id: 'facebook_anime',
           name: 'Anime Nation India (FB Page)',
-          avatar: '/assets/animenation.jpg',
+          avatar: '/assets/animenation.webp',
           followers: displayFollowers,
           rawCount: 12000
         });

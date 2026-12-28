@@ -7,10 +7,10 @@ import { Mail, Sparkles, MapPin } from 'lucide-react';
 import { personalInfo } from '@/lib/realData';
 
 export const metadata: Metadata = {
-  title: 'Contact & Hire Me | Shouvik Das',
+  title: 'Contact & Hire Me',
   description: 'Get in touch with Shouvik Das for Web3D development contracts, UI/UX design collaborations, and digital content creation inquiries.',
   openGraph: {
-    title: 'Contact & Hire Me | Shouvik Das',
+    title: 'Contact & Hire Me',
     description: 'Get in touch with Shouvik Das for Web3D development contracts, UI/UX design collaborations, and digital content creation inquiries.',
     url: 'https://shouvikdasportfolio.qzz.io/contact',
     siteName: 'Shouvik Das Portfolio',
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Contact & Hire Me | Shouvik Das',
+    title: 'Contact & Hire Me',
     description: 'Get in touch with Shouvik Das for Web3D development contracts, UI/UX design collaborations, and digital content creation inquiries.',
   },
   alternates: {
