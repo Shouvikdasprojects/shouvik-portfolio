@@ -525,7 +525,15 @@ export default async function Portfolio() {
                   href={`/articles/${art.slug}`}
                   className="block h-full group focus-visible:outline-2 focus-visible:outline-cyan-400 rounded-[1.375rem]"
                 >
-                  <GlassCard className="!p-5 h-full flex flex-col gap-3 group-hover:-translate-y-1 transition-transform duration-300">
+                  <GlassCard className="!p-4 h-full flex flex-col gap-3 group-hover:-translate-y-1 transition-transform duration-300">
+                    <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-900 border border-white/12">
+                      <SafeImage
+                        src={art.image || '/assets/7media.webp'}
+                        fallbackSrc="/assets/7media.webp"
+                        alt={art.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    </div>
                     <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-cyan-300">
                       {art.category || 'Tech'}
                     </span>
