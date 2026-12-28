@@ -251,6 +251,59 @@ html[data-mode="light"] {
   --secondary-rgb: 129, 140, 248;
 }
 
+[data-theme="obsidian-black"] {
+  --primary: #e4e4e7;
+  --secondary: #71717a;
+  --accent: #a1a1aa;
+  --primary-glow: rgba(24, 24, 27, 0.65);
+  --secondary-glow: rgba(82, 82, 91, 0.45);
+  --primary-rgb: 161, 161, 170;
+  --secondary-rgb: 82, 82, 91;
+}
+
+[data-theme="obsidian-black"] body {
+  background-color: #050507;
+  background-image: linear-gradient(180deg, #050507 0%, #0b0b0f 52%, #040406 100%);
+}
+
+[data-theme="obsidian-black"] .liquid-shape {
+  background: linear-gradient(135deg, #27272a 0%, #18181b 55%, #3f3f46 100%) !important;
+}
+
+[data-theme="midnight-slate"] {
+  --primary: #cbd5e1;
+  --secondary: #64748b;
+  --accent: #94a3b8;
+  --primary-glow: rgba(71, 85, 105, 0.5);
+  --secondary-glow: rgba(30, 41, 59, 0.45);
+  --primary-rgb: 148, 163, 184;
+  --secondary-rgb: 71, 85, 105;
+}
+
+[data-theme="midnight-slate"] .liquid-shape {
+  background: linear-gradient(135deg, #334155 0%, #1e293b 55%, #475569 100%) !important;
+}
+
+[data-theme="silver-frost"] {
+  --primary: #e2e8f0;
+  --secondary: #94a3b8;
+  --accent: #f8fafc;
+  --primary-glow: rgba(203, 213, 225, 0.45);
+  --secondary-glow: rgba(100, 116, 139, 0.35);
+  --primary-rgb: 226, 232, 240;
+  --secondary-rgb: 148, 163, 184;
+}
+
+[data-theme="cobalt-night"] {
+  --primary: #3b82f6;
+  --secondary: #06b6d4;
+  --accent: #60a5fa;
+  --primary-glow: rgba(37, 99, 235, 0.5);
+  --secondary-glow: rgba(6, 182, 212, 0.4);
+  --primary-rgb: 59, 130, 246;
+  --secondary-rgb: 6, 182, 212;
+}
+
 /* =====================================================
    BASE & SCROLLBAR
    ===================================================== */

@@ -11,10 +11,18 @@ export type AccentTheme =
   | 'neon-pink'
   | 'sunset-gold'
   | 'crimson-red'
-  | 'toxic-lime';
+  | 'toxic-lime'
+  | 'obsidian-black'
+  | 'midnight-slate'
+  | 'silver-frost'
+  | 'cobalt-night';
 
 const THEMES: { id: AccentTheme; name: string; color: string; color2: string; desc: string }[] = [
   { id: 'cyber-cyan', name: 'Liquid Emerald', color: '#06b6d4', color2: '#10b981', desc: 'Cyan → Emerald (Default)' },
+  { id: 'obsidian-black', name: 'Obsidian Black', color: '#09090b', color2: '#52525b', desc: 'Pure monochrome dark' },
+  { id: 'midnight-slate', name: 'Midnight Slate', color: '#1e293b', color2: '#64748b', desc: 'Deep graphite steel' },
+  { id: 'silver-frost', name: 'Silver Frost', color: '#cbd5e1', color2: '#64748b', desc: 'Minimal platinum glass' },
+  { id: 'cobalt-night', name: 'Cobalt Night', color: '#2563eb', color2: '#06b6d4', desc: 'Deep royal blue' },
   { id: 'matrix-emerald', name: 'Mint Glass', color: '#00e676', color2: '#10b981', desc: 'Fresh emerald mist' },
   { id: 'ice-arctic', name: 'Arctic Ice', color: '#38bdf8', color2: '#818cf8', desc: 'Frosted sky blue' },
   { id: 'hyper-violet', name: 'Violet Mist', color: '#a855f7', color2: '#ec4899', desc: 'Soft violet glow' },
