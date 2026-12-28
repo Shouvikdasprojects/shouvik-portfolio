@@ -234,7 +234,10 @@ export default function Navbar() {
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ duration: 0.2 }}
               className="fixed inset-x-3 sm:inset-x-6 z-50 lg:hidden rounded-3xl glass-panel p-4 max-h-[calc(100dvh-6rem)] overflow-y-auto"
-              style={{ top: 'calc(env(safe-area-inset-top) + 4.75rem)' }}
+              style={{
+                position: 'fixed',
+                top: 'calc(env(safe-area-inset-top) + 4.75rem)',
+              }}
             >
               <div className="grid gap-1">
                 {navLinks.map((link) => {
@@ -258,7 +261,7 @@ export default function Navbar() {
 
                 <div className="flex items-center justify-between min-h-[48px] px-4 py-2 mt-2 border-t border-white/10">
                   <span className="text-xs text-slate-300 font-medium">Accent Theme</span>
-                  <ThemeAccentSwitcher />
+                  <ThemeAccentSwitcher direction="up" />
                 </div>
 
                 <Link

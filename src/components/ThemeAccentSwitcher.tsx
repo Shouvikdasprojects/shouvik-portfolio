@@ -32,7 +32,7 @@ const THEMES: { id: AccentTheme; name: string; color: string; color2: string; de
   { id: 'toxic-lime', name: 'Lime Pulse', color: '#ccff00', color2: '#84cc16', desc: 'Fresh citrus tint' },
 ];
 
-export default function ThemeAccentSwitcher() {
+export default function ThemeAccentSwitcher({ direction = 'down' }: { direction?: 'down' | 'up' }) {
   const [currentTheme, setCurrentTheme] = useState<AccentTheme>('cyber-cyan');
   const [isOpen, setIsOpen] = useState(false);
 
@@ -78,12 +78,16 @@ export default function ThemeAccentSwitcher() {
       {isOpen && (
         <>
           <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
-          <div className="absolute right-0 mt-2.5 w-64 rounded-2xl bg-[#07111f]/95 backdrop-blur-2xl border border-white/15 p-2 shadow-[0_18px_48px_rgba(0,0,0,0.55)] z-50">
+          <div
+            className={`absolute right-0 w-64 rounded-2xl bg-[#07111f]/95 backdrop-blur-2xl border border-white/15 p-2 shadow-[0_18px_48px_rgba(0,0,0,0.55)] z-[70] ${
+              direction === 'up' ? 'bottom-full mb-2.5' : 'top-full mt-2.5'
+            }`}
+          >
             <div className="px-3 py-1.5 text-[10px] font-mono font-bold text-slate-400 uppercase tracking-widest border-b border-white/10 mb-1.5">
-              Liquid Glass Accents
+              Liquid Glass Accents ({THEMES.length})
             </div>
 
-            <div className="grid grid-cols-1 gap-0.5 max-h-72 overflow-y-auto">
+            <div className="grid grid-cols-1 gap-0.5 max-h-60 overflow-y-auto overscroll-contain">
               {THEMES.map((theme) => (
                 <button
                   key={theme.id}
