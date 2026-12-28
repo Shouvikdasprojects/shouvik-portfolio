@@ -268,17 +268,57 @@ html[data-mode="light"] body {
   color: #0f172a !important;
 }
 html[data-mode="light"] .bg-\[\#040209\],
+html[data-mode="light"] .bg-\[\#040209\]\/80,
 html[data-mode="light"] .bg-\[\#05030c\],
+html[data-mode="light"] .bg-\[\#05030e\]\/80,
+html[data-mode="light"] .bg-\[\#05030e\]\/90,
 html[data-mode="light"] .bg-\[\#07111f\],
 html[data-mode="light"] .bg-\[\#07111f\]\/75,
 html[data-mode="light"] .bg-\[\#07111f\]\/80,
 html[data-mode="light"] .bg-\[\#07111f\]\/90,
 html[data-mode="light"] .bg-\[\#07111f\]\/92,
 html[data-mode="light"] .bg-\[\#07111f\]\/95,
-html[data-mode="light"] .bg-\[\#0b0814\]\/50,
+html[data-mode="light"] .bg-\[\#080514\]\/80,
+html[data-mode="light"] .bg-\[\#090516\]\/80,
+html[data-mode="light"] .bg-\[\#090611\]\/90,
+html[data-mode="light"] .bg-\[\#090614\]\/90,
 html[data-mode="light"] .bg-\[\#090614\]\/95,
+html[data-mode="light"] .bg-\[\#0a0712\]\/95,
+html[data-mode="light"] .bg-\[\#0b0814\]\/40,
+html[data-mode="light"] .bg-\[\#0b0814\]\/50,
+html[data-mode="light"] .bg-\[\#0b0814\]\/65,
+html[data-mode="light"] .bg-\[\#0b0814\]\/70,
+html[data-mode="light"] .bg-\[\#0c0818\]\/80,
+html[data-mode="light"] .bg-\[\#0c0818\]\/90,
+html[data-mode="light"] .bg-\[\#0c0820\]\/90,
 html[data-mode="light"] .bg-\[\#0d0820\]\/95,
-html[data-mode="light"] .bg-slate-900 { background-color: rgba(255, 255, 255, 0.86) !important; }
+html[data-mode="light"] .bg-slate-900 { background-color: rgba(255, 255, 255, 0.88) !important; }
+html[data-mode="light"] .from-\[\#0e0820\]\/90,
+html[data-mode="light"] .from-\[\#0e0822\],
+html[data-mode="light"] .from-\[\#0c0818\],
+html[data-mode="light"] .from-\[\#0c0818\]\/90,
+html[data-mode="light"] .via-\[\#090514\]\/90,
+html[data-mode="light"] .via-\[\#090518\],
+html[data-mode="light"] .via-\[\#090614\]\/90,
+html[data-mode="light"] .to-\[\#06030f\]\/90,
+html[data-mode="light"] .to-\[\#0e0822\],
+html[data-mode="light"] .to-\[\#120a22\]\/90,
+html[data-mode="light"] .to-\[\#140b25\] {
+  --tw-gradient-from: rgba(255, 255, 255, 0.9) !important;
+  --tw-gradient-via: rgba(240, 249, 255, 0.88) !important;
+  --tw-gradient-to: rgba(236, 253, 245, 0.88) !important;
+}
+html[data-mode="light"] .glass-input {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+  color: #0f172a !important;
+}
+html[data-mode="light"] .text-gray-200,
+html[data-mode="light"] .text-gray-500 { color: #334155 !important; }
+html[data-mode="light"] .text-slate-500 { color: #475569 !important; }
+html[data-mode="light"] .border-white\/5,
+html[data-mode="light"] .border-white\/6,
+html[data-mode="light"] .border-white\/8 { border-color: rgba(15, 23, 42, 0.1) !important; }
 
 /* Dual-row Liquid Glass Tech Stack Marquee */
 .tech-marquee-wrap {

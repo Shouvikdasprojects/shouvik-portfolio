@@ -4,7 +4,7 @@ import Footer from '@/components/Footer';
 import GlassCard from '@/components/ui/GlassCard';
 import GlowButton from '@/components/ui/GlowButton';
 import SafeImage from '@/components/ui/SafeImage';
-import { personalInfo } from '@/lib/realData';
+import { personalInfo, portfolioStats } from '@/lib/realData';
 import SocialDirectoryServer from './SocialDirectoryServer';
 import { Mail, Compass, Star, Camera, Film, Palette, MapPin } from 'lucide-react';
 import { Suspense } from 'react';
@@ -14,7 +14,7 @@ export const revalidate = 60; // Cache for 60 seconds (ISR) to fix slow page loa
 
 export const metadata = {
   title: 'About Shouvik Das | Web3D Developer & UI/UX Designer',
-  description: 'Get to know Shouvik Das—an India-based UI/UX Designer, Web3D Developer, and content creator. Discover my hobbies, traveling logs, anime content, photography, and follow all 12 of my official social channels.',
+  description: `Get to know Shouvik Das—an India-based UI/UX Designer, Full-Stack Developer, and content creator. Follow my ${portfolioStats.uniqueSocialProfileCount} social profiles and ${portfolioStats.youtubeChannelCount} YouTube channels.`,
 };
 
 export default function AboutPage() {
@@ -88,7 +88,7 @@ export default function AboutPage() {
                   I am Shouvik Das, a visionary UI/UX Architect, Spatial Web3D Developer, and digital media director based in India. My mission is to push the boundaries of modern web applications by fusing cinematic visual design with hardware-accelerated WebGL spatial computing and sub-50ms cloud performance.
                 </p>
                 <p>
-                  Beyond engineering, my creative passions are anchored in three pillars: <strong className="text-white">Immersive Anime Lore</strong>, <strong className="text-white">Cinematographic Travel</strong>, and <strong className="text-white">World Gastronomy</strong>. I orchestrate a multi-platform content ecosystem with over 25,000+ dedicated followers across Anime Nation India and personal channels, producing deep narrative manga breakdowns, visual synchronization layers, and motion graphics.
+                  Beyond engineering, my creative passions are anchored in three pillars: <strong className="text-white">Immersive Anime Lore</strong>, <strong className="text-white">Cinematographic Travel</strong>, and <strong className="text-white">World Gastronomy</strong>. I run Anime Nation India on Instagram ({portfolioStats.instagramAnimeNationFollowers} Instagram followers) alongside {portfolioStats.youtubeChannelCount} YouTube channels ({portfolioStats.youtubeSubscribersFormatted} YouTube subscribers), producing manga breakdowns, edits, and motion graphics.
                 </p>
                 <p>
                   As an end-to-end creative technologist, I excel in high-fidelity prototyping, advanced video editing & VFX, viral YouTube thumbnail architecture, and capturing stunning cinematography from scenic expeditions around the world.
@@ -144,23 +144,28 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              {/* Terminal Fun Facts block */}
-              <div className="bg-[#05030e]/80 border border-white/8 rounded-2xl p-5 font-mono text-xs text-left">
-                <div className="flex items-center gap-2 mb-3 pb-3 border-b border-white/5">
-                  <div className="w-2.5 h-2.5 rounded-full bg-red-500" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-yellow-500" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-green-500" />
-                  <span className="text-gray-500 ml-2 text-[10px]">shouvik@portfolio ~ stats</span>
-                </div>
-                <div className="space-y-1.5 text-gray-400">
-                  <p><span className="text-primary">$</span> youtube_channels <span className="text-green-400">5</span></p>
-                  <p><span className="text-primary">$</span> social_platforms <span className="text-green-400">8</span></p>
-                  <p><span className="text-primary">$</span> projects_shipped <span className="text-green-400">7</span></p>
-                  <p><span className="text-primary">$</span> countries_explored <span className="text-green-400">3+</span></p>
-                  <p><span className="text-primary">$</span> total_subscribers <span className="text-green-400">1594+</span></p>
-                  <p><span className="text-primary">$</span> status <span className="text-yellow-400 animate-pulse">"Available for hire ✓"</span></p>
-                </div>
+              {/* Clean Stat Cards (replaces terminal box) */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {[
+                  { value: `${portfolioStats.projectCount}`, label: 'Projects Shipped' },
+                  { value: portfolioStats.instagramAnimeNationFollowers, label: 'IG Followers (Anime Nation India)' },
+                  { value: portfolioStats.youtubeSubscribersFormatted, label: `YT Subs (${portfolioStats.youtubeChannelCount} channels)` },
+                  { value: `${portfolioStats.uniqueSocialProfileCount}`, label: 'Social Profiles' },
+                ].map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="glass-panel !rounded-2xl p-4 text-left flex flex-col gap-1"
+                  >
+                    <span className="text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-emerald-300">
+                      {stat.value}
+                    </span>
+                    <span className="text-[11px] text-slate-400 leading-snug">{stat.label}</span>
+                  </div>
+                ))}
               </div>
+              <p className="text-xs text-emerald-400 font-medium">
+                {portfolioStats.availability}
+              </p>
 
               {/* Action Buttons */}
               <div className="flex flex-wrap gap-4 mt-2">
@@ -205,7 +210,7 @@ export default function AboutPage() {
                   {
                     year: '2023–2024',
                     title: 'UI/UX Architect & Content Ecosystem Builder',
-                    desc: 'Expanded into professional UI/UX architecture with Figma, React, and advanced CSS animation systems. Grew Anime Nation India to 25K+ followers across platforms.',
+                    desc: `Expanded into professional UI/UX architecture with Figma, React, and advanced CSS animation systems. Grew Anime Nation India to ${portfolioStats.instagramAnimeNationFollowers} Instagram followers.`,
                     color: 'text-secondary',
                     dot: 'bg-secondary shadow-[0_0_10px_rgba(139,92,246,0.7)]',
                   },
@@ -250,7 +255,7 @@ export default function AboutPage() {
                 COMPLETE PLATFORMS DIRECTORY
               </span>
               <h2 className="text-3xl md:text-5xl font-black text-white">
-                All My <span className="gradient-text-glow">12 Social Channels</span>
+                {portfolioStats.uniqueSocialProfileCount} <span className="gradient-text-glow">Social Profiles</span> &amp; {portfolioStats.youtubeChannelCount} YouTube Channels
               </h2>
               <p className="text-gray-400 text-sm max-w-xl">
                 I maintain active communities, vlogging spaces, and galleries. Here is the direct map to every single profile, with custom avatars and live feed links.

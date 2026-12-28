@@ -11,10 +11,9 @@ import { sfx } from '@/lib/soundEffects';
 
 const FILTER_TABS = [
   { label: 'All', key: 'all' },
-  { label: '🌐 Web3D', key: 'web3d' },
-  { label: '⚛ Frontend', key: 'frontend' },
-  { label: '🎌 Anime', key: 'anime' },
-  { label: '🛠 Tools', key: 'tools' },
+  { label: 'Full-Stack / API', key: 'fullstack' },
+  { label: 'Frontend / Web', key: 'frontend' },
+  { label: 'Anime & Media', key: 'anime' },
 ];
 
 function matchFilter(project: typeof staticProjects[number], key: string): boolean {
@@ -22,10 +21,28 @@ function matchFilter(project: typeof staticProjects[number], key: string): boole
   const titleLower = project.title.toLowerCase();
   const descLower = project.description.toLowerCase();
   const stackLower = project.techStack.join(' ').toLowerCase();
-  if (key === 'anime') return titleLower.includes('ani') || titleLower.includes('otaku') || titleLower.includes('manga') || descLower.includes('anime');
-  if (key === 'web3d') return stackLower.includes('three') || stackLower.includes('webgl') || stackLower.includes('r3f') || stackLower.includes('3d') || titleLower.includes('nexus');
-  if (key === 'tools') return titleLower.includes('downloader') || titleLower.includes('aether') || titleLower.includes('svk');
-  if (key === 'frontend') return stackLower.includes('next') || stackLower.includes('react') || stackLower.includes('typescript');
+  if (key === 'fullstack') {
+    return (
+      stackLower.includes('nestjs') ||
+      stackLower.includes('postgresql') ||
+      stackLower.includes('drizzle') ||
+      stackLower.includes('supabase') ||
+      stackLower.includes('api') ||
+      stackLower.includes('baileys')
+    );
+  }
+  if (key === 'frontend') {
+    return stackLower.includes('next') || stackLower.includes('react') || stackLower.includes('typescript');
+  }
+  if (key === 'anime') {
+    return (
+      titleLower.includes('ani') ||
+      titleLower.includes('otaku') ||
+      titleLower.includes('7media') ||
+      descLower.includes('anime') ||
+      descLower.includes('manga')
+    );
+  }
   return true;
 }
 

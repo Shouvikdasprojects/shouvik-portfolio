@@ -42,11 +42,6 @@ export default function Footer() {
     window.dispatchEvent(new CustomEvent('open-booking-modal'));
   };
 
-  const openTerminal = () => {
-    sfx.playWarp();
-    window.dispatchEvent(new CustomEvent('open-terminal'));
-  };
-
   const openCommandPalette = () => {
     sfx.playWarp();
     window.dispatchEvent(new CustomEvent('open-command-palette'));
@@ -67,7 +62,7 @@ export default function Footer() {
             <div className="text-center lg:text-left">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                AVAILABLE FOR Q3/Q4 2026 CONTRACTS
+                Open to selected freelance projects
               </div>
               <h3 className="text-2xl sm:text-3xl font-black text-white">
                 Have a Vision? <span className="gradient-text-primary">Let&apos;s Build Together.</span>
@@ -121,7 +116,7 @@ export default function Footer() {
             </div>
 
             <p className="text-gray-400 text-xs leading-relaxed max-w-sm">
-              Architecting high-performance spatial Web3D applications, edge computing systems, and leading a 25K+ creator ecosystem across YouTube, Instagram, and digital networks.
+              Building self-hosted APIs like CodeWA, fast Next.js web applications, and anime content across 25K+ Instagram followers (Anime Nation India) and 5 YouTube channels.
             </p>
 
             <div className="flex items-center gap-2 text-xs font-mono text-gray-400">
@@ -161,6 +156,11 @@ export default function Footer() {
             </span>
             <ul className="flex flex-col gap-2 text-xs font-mono text-gray-400">
               <li>
+                <Link href="/projects/codewa-v101" className="hover:text-primary transition-colors flex items-center gap-1.5">
+                  <span className="text-primary">›</span> CodeWA v1.0.1 (API Gateway)
+                </Link>
+              </li>
+              <li>
                 <Link href="/projects/otaku-insider" className="hover:text-primary transition-colors flex items-center gap-1.5">
                   <span className="text-primary">›</span> Otaku Insider (Next.js 16)
                 </Link>
@@ -177,7 +177,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/projects/anime-nation-india" className="hover:text-primary transition-colors flex items-center gap-1.5">
-                  <span className="text-primary">›</span> Anime Nation India (25K+)
+                  <span className="text-primary">›</span> Anime Nation India (IG 25K+)
                 </Link>
               </li>
               <li>
@@ -208,7 +208,7 @@ export default function Footer() {
           {/* Column 4: System Telemetry & FAQs (Spans 3 columns) */}
           <div className="lg:col-span-3 flex flex-col items-start gap-3.5 text-left">
             <span className="text-xs font-bold text-gray-300 uppercase tracking-widest font-mono flex items-center gap-2">
-              <ShieldCheck size={13} className="text-emerald-400" /> FAQ & Telemetry
+              <ShieldCheck size={13} className="text-emerald-400" /> Quick FAQ
             </span>
             
             <div className="flex flex-col gap-2.5 w-full">
@@ -218,7 +218,7 @@ export default function Footer() {
                   <ChevronDown size={13} className="text-primary group-open:rotate-180 transition-transform duration-200" />
                 </summary>
                 <p className="text-[11px] text-gray-400 mt-1.5 leading-relaxed">
-                  Next.js 16 App Router, React 19, TypeScript, Three.js / WebGL, Tailwind CSS, Supabase, and Cloudflare Workers.
+                  Next.js 16 App Router, React 19, TypeScript, NestJS 11, Tailwind CSS, Supabase, PostgreSQL, and Cloudflare Workers.
                 </p>
               </details>
 
@@ -231,18 +231,6 @@ export default function Footer() {
                   Guaranteed response within &lt;12 hours via email or direct meeting scheduler.
                 </p>
               </details>
-
-              {/* Service SLA Badge */}
-              <div className="mt-2 p-3 rounded-xl bg-white/[0.02] border border-white/5 text-[10px] font-mono text-gray-400 flex flex-col gap-1">
-                <div className="flex items-center justify-between text-emerald-400 font-bold">
-                  <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> Edge Latency</span>
-                  <span>&lt; 50ms (Global CDN)</span>
-                </div>
-                <div className="flex items-center justify-between text-gray-500">
-                  <span>Build Engine</span>
-                  <span>Turbopack v16.2.6</span>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -252,11 +240,6 @@ export default function Footer() {
         <div className="relative pt-6 border-t border-white/10">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500 font-mono">
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
-              <span className="flex items-center gap-1.5 text-emerald-400 text-[11px] font-bold">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                SYSTEM ONLINE
-              </span>
-              <span>•</span>
               <p>© {new Date().getFullYear()} Shouvik Das. All rights reserved.</p>
             </div>
 

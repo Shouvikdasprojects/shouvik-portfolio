@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { personalInfo, projectsList, socialLinks, youtubeChannels } from '@/lib/realData';
+import { personalInfo, portfolioStats, projectsList, socialLinks, youtubeChannels } from '@/lib/realData';
 
 const KNOWLEDGE_BASE = {
   name: personalInfo.name,
@@ -55,7 +55,7 @@ function generateSmartAnswer(query: string): string {
   }
 
   if (q.includes('youtube') || q.includes('anime') || q.includes('manga') || q.includes('channel') || q.includes('social')) {
-    return `Shouvik runs **${youtubeChannels.length} YouTube channels** and social communities with **25,000+ followers** across Anime Nation India, Shouvik Das Vlogs, Manga Explanations, Shouvik X Anime, and Shouvik Senpai.\n\nBrowse the full directory at [/socials](/socials).`;
+    return `Shouvik runs **Anime Nation India** on Instagram (${portfolioStats.instagramAnimeNationFollowers} Instagram followers) and **${portfolioStats.youtubeChannelCount} YouTube channels** (${portfolioStats.youtubeSubscribersFormatted} YouTube subscribers): Shouvik Das Vlogs, Manga Explanations, Shouvik X Anime, Shouvik Senpai, and Anime Nation India.\n\nBrowse the ${portfolioStats.uniqueSocialProfileCount} unique social profiles and ${portfolioStats.youtubeChannelCount} channels at [/socials](/socials).`;
   }
 
   if (q.includes('resume') || q.includes('cv') || q.includes('experience') || q.includes('about')) {

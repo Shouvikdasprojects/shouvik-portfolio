@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     default: 'Shouvik Das | UI/UX Architect · Web3D Developer · Anime Content Creator',
     template: '%s | Shouvik Das',
   },
-  description: 'Official portfolio of Shouvik Das — India\'s leading UI/UX Architect & Spatial Web3D Developer. Creator of 8+ production apps (Next.js 16, Three.js, Cloudflare Workers). Managing 25K+ audience across anime & content creation channels.',
+  description: 'Official portfolio of Shouvik Das — UI/UX Architect & Full-Stack Developer. Creator of CodeWA and 7 shipped apps. 25K+ Instagram followers (Anime Nation India) and 1,594 YouTube subscribers (5 channels).',
   keywords: [
     // Core Identity
     'Shouvik Das', 'Shouvik Das portfolio', 'Shouvik Das developer', 'Shouvik Das India',
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Shouvik Das | UI/UX Architect · Web3D Developer · Anime Creator',
-    description: 'India\'s premier 3D portfolio — Shouvik Das creates hardware-accelerated spatial web experiences with Next.js 16, Three.js & WebGL. 25K+ creator following across YouTube & Instagram.',
+    description: 'Shouvik Das builds self-hosted APIs like CodeWA and fast web experiences with Next.js 16 & NestJS. 25K+ Instagram followers (Anime Nation India) and 1,594 YouTube subscribers (5 channels).',
     url: 'https://shouvikdasportfolio.qzz.io',
     siteName: 'Shouvik Das',
     locale: 'en_US',
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Shouvik Das | UI/UX Architect · Full-Stack & API Builder',
-    description: 'Portfolio of Shouvik Das — Next.js 16, NestJS, CodeWA, 25K+ creator audience. Open for projects.',
+    description: 'Portfolio of Shouvik Das — Next.js 16, NestJS, CodeWA. Open to selected freelance projects.',
     creator: '@shouvikdas155',
     site: '@shouvikdas155',
   },
@@ -113,7 +113,7 @@ export default function RootLayout({
         "givenName": "Shouvik",
         "familyName": "Das",
         "image": "https://shouvikdasportfolio.qzz.io/assets/shouvik.jpg",
-        "description": "India-based UI/UX Architect, Spatial Web3D Developer, and Anime content creator managing 25,000+ followers across multiple platforms.",
+        "description": "India-based UI/UX Architect, Full-Stack Developer, and content creator. 25K+ Instagram followers (Anime Nation India) and 1,594 YouTube subscribers (5 channels).",
         "url": "https://shouvikdasportfolio.qzz.io",
         "email": "shouvikdaswork@gmail.com",
         "jobTitle": "UI/UX Architect & Spatial Web3D Developer",

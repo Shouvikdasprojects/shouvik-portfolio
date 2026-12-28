@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { Search, Home, Layers, FileText, Mail, Bot, Terminal, Compass, ArrowRight, RotateCcw, AlertTriangle } from 'lucide-react';
+import { Search, Home, Layers, Bot, Compass, AlertTriangle } from 'lucide-react';
 import { sfx } from '@/lib/soundEffects';
 
 export default function NotFound() {
@@ -37,11 +37,6 @@ export default function NotFound() {
     if (!searchQuery.trim()) return;
     sfx.playClick();
     router.push(`/articles?q=${encodeURIComponent(searchQuery.trim())}`);
-  };
-
-  const openTerminal = () => {
-    sfx.playWarp();
-    window.dispatchEvent(new CustomEvent('open-terminal'));
   };
 
   const openAIChat = () => {
@@ -114,40 +109,16 @@ export default function NotFound() {
             </button>
           </form>
 
-          {/* Terminal Diagnostic Box */}
-          <div className="bg-[#05030e]/90 border border-white/10 rounded-2xl p-5 font-mono text-xs text-left w-full max-w-md shadow-2xl backdrop-blur-xl">
-            <div className="flex items-center justify-between mb-3 pb-2.5 border-b border-white/8">
-              <div className="flex items-center gap-2">
-                <div className="w-2.5 h-2.5 rounded-full bg-red-500" />
-                <div className="w-2.5 h-2.5 rounded-full bg-yellow-500" />
-                <div className="w-2.5 h-2.5 rounded-full bg-green-500" />
-                <span className="text-gray-500 text-[10px] ml-1">telemetry_diagnostic.log</span>
-              </div>
-              <span className="text-[10px] text-red-400 font-bold">ERR_404_PAGE_NOT_FOUND</span>
-            </div>
-            
-            <div className="space-y-1.5 text-gray-400 text-[11px]">
-              <p><span className="text-primary">$</span> status: <span className="text-yellow-400">404 (Resource Missing)</span></p>
-              <p><span className="text-primary">$</span> engine: <span className="text-cyan-400">Next.js 16 App Router Edge</span></p>
-              <p><span className="text-primary">$</span> auto_warp: <span className="text-emerald-400">Redirecting in {countdown}s</span> ({isPaused ? 'Paused' : 'Active'})</p>
-            </div>
-
-            <div className="mt-3 pt-2.5 border-t border-white/5 flex justify-between items-center text-[10px]">
-              <button
-                type="button"
-                onClick={() => setIsPaused(!isPaused)}
-                className="text-gray-400 hover:text-white underline cursor-pointer"
-              >
-                {isPaused ? '▶ Resume Auto-Redirect' : '⏸ Pause Countdown'}
-              </button>
-              <button
-                type="button"
-                onClick={openTerminal}
-                className="text-primary hover:text-white flex items-center gap-1 cursor-pointer font-bold"
-              >
-                <Terminal size={11} /> Open CyberOS (~)
-              </button>
-            </div>
+          {/* Auto-redirect notice (terminal box removed) */}
+          <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-slate-400">
+            <span>Returning to Home in <strong className="text-white">{countdown}s</strong> ({isPaused ? 'Paused' : 'Active'})</span>
+            <button
+              type="button"
+              onClick={() => setIsPaused(!isPaused)}
+              className="text-cyan-300 hover:text-emerald-300 underline underline-offset-2 cursor-pointer"
+            >
+              {isPaused ? 'Resume' : 'Pause'}
+            </button>
           </div>
 
           {/* Quick Action Navigation Grid */}

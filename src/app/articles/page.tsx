@@ -57,9 +57,6 @@ export default async function ArticlesIndexPage() {
             <div className="absolute -top-32 -right-32 w-80 h-80 bg-primary/10 rounded-full blur-[80px] pointer-events-none" />
             <div className="absolute -bottom-32 -left-32 w-64 h-64 bg-secondary/8 rounded-full blur-[80px] pointer-events-none" />
 
-            {/* Scan line effect */}
-            <div className="absolute inset-0 scan-line-fx pointer-events-none overflow-hidden rounded-3xl opacity-30" />
-
             <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
               {/* Left: Title & Description */}
               <div className="flex flex-col gap-5 max-w-2xl">

@@ -5,6 +5,7 @@ import ContactForm from '@/components/ContactForm';
 import SafeImage from '@/components/ui/SafeImage';
 import {
   personalInfo,
+  portfolioStats,
   projectsList,
   socialLinks as baseSocials,
   youtubeChannels as baseYoutube,
@@ -210,12 +211,12 @@ export default async function Portfolio() {
                 </div>
               </div>
 
-              {/* Clean 3-Stat Glass Strip */}
+              {/* Clean 3-Stat Glass Strip (Single Source of Truth) */}
               <div className="grid grid-cols-3 gap-2.5 w-full max-w-[360px]">
                 {[
-                  { val: `${projectsList.length}+`, label: 'Projects' },
-                  { val: '25K+', label: 'Audience' },
-                  { val: '5', label: 'YT Channels' },
+                  { val: `${portfolioStats.projectCount}`, label: 'Projects' },
+                  { val: portfolioStats.instagramAnimeNationFollowers, label: 'IG Followers' },
+                  { val: portfolioStats.youtubeSubscribersFormatted, label: `YT Subs (${portfolioStats.youtubeChannelCount} ch)` },
                 ].map((st) => (
                   <div
                     key={st.label}
@@ -224,10 +225,13 @@ export default async function Portfolio() {
                     <p className="text-lg font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-emerald-300">
                       {st.val}
                     </p>
-                    <p className="text-[10px] font-medium text-slate-400 mt-0.5">{st.label}</p>
+                    <p className="text-[10px] font-medium text-slate-400 mt-0.5 leading-tight">{st.label}</p>
                   </div>
                 ))}
               </div>
+              <p className="text-[10px] text-slate-400 text-center max-w-[360px]">
+                {portfolioStats.instagramAnimeNationFollowers} Instagram followers (Anime Nation India) · {portfolioStats.youtubeSubscribersFormatted} YouTube subscribers ({portfolioStats.youtubeChannelCount} channels)
+              </p>
             </div>
           </div>
         </section>

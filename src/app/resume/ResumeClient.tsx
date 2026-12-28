@@ -168,7 +168,7 @@ export default function ResumeClient() {
                 <Sparkles size={14} /> Executive Summary
               </h2>
               <p className="text-sm text-gray-300 leading-relaxed print:text-slate-800">
-                Visionary UI/UX Architect and Spatial Web3D Developer with 4+ years of expertise engineering high-performance, spatial web ecosystems and hardware-accelerated WebGL applications. Proven creator leadership directing multi-channel digital media networks exceeding 25,000+ followers and millions of impressions across Anime Nation India and personal brands. Specialist in Next.js 16 (App Router), React 19, Three.js (R3F), TypeScript, bespoke design systems, motion graphics, and world-class video production.
+                UI/UX Architect and Full-Stack Developer with 4+ years of experience building self-hosted APIs like CodeWA and modern Next.js web applications. Creator of Anime Nation India on Instagram (25K+ Instagram followers) and 5 YouTube channels (1,594 YouTube subscribers). Specialist in Next.js 16 (App Router), React 19, NestJS 11, TypeScript, design systems, and video production.
               </p>
             </div>
 
@@ -249,7 +249,7 @@ export default function ResumeClient() {
                     </h3>
                     <span className="text-xs font-mono text-secondary font-bold">2021 — Present</span>
                   </div>
-                  <span className="text-xs font-mono text-gray-400 block mb-2 print:text-slate-600">YouTube & Multi-Platform Community (25,000+ Followers)</span>
+                  <span className="text-xs font-mono text-gray-400 block mb-2 print:text-slate-600">Anime Nation India (25K+ Instagram followers) · 5 YouTube channels (1,594 YouTube subscribers)</span>
                   <ul className="text-xs text-gray-300 space-y-1.5 list-disc list-inside leading-relaxed print:text-slate-800">
                     <li>Produced over 200+ high-engagement video edits, manga analysis narratives, and cinematic synchronizations.</li>
                     <li>Scaled community engagement across YouTube, Instagram, and Facebook with daily content pipelines.</li>

@@ -94,7 +94,7 @@ export default async function Image() {
               margin: 0,
             }}
           >
-            Crafting hardware-accelerated 3D web experiences with Next.js 16, Three.js &amp; WebGL. 25K+ creator audience across India.
+            Building self-hosted APIs like CodeWA &amp; modern Next.js apps. 25K+ IG followers (Anime Nation India) · 1,594 YT subscribers (5 channels).
           </p>
         </div>
 

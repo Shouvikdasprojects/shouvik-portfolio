@@ -58,8 +58,8 @@ export default async function SocialsPage() {
   // Keep all YouTube channels (including Anime Nation India) as requested!
   const filteredYoutube = dynamicYoutube;
   
-  // Keep all social links (including Anime Nation India) but exclude HeyLink registry card
-  const filteredSocials = dynamicSocials.filter(s => s.type !== "HeyLink");
+  // Keep unique social profiles only (exclude HeyLink registry & duplicate YouTube entry)
+  const filteredSocials = dynamicSocials.filter(s => s.type !== "HeyLink" && s.type !== "YouTube");
 
   return (
     <>
@@ -158,6 +158,8 @@ export default async function SocialsPage() {
                   const isInstagram = social.type === 'Instagram';
                   const isFacebook = social.type === 'Facebook';
                   const isTwitterX = social.type === 'Twitter/X';
+                  const isGitHub = social.type === 'GitHub';
+                  const isYouTube = social.type === 'YouTube';
 
                   return (
                     <GlassCard key={social.name} className="flex flex-col bg-[#0b0814]/40 border-white/5 p-6 hover:scale-[1.01] transition-transform relative group rounded-2xl">
@@ -167,6 +169,8 @@ export default async function SocialsPage() {
                         {isInstagram && <span className="bg-gradient-to-r from-orange-500 to-pink-600 px-2 py-0.5 rounded text-[8px]">Instagram</span>}
                         {isFacebook && <span className="bg-blue-600 px-2 py-0.5 rounded text-[8px]">Facebook</span>}
                         {isTwitterX && <span className="bg-neutral-800 px-2 py-0.5 rounded text-[8px]">Twitter/X</span>}
+                        {isGitHub && <span className="bg-slate-700 px-2 py-0.5 rounded text-[8px]">GitHub</span>}
+                        {isYouTube && <span className="bg-red-600 px-2 py-0.5 rounded text-[8px]">YouTube</span>}
                       </div>
 
                       <div className="flex items-center gap-4 justify-between">
@@ -199,6 +203,16 @@ export default async function SocialsPage() {
                                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                                 </svg>
                               )}
+                              {isGitHub && (
+                                <svg className="w-4 h-4 fill-current text-white" viewBox="0 0 24 24">
+                                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1-.02-1.96-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                                </svg>
+                              )}
+                              {isYouTube && (
+                                <svg className="w-4 h-4 fill-red-500" viewBox="0 0 24 24">
+                                  <path d="M23.498 6.163c-.272-1.016-1.07-1.815-2.086-2.086C19.57 3.5 12 3.5 12 3.5s-7.57 0-9.412.514C1.57 4.29 0.772 5.088.5 6.103.045 7.919.045 12 .045 12s0 4.081.455 5.897c.272 1.016 1.07 1.815 2.086 2.086 1.842.514 9.412.514 9.412.514s7.57 0 9.412-.514c1.016-.272 1.815-1.07 2.086-2.086.455-1.816.455-5.897.455-5.897s0-4.081-.455-5.897zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                                </svg>
+                              )}
                               {social.name}
                             </h3>
                             <span className="text-[10px] font-mono text-gray-500 block mt-0.5">{social.username}</span>
@@ -218,6 +232,8 @@ export default async function SocialsPage() {
                           className={`py-1.5 px-4 text-center text-[10px] font-bold rounded-xl transition-all cursor-pointer text-white ${
                             isInstagram ? 'bg-gradient-to-r from-orange-500/20 to-pink-600/20 hover:from-orange-500 hover:to-pink-600' :
                             isFacebook ? 'bg-blue-600/20 hover:bg-blue-600' :
+                            isGitHub ? 'bg-slate-700/40 hover:bg-slate-700' :
+                            isYouTube ? 'bg-red-600/25 hover:bg-red-600' :
                             'bg-neutral-800 hover:bg-neutral-900'
                           }`}
                         >

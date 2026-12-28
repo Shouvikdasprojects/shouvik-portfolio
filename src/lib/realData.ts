@@ -10,7 +10,7 @@
 export const personalInfo = {
   name: "Shouvik Das",
   role: "Visionary UI/UX Architect & Spatial Web3D Developer",
-  bio: "I am an innovative UI/UX Architect, Web3D Developer, and digital media director from India. I specialize in building ultra-performant, hardware-accelerated spatial web experiences powered by Next.js, Three.js, and bespoke design systems. Beyond engineering, I orchestrate a multi-platform content ecosystem with over 25,000+ followers, directing immersive anime storytelling and visual media. An avid connoisseur of Manga, Manhwa, and international gastronomy, I am constantly exploring the convergence of cutting-edge technology, cinematic creativity, and world travel.",
+  bio: "I am a UI/UX Architect, Full-Stack Developer, and digital media creator from India. I specialize in fast, self-hosted APIs like CodeWA and modern web applications powered by Next.js, NestJS, and Edge Cloud. Beyond engineering, I run Anime Nation India on Instagram (25K+ followers) and 5 YouTube channels focused on anime storytelling, manga breakdowns, and travel vlogs.",
   email: "shouvikdaswork@gmail.com", // Your real contact email
   avatarUrl: "/assets/shouvik.jpg", 
   resumeUrl: "/Shouvik_Das_Resume.pdf", 
@@ -489,6 +489,26 @@ export const recentUploadsList = [
 ];
 
 // 6. Default Articles (Used if DB is empty or during local testing)
+// Single source of truth for portfolio stats (derived directly from arrays below)
+export const uniqueSocialLinks = socialLinks.filter(
+  (s) => s.type !== "HeyLink" && s.type !== "YouTube"
+);
+
+export const totalYoutubeSubscribers = youtubeChannels.reduce((sum, ch) => {
+  const numeric = Number(String(ch.subscribers).replace(/[^\d]/g, ""));
+  return sum + (Number.isFinite(numeric) ? numeric : 0);
+}, 0);
+
+export const portfolioStats = {
+  projectCount: projectsList.length,
+  instagramAnimeNationFollowers:
+    socialLinks.find((s) => s.name === "Anime Nation India (Insta)")?.followers || "25K+",
+  youtubeChannelCount: youtubeChannels.length,
+  youtubeSubscribersFormatted: totalYoutubeSubscribers.toLocaleString("en-US"),
+  uniqueSocialProfileCount: uniqueSocialLinks.length,
+  availability: "Open to selected freelance projects",
+};
+
 export const defaultArticles = [
   {
     title: "The Ultimate Guide to Next-Gen VR Headsets in 2026",
