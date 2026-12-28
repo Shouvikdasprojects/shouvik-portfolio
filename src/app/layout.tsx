@@ -182,7 +182,7 @@ export default function RootLayout({
         {/* Prevent theme flash on load */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var m=localStorage.getItem('shouvik_color_mode');if(m==='light'||m==='dark'){document.documentElement.setAttribute('data-mode',m);}else{document.documentElement.setAttribute('data-mode','dark');}}catch(e){}})();`,
+            __html: `(function(){try{var m=localStorage.getItem('shouvik_color_mode');document.documentElement.setAttribute('data-mode',(m==='light'||m==='dark')?m:'dark');var b=localStorage.getItem('shouvik_bubbles');document.documentElement.setAttribute('data-bubbles',b==='off'?'off':'on');}catch(e){}})();`,
           }}
         />
         {/* Rich Schema JSON-LD */}

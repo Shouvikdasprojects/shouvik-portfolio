@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Search, ArrowUpRight, Sun, Moon } from 'lucide-react';
+import { Menu, X, Search, ArrowUpRight, Sun, Moon, Droplets } from 'lucide-react';
 import ThemeAccentSwitcher from '@/components/ThemeAccentSwitcher';
 
 const navLinks = [
@@ -21,6 +21,7 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mode, setMode] = useState<'dark' | 'light'>('dark');
+  const [bubblesOn, setBubblesOn] = useState(true);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -28,6 +29,8 @@ export default function Navbar() {
     onScroll();
     const cur = document.documentElement.getAttribute('data-mode');
     if (cur === 'light' || cur === 'dark') setMode(cur);
+    const curBubbles = document.documentElement.getAttribute('data-bubbles');
+    if (curBubbles === 'off') setBubblesOn(false);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -47,6 +50,15 @@ export default function Navbar() {
     document.documentElement.setAttribute('data-mode', next);
     try {
       localStorage.setItem('shouvik_color_mode', next);
+    } catch {}
+  };
+
+  const toggleBubbles = () => {
+    const next = !bubblesOn;
+    setBubblesOn(next);
+    document.documentElement.setAttribute('data-bubbles', next ? 'on' : 'off');
+    try {
+      localStorage.setItem('shouvik_bubbles', next ? 'on' : 'off');
     } catch {}
   };
 
@@ -146,6 +158,21 @@ export default function Navbar() {
                 title={mode === 'dark' ? 'Light Glass Mode' : 'Dark Glass Mode'}
               >
                 {mode === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+              </button>
+
+              <button
+                type="button"
+                onClick={toggleBubbles}
+                aria-pressed={bubblesOn}
+                aria-label={bubblesOn ? 'Hide background bubbles' : 'Show background bubbles'}
+                title={bubblesOn ? 'Bubbles: ON (click to hide)' : 'Bubbles: OFF (click to show)'}
+                className={`w-11 h-11 lg:w-9 lg:h-9 rounded-full border flex items-center justify-center transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-cyan-400 ${
+                  bubblesOn
+                    ? 'bg-white/12 hover:bg-white/18 border-cyan-400/45 text-cyan-300'
+                    : 'bg-white/5 hover:bg-white/12 border-white/15 text-slate-400 opacity-70'
+                }`}
+              >
+                <Droplets size={15} />
               </button>
 
               <div className="hidden sm:block">

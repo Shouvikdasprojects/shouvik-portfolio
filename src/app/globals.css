@@ -316,6 +316,12 @@ body::before {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  transition: opacity var(--duration-base) ease, visibility var(--duration-base) ease;
+}
+
+html[data-bubbles="off"] .liquid-backdrop {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .liquid-shape {
