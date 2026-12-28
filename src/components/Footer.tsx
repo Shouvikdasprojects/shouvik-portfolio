@@ -2,24 +2,21 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { 
-  ArrowUp, 
-  Mail, 
-  Globe, 
-  ChevronDown, 
-  Calendar, 
-  Terminal, 
-  Command, 
-  Copy, 
-  Check, 
-  Sparkles, 
-  ShieldCheck, 
-  Radio, 
-  Zap,
+import {
+  ArrowUp,
+  Calendar,
+  Check,
+  ChevronDown,
+  Code2,
+  Command,
+  Copy,
   ExternalLink,
-  Code2
+  Globe,
+  Mail,
+  ShieldCheck,
+  Zap,
 } from 'lucide-react';
-import { personalInfo, socialLinks } from '@/lib/realData';
+import { personalInfo, portfolioStats } from '@/lib/realData';
 import { sfx } from '@/lib/soundEffects';
 
 export default function Footer() {
@@ -31,7 +28,7 @@ export default function Footer() {
   };
 
   const copyEmail = () => {
-    navigator.clipboard.writeText(personalInfo.email);
+    navigator.clipboard?.writeText(personalInfo.email).catch(() => {});
     sfx.playChime();
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
@@ -48,222 +45,220 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative border-t border-white/10 bg-[#05030c] pt-16 pb-12 overflow-hidden z-20">
-      {/* Dynamic ambient background glow that responds to active theme */}
-      <div className="ambient-glow -bottom-64 left-1/2 -translate-x-1/2 pointer-events-none opacity-20" />
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        
-        {/* 1. TOP INTERACTIVE ACTION DOCK & QUICK WARP */}
-        <div className="mb-14 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#0e0822] via-[#090518] to-[#0e0822] border border-primary/20 shadow-[0_0_35px_var(--primary-glow)] relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full filter blur-3xl pointer-events-none" />
-          
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-6 relative z-10">
-            <div className="text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                Open to selected freelance projects
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-black text-white">
-                Have a Vision? <span className="gradient-text-primary">Let&apos;s Build Together.</span>
-              </h3>
-              <p className="text-gray-400 text-xs sm:text-sm mt-1 max-w-xl">
-                Open for high-impact Full-Stack architecture, Web3D immersive web apps, and digital media partnerships.
-              </p>
+    <footer className="relative z-20 pt-10 pb-12 px-4 sm:px-6 border-t border-white/10">
+      <div className="max-w-6xl mx-auto space-y-12">
+        {/* 1. Liquid Glass Action Dock */}
+        <div className="glass-panel p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div className="text-center lg:text-left space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-semibold">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 availability-ring" />
+              {portfolioStats.availability}
             </div>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Have a vision?{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-emerald-300">
+                Let&rsquo;s build together.
+              </span>
+            </h3>
+            <p className="text-slate-300 text-xs sm:text-sm max-w-xl leading-relaxed">
+              Full-stack Next.js &amp; NestJS builds, CodeWA API automation, and clean Liquid Glass UI/UX design.
+            </p>
+          </div>
 
-            {/* Quick Action Buttons */}
-            <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-              <button
-                onClick={openBooking}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-bold text-xs tracking-wider transition-all flex items-center gap-2 shadow-[0_0_20px_var(--primary-glow)] hover:scale-105 cursor-pointer"
-              >
-                <Calendar size={14} /> Schedule 1-on-1 Call
-              </button>
+          <div className="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+            <button type="button" onClick={openBooking} className="lg-btn-primary text-xs">
+              <Calendar size={14} /> Schedule 1-on-1 Call
+            </button>
 
-              <button
-                onClick={copyEmail}
-                className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-primary/40 text-gray-200 hover:text-white font-mono text-xs transition-all flex items-center gap-2 cursor-pointer"
-                title="Copy email to clipboard"
-              >
-                {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} className="text-cyan-400" />}
-                <span>{copied ? 'Copied Email!' : 'Copy Email'}</span>
-              </button>
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="lg-btn-glass text-xs"
+              title="Copy email to clipboard"
+            >
+              {copied ? (
+                <Check size={14} className="text-emerald-400" />
+              ) : (
+                <Copy size={14} className="text-cyan-300" />
+              )}
+              <span>{copied ? 'Copied!' : 'Copy Email'}</span>
+            </button>
 
-              <button
-                onClick={openCommandPalette}
-                className="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-primary/15 border border-white/10 hover:border-primary/40 text-gray-300 hover:text-primary font-mono text-xs transition-all flex items-center gap-1.5 cursor-pointer"
-                title="Command Palette (Shortcut: ⌘K)"
-              >
-                <Command size={14} /> <span>⌘K</span>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={openCommandPalette}
+              className="lg-btn-glass text-xs font-mono"
+              title="Command Center (Cmd+K)"
+            >
+              <Command size={14} className="text-cyan-300" />
+              <span>⌘K</span>
+            </button>
           </div>
         </div>
 
-        {/* 2. 4-COLUMN COMPREHENSIVE SITEMAP & BRAND SECTION */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 mb-14">
-          
-          {/* Column 1: Brand Info & Social Network (Spans 4 columns) */}
-          <div className="lg:col-span-4 flex flex-col items-start gap-4 text-left">
+        {/* 2. 4-Column Liquid Glass Sitemap */}
+        <div className="glass-panel p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
+          {/* Column 1: Brand & Quick Links */}
+          <div className="lg:col-span-4 space-y-4 text-left">
             <div>
-              <span className="text-2xl font-black tracking-widest text-white font-mono block">
-                SHOUVIK <span className="text-primary">DAS</span>
+              <span className="text-xl font-black tracking-tight text-white block">
+                Shouvik{' '}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-emerald-300">
+                  Das
+                </span>
               </span>
-              <span className="text-xs font-mono text-cyan-400 mt-0.5 block">
-                Full-Stack Architect & Media Lead
+              <span className="text-xs font-medium text-cyan-300 mt-0.5 block">
+                UI/UX Architect &amp; Full-Stack Builder
               </span>
             </div>
 
-            <p className="text-gray-400 text-xs leading-relaxed max-w-sm">
-              Building self-hosted APIs like CodeWA, fast Next.js web applications, and anime content across 25K+ Instagram followers (Anime Nation India) and 5 YouTube channels.
+            <p className="text-slate-300 text-xs leading-relaxed max-w-sm">
+              Building self-hosted APIs like CodeWA, fast Next.js web apps, and anime content with{' '}
+              {portfolioStats.instagramAnimeNationFollowers} Instagram followers (Anime Nation India) and{' '}
+              {portfolioStats.youtubeSubscribersFormatted} YouTube subscribers ({portfolioStats.youtubeChannelCount}{' '}
+              channels).
             </p>
 
-            <div className="flex items-center gap-2 text-xs font-mono text-gray-400">
-              <span className="w-2 h-2 rounded-full bg-cyan-400" />
-              <span>West Bengal, India • Global Remote (IST)</span>
-            </div>
-            
-            {/* Social Badges Grid */}
-            <div className="flex flex-wrap gap-2 mt-2">
+            <div className="flex flex-wrap gap-2 pt-1">
               {[
-                { name: 'GitHub', href: personalInfo.github, icon: '🐙' },
-                { name: 'YouTube', href: 'https://youtube.com/@shouvikdasvlogss?si=JxiajbZVf-s12mMU', icon: '🎬' },
-                { name: 'Instagram', href: 'https://www.instagram.com/shouvik_das_official', icon: '📸' },
-                { name: 'HeyLink', href: personalInfo.heylink, icon: '🔗' },
-                { name: 'X / Twitter', href: 'https://x.com/shouvikdas155', icon: '🐦' },
-                { name: 'Email', href: `mailto:${personalInfo.email}`, icon: '✉️' }
+                { name: 'GitHub', href: personalInfo.github },
+                { name: 'YouTube', href: personalInfo.youtube },
+                { name: 'Instagram', href: 'https://www.instagram.com/shouvik_das_official' },
+                { name: 'X', href: 'https://x.com/shouvikdas155' },
+                { name: 'HeyLink', href: personalInfo.heylink },
+                { name: 'Email', href: `mailto:${personalInfo.email}` },
               ].map((s) => (
-                <a 
+                <a
                   key={s.name}
-                  href={s.href} 
-                  target="_blank" 
-                  rel="noreferrer" 
-                  className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 hover:border-primary/50 hover:bg-primary/10 text-xs font-mono text-gray-300 hover:text-white transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
-                  aria-label={s.name}
+                  href={s.href}
+                  target={s.href.startsWith('mailto:') ? undefined : '_blank'}
+                  rel={s.href.startsWith('mailto:') ? undefined : 'noreferrer'}
+                  className="lg-chip"
                 >
-                  <span>{s.icon}</span>
+                  {s.name === 'Email' && <Mail size={12} className="text-cyan-300" />}
+                  {s.name === 'HeyLink' && <Globe size={12} className="text-emerald-300" />}
                   <span>{s.name}</span>
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Column 2: Flagship Case Studies (Spans 3 columns) */}
-          <div className="lg:col-span-3 flex flex-col items-start gap-3.5 text-left">
-            <span className="text-xs font-bold text-gray-300 uppercase tracking-widest font-mono flex items-center gap-2">
-              <Code2 size={13} className="text-primary" /> Case Studies
+          {/* Column 2: Case Studies */}
+          <div className="lg:col-span-3 space-y-3 text-left">
+            <span className="text-xs font-bold text-white uppercase tracking-widest flex items-center gap-2">
+              <Code2 size={14} className="text-cyan-300" /> Case Studies
             </span>
-            <ul className="flex flex-col gap-2 text-xs font-mono text-gray-400">
+            <ul className="flex flex-col gap-2 text-xs text-slate-300">
               <li>
-                <Link href="/projects/codewa-v101" className="hover:text-primary transition-colors flex items-center gap-1.5">
-                  <span className="text-primary">›</span> CodeWA v1.0.1 (API Gateway)
+                <Link href="/projects/codewa-v101" className="hover:text-cyan-300 transition-colors inline-flex items-center gap-1.5">
+                  <span className="text-cyan-300">›</span> CodeWA v1.0.1 (API Gateway)
                 </Link>
               </li>
               <li>
-                <Link href="/projects/otaku-insider" className="hover:text-primary transition-colors flex items-center gap-1.5">
-                  <span className="text-primary">›</span> Otaku Insider (Next.js 16)
+                <Link href="/projects/7media" className="hover:text-cyan-300 transition-colors inline-flex items-center gap-1.5">
+                  <span className="text-cyan-300">›</span> 7MEDIA (Next.js 15)
                 </Link>
               </li>
               <li>
-                <Link href="/projects/anispectra" className="hover:text-primary transition-colors flex items-center gap-1.5">
-                  <span className="text-primary">›</span> AniSpectra (3D WebGL)
+                <Link href="/projects/otaku-insider" className="hover:text-cyan-300 transition-colors inline-flex items-center gap-1.5">
+                  <span className="text-cyan-300">›</span> Otaku Insider
                 </Link>
               </li>
               <li>
-                <Link href="/projects/ani-media-online" className="hover:text-primary transition-colors flex items-center gap-1.5">
-                  <span className="text-primary">›</span> ANI Media Online (API)
+                <Link href="/projects/anispectra" className="hover:text-cyan-300 transition-colors inline-flex items-center gap-1.5">
+                  <span className="text-cyan-300">›</span> AniSpectra
                 </Link>
               </li>
               <li>
-                <Link href="/projects/anime-nation-india" className="hover:text-primary transition-colors flex items-center gap-1.5">
-                  <span className="text-primary">›</span> Anime Nation India (IG 25K+)
+                <Link href="/projects/ani-media-online" className="hover:text-cyan-300 transition-colors inline-flex items-center gap-1.5">
+                  <span className="text-cyan-300">›</span> ANI Media Online
                 </Link>
               </li>
               <li>
-                <Link href="/projects" className="text-cyan-400 hover:underline flex items-center gap-1 mt-1">
-                  View All Projects <ExternalLink size={10} />
+                <Link href="/projects" className="text-cyan-300 hover:underline inline-flex items-center gap-1 pt-1 font-semibold">
+                  View all {portfolioStats.projectCount} projects <ExternalLink size={11} />
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Platform Navigation & Legal (Spans 2 columns) */}
-          <div className="lg:col-span-2 flex flex-col items-start gap-3.5 text-left">
-            <span className="text-xs font-bold text-gray-300 uppercase tracking-widest font-mono flex items-center gap-2">
-              <Zap size={13} className="text-cyan-400" /> Platform
+          {/* Column 3: Platform */}
+          <div className="lg:col-span-2 space-y-3 text-left">
+            <span className="text-xs font-bold text-white uppercase tracking-widest flex items-center gap-2">
+              <Zap size={14} className="text-emerald-300" /> Platform
             </span>
-            <ul className="flex flex-col gap-2 text-xs font-mono text-gray-400">
-              <li><Link href="/" className="hover:text-primary transition-colors">Home</Link></li>
-              <li><Link href="/about" className="hover:text-primary transition-colors">About Shouvik</Link></li>
-              <li><Link href="/resume" className="hover:text-primary transition-colors">Resume & CV</Link></li>
-              <li><Link href="/socials" className="hover:text-primary transition-colors">Socials & Media</Link></li>
-              <li><Link href="/articles" className="hover:text-primary transition-colors">Discoveries Blog</Link></li>
-              <li><Link href="/contact" className="hover:text-primary transition-colors">Direct Contact</Link></li>
-              <li><Link href="/privacy" className="text-gray-500 hover:text-gray-300 transition-colors">Privacy Policy</Link></li>
-              <li><Link href="/terms" className="text-gray-500 hover:text-gray-300 transition-colors">Terms of Service</Link></li>
+            <ul className="flex flex-col gap-2 text-xs text-slate-300">
+              <li><Link href="/" className="hover:text-cyan-300 transition-colors">Home</Link></li>
+              <li><Link href="/about" className="hover:text-cyan-300 transition-colors">About</Link></li>
+              <li><Link href="/resume" className="hover:text-cyan-300 transition-colors">Resume</Link></li>
+              <li><Link href="/socials" className="hover:text-cyan-300 transition-colors">Socials</Link></li>
+              <li><Link href="/articles" className="hover:text-cyan-300 transition-colors">Articles</Link></li>
+              <li><Link href="/contact" className="hover:text-cyan-300 transition-colors">Contact</Link></li>
+              <li><Link href="/privacy" className="text-slate-400 hover:text-white transition-colors">Privacy</Link></li>
+              <li><Link href="/terms" className="text-slate-400 hover:text-white transition-colors">Terms</Link></li>
             </ul>
           </div>
 
-          {/* Column 4: System Telemetry & FAQs (Spans 3 columns) */}
-          <div className="lg:col-span-3 flex flex-col items-start gap-3.5 text-left">
-            <span className="text-xs font-bold text-gray-300 uppercase tracking-widest font-mono flex items-center gap-2">
-              <ShieldCheck size={13} className="text-emerald-400" /> Quick FAQ
+          {/* Column 4: Quick FAQ */}
+          <div className="lg:col-span-3 space-y-3 text-left">
+            <span className="text-xs font-bold text-white uppercase tracking-widest flex items-center gap-2">
+              <ShieldCheck size={14} className="text-emerald-300" /> Quick FAQ
             </span>
-            
-            <div className="flex flex-col gap-2.5 w-full">
-              <details className="group border-b border-white/5 pb-2 cursor-pointer w-full">
-                <summary className="text-xs font-bold text-gray-300 hover:text-white flex justify-between items-center list-none outline-none select-none transition-colors py-0.5">
+
+            <div className="space-y-2.5">
+              <details className="group border-b border-white/10 pb-2.5">
+                <summary className="text-xs font-semibold text-white hover:text-cyan-300 flex justify-between items-center list-none cursor-pointer py-0.5">
                   <span>What is your tech stack?</span>
-                  <ChevronDown size={13} className="text-primary group-open:rotate-180 transition-transform duration-200" />
+                  <ChevronDown size={14} className="text-cyan-300 group-open:rotate-180 transition-transform duration-200" />
                 </summary>
-                <p className="text-[11px] text-gray-400 mt-1.5 leading-relaxed">
-                  Next.js 16 App Router, React 19, TypeScript, NestJS 11, Tailwind CSS, Supabase, PostgreSQL, and Cloudflare Workers.
+                <p className="text-[11px] text-slate-300 mt-1.5 leading-relaxed">
+                  Next.js 16, React 19, TypeScript, NestJS 11, Tailwind CSS v4, PostgreSQL, Supabase, and Cloudflare Workers.
                 </p>
               </details>
 
-              <details className="group border-b border-white/5 pb-2 cursor-pointer w-full">
-                <summary className="text-xs font-bold text-gray-300 hover:text-white flex justify-between items-center list-none outline-none select-none transition-colors py-0.5">
-                  <span>Average Response Time?</span>
-                  <ChevronDown size={13} className="text-primary group-open:rotate-180 transition-transform duration-200" />
+              <details className="group border-b border-white/10 pb-2.5">
+                <summary className="text-xs font-semibold text-white hover:text-cyan-300 flex justify-between items-center list-none cursor-pointer py-0.5">
+                  <span>Average response time?</span>
+                  <ChevronDown size={14} className="text-cyan-300 group-open:rotate-180 transition-transform duration-200" />
                 </summary>
-                <p className="text-[11px] text-gray-400 mt-1.5 leading-relaxed">
-                  Guaranteed response within &lt;12 hours via email or direct meeting scheduler.
+                <p className="text-[11px] text-slate-300 mt-1.5 leading-relaxed">
+                  Typically within 12 hours via email or the 1-on-1 call scheduler.
                 </p>
               </details>
             </div>
           </div>
-
         </div>
 
-        {/* 3. BOTTOM FOOTER BAR WITH ROCKET LAUNCH BUTTON */}
-        <div className="relative pt-6 border-t border-white/10">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500 font-mono">
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
-              <p>© {new Date().getFullYear()} Shouvik Das. All rights reserved.</p>
-            </div>
+        {/* 3. Bottom Bar */}
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4 pt-2 text-xs text-slate-300">
+          <p>© {new Date().getFullYear()} Shouvik Das. All rights reserved.</p>
 
-            <div className="flex items-center gap-4">
-              <Link href="/resume" className="hover:text-primary transition-colors text-[11px]">Executive Resume</Link>
-              <Link href="/sitemap.xml" className="hover:text-primary transition-colors text-[11px]">Sitemap</Link>
-              <a href="https://heylink.me/ShouvikDas/" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors flex items-center gap-1 text-[11px]">
-                <Globe size={11} /> heylink.me
-              </a>
-              
-              {/* Back to top rocket button */}
-              <button
-                onClick={scrollToTop}
-                className="rocket-btn ml-2 p-2 rounded-xl bg-white/5 hover:bg-primary/20 border border-white/10 hover:border-primary/40 text-gray-300 hover:text-white transition-all cursor-pointer shadow-sm flex items-center gap-1"
-                aria-label="Back to top"
-                title="Warp to top of page"
-              >
-                <span className="rocket-icon text-sm select-none">🚀</span>
-                <span className="text-[10px] font-bold">TOP</span>
-              </button>
-            </div>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link href="/resume" className="hover:text-cyan-300 transition-colors">
+              Resume
+            </Link>
+            <Link href="/sitemap.xml" className="hover:text-cyan-300 transition-colors">
+              Sitemap
+            </Link>
+            <a
+              href={personalInfo.heylink}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-cyan-300 transition-colors inline-flex items-center gap-1"
+            >
+              <Globe size={12} /> heylink.me
+            </a>
+
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="lg-btn-glass !min-h-[38px] !px-3.5 !py-1.5 text-xs"
+              aria-label="Back to top"
+            >
+              <ArrowUp size={13} className="text-cyan-300" /> Top
+            </button>
           </div>
         </div>
-
       </div>
     </footer>
   );
