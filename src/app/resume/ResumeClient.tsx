@@ -24,9 +24,7 @@ import {
   Tv, 
   Globe 
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
-import { sfx } from '@/lib/soundEffects';
-
+import confetti from 'canvas-confetti';
 export default function ResumeClient() {
   const [copied, setCopied] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -37,12 +35,10 @@ export default function ResumeClient() {
   };
 
   const handlePrint = () => {
-    sfx.playWarp();
     window.print();
   };
 
   const handleCopyEmail = () => {
-    sfx.playClick();
     navigator.clipboard.writeText(personalInfo.email);
     setCopied(true);
     confetti({
@@ -55,7 +51,6 @@ export default function ResumeClient() {
   };
 
   const handleShare = () => {
-    sfx.playClick();
     if (navigator.share) {
       navigator.share({
         title: 'Shouvik Das — Executive Resume',
@@ -83,7 +78,6 @@ export default function ResumeClient() {
 
       <main className="relative min-h-screen pt-28 pb-24 overflow-hidden bg-transparent print:pt-0 print:pb-0 print:bg-white print:text-black">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10 print:max-w-full print:px-0">
-          
           {/* Action Toolbar Header */}
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-8 p-4 rounded-2xl glass-panel print:hidden">
             <div className="flex items-center gap-2">
@@ -133,7 +127,6 @@ export default function ResumeClient() {
 
           {/* MAIN RESUME PAPER / CARD CONTAINER */}
           <div className="glass-panel rounded-3xl p-6 sm:p-12 print:bg-white print:border-none print:shadow-none print:p-0 print:text-slate-900">
-            
             {/* 1. Header Profile & Contact Bar */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-white/10 print:border-slate-300">
               <div className="flex items-center gap-5">

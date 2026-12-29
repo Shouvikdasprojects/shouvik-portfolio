@@ -22,9 +22,7 @@ import {
   Tv
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useRouter } from 'next/navigation';
-import { sfx } from '@/lib/soundEffects';
-
+import { useRouter } from 'next/navigation';
 const YoutubeIcon = ({ size = 16 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
     <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
@@ -145,7 +143,6 @@ export default function SearchResults({
   };
 
   const clearHistory = () => {
-    sfx.playClick();
     setHistory([]);
     try {
       localStorage.removeItem(SEARCH_HISTORY_KEY);
@@ -157,14 +154,12 @@ export default function SearchResults({
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchTerm.trim()) {
-      sfx.playClick();
       saveQueryToHistory(searchTerm.trim());
       router.push(`/search?query=${encodeURIComponent(searchTerm.trim())}`);
     }
   };
 
   const handlePillClick = (queryText: string) => {
-    sfx.playClick();
     setSearchTerm(queryText);
     saveQueryToHistory(queryText);
     router.push(`/search?query=${encodeURIComponent(queryText)}`);
@@ -254,10 +249,8 @@ export default function SearchResults({
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-8 relative z-10 text-left">
-      
       {/* 1. HERO SEARCH HUD CONTROLS */}
       <div className="rounded-3xl bg-gradient-to-br from-[#0c0818]/90 via-[#090614]/90 to-[#120a22]/90 border border-primary/25 p-6 sm:p-10 mb-10 shadow-[0_0_60px_rgba(255,0,127,0.12)] backdrop-blur-xl">
-        
         {/* Title Badge */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div className="flex items-center gap-3">
@@ -288,7 +281,6 @@ export default function SearchResults({
             <button
               type="button"
               onClick={() => {
-                sfx.playClick();
                 setSearchTerm('');
               }}
               className="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-gray-400 hover:text-white transition-all cursor-pointer"
@@ -301,7 +293,6 @@ export default function SearchResults({
 
         {/* History and Trending Quick Pills */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-white/10 text-xs font-mono">
-          
           {/* Trending Pills */}
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-gray-500 flex items-center gap-1 font-bold">
@@ -310,9 +301,7 @@ export default function SearchResults({
             {TRENDING_QUERIES.map((tq) => (
               <button
                 key={tq}
-                onClick={() => handlePillClick(tq)}
-                onMouseEnter={() => sfx.playHover()}
-                className="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-primary/20 border border-white/10 hover:border-primary/40 text-gray-300 hover:text-white transition-all cursor-pointer"
+                onClick={() => handlePillClick(tq)}                className="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-primary/20 border border-white/10 hover:border-primary/40 text-gray-300 hover:text-white transition-all cursor-pointer"
               >
                 {tq}
               </button>
@@ -350,7 +339,6 @@ export default function SearchResults({
 
       {/* 2. RESOURCE NAVIGATION TABS */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-white/10">
-        
         {/* Category Tabs */}
         <div className="flex flex-wrap gap-2">
           {[
@@ -365,11 +353,8 @@ export default function SearchResults({
               <button
                 key={tab.id}
                 onClick={() => {
-                  sfx.playClick();
                   setActiveTab(tab.id as any);
-                }}
-                onMouseEnter={() => sfx.playHover()}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-bold tracking-wider transition-all duration-300 cursor-pointer border ${
+                }}                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-bold tracking-wider transition-all duration-300 cursor-pointer border ${
                   isActive
                     ? 'bg-gradient-to-r from-primary to-secondary text-white border-transparent shadow-[0_0_15px_rgba(255,0,127,0.35)]'
                     : 'bg-white/5 border-white/5 text-gray-400 hover:text-white hover:bg-white/10'
@@ -392,7 +377,6 @@ export default function SearchResults({
             <select
               value={sortBy}
               onChange={(e) => {
-                sfx.playClick();
                 setSortBy(e.target.value);
               }}
               className="bg-white/5 border border-white/10 rounded-xl px-3 py-1.5 text-white text-xs font-mono focus:outline-none focus:border-primary/50 cursor-pointer"
@@ -416,7 +400,6 @@ export default function SearchResults({
           </p>
           <button
             onClick={() => {
-              sfx.playClick();
               setSearchTerm('');
               setActiveTab('all');
             }}
@@ -427,7 +410,6 @@ export default function SearchResults({
         </div>
       ) : (
         <div className="flex flex-col gap-16">
-          
           {/* SECTION A: SHIPPED BUILDS & APPS */}
           {(activeTab === 'all' || activeTab === 'projects') && matchedProjects.length > 0 && (
             <div className="flex flex-col gap-6">
@@ -482,9 +464,7 @@ export default function SearchResults({
                         <a
                           href={p.demoUrl}
                           target="_blank"
-                          rel="noreferrer"
-                          onClick={() => sfx.playWarp()}
-                          className="w-full py-2.5 rounded-xl bg-gradient-to-r from-primary to-secondary text-white text-xs font-mono font-bold flex items-center justify-center gap-1.5 hover:brightness-110 transition-all cursor-pointer shadow-md"
+                          rel="noreferrer"                          className="w-full py-2.5 rounded-xl bg-gradient-to-r from-primary to-secondary text-white text-xs font-mono font-bold flex items-center justify-center gap-1.5 hover:brightness-110 transition-all cursor-pointer shadow-md"
                         >
                           LAUNCH DEMO <ExternalLink size={12} />
                         </a>
@@ -563,9 +543,7 @@ export default function SearchResults({
                     <a
                       href={s.url}
                       target="_blank"
-                      rel="noreferrer"
-                      onClick={() => sfx.playClick()}
-                      className="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                      rel="noreferrer"                      className="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                     >
                       VISIT PROFILE <ExternalLink size={12} />
                     </a>
@@ -609,9 +587,7 @@ export default function SearchResults({
                       <a
                         href={u.url}
                         target="_blank"
-                        rel="noreferrer"
-                        onClick={() => sfx.playClick()}
-                        className="py-2 px-4 rounded-xl bg-red-600/90 hover:bg-red-600 text-white text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-md"
+                        rel="noreferrer"                        className="py-2 px-4 rounded-xl bg-red-600/90 hover:bg-red-600 text-white text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-md"
                       >
                         WATCH VIDEO <ExternalLink size={12} />
                       </a>

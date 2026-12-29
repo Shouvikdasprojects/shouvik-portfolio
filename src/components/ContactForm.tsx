@@ -2,9 +2,7 @@
 
 import { useState } from 'react';
 import { MessageSquare, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
-import confetti from 'canvas-confetti';
-import { sfx } from '@/lib/soundEffects';
-
+import confetti from 'canvas-confetti';
 export default function ContactForm() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -18,8 +16,6 @@ export default function ContactForm() {
 
     setStatus('submitting');
     setErrorMsg('');
-    sfx.playClick();
-
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -34,8 +30,6 @@ export default function ContactForm() {
         setName('');
         setEmail('');
         setMessage('');
-        sfx.playChime();
-
         confetti({
           particleCount: 80,
           spread: 72,

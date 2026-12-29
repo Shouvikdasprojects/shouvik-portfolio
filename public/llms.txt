@@ -18,14 +18,16 @@ Shouvik Das builds fast, responsive web applications, REST APIs, automation syst
 
 ## Key Pages
 - [Home](https://shouvikdasportfolio.qzz.io/): Overview, featured work, skills, YouTube channels, latest articles, and contact form.
-- [Projects](https://shouvikdasportfolio.qzz.io/projects): 7 shipped projects with filters and architecture specs.
+- [Projects](https://shouvikdasportfolio.qzz.io/projects): 9 shipped projects with filters and architecture specs.
 - [About](https://shouvikdasportfolio.qzz.io/about): Biography, skills, experience timeline, and social directory.
 - [Resume](https://shouvikdasportfolio.qzz.io/resume): Interactive printable resume and downloadable PDF.
 - [Articles](https://shouvikdasportfolio.qzz.io/articles): Tech, AI, and pop-culture articles with live search.
 - [Socials](https://shouvikdasportfolio.qzz.io/socials): 8 unique social profiles and 5 YouTube channels.
 - [Contact](https://shouvikdasportfolio.qzz.io/contact): Direct contact form and discovery call scheduler.
 
-## Shipped Projects (7)
+## Shipped Projects (9)
+- [Sealednotes](https://shouvikdasportfolio.qzz.io/projects/sealednotes): Zero-knowledge E2EE private note & file sharing web app (SolidJS, HonoJS, AES-256-GCM, Cloudflare Pages + KV, QR sharing, built-in /docs).
+- [OverAnime](https://shouvikdasportfolio.qzz.io/projects/overanime): 100% AniList-powered anime, manga, character, schedule & news discovery web app (React 19, TypeScript, Vite 8, Tailwind CSS v4, GitHub Pages).
 - [CodeWA v1.0.1](https://shouvikdasportfolio.qzz.io/projects/codewa-v101): MIT-licensed self-hosted WhatsApp API Gateway (NestJS 11, React 19, Baileys 7.2.4, Neon PostgreSQL, 208 REST endpoints, n8n nodes, 12 sandboxed plugins).
 - [7MEDIA](https://shouvikdasportfolio.qzz.io/projects/7media): Entertainment platform with Next.js 15, PostgreSQL, Drizzle ORM, Better-Auth 2FA, and Cloudflare Edge caching.
 - [Otaku Insider](https://shouvikdasportfolio.qzz.io/projects/otaku-insider): Anime discovery and watchlist web platform.

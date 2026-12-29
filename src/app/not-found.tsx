@@ -5,9 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { Search, Home, Layers, Bot, Compass, AlertTriangle } from 'lucide-react';
-import { sfx } from '@/lib/soundEffects';
-
+import { Search, Home, Layers, Bot, Compass, AlertTriangle } from 'lucide-react';
 export default function NotFound() {
   const [searchQuery, setSearchQuery] = useState('');
   const [countdown, setCountdown] = useState(20);
@@ -35,12 +33,10 @@ export default function NotFound() {
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (!searchQuery.trim()) return;
-    sfx.playClick();
     router.push(`/articles?q=${encodeURIComponent(searchQuery.trim())}`);
   };
 
   const openAIChat = () => {
-    sfx.playWarp();
     window.dispatchEvent(new CustomEvent('open-ai-chat'));
   };
 
@@ -50,7 +46,6 @@ export default function NotFound() {
 
       <main className="relative min-h-screen pt-28 pb-20 flex flex-col items-center justify-center overflow-hidden bg-transparent px-4 sm:px-6">
         <div className="relative z-10 text-center flex flex-col items-center gap-6 max-w-2xl">
-          
           {/* Big 404 Headline */}
           <div className="relative">
             <span className="text-[8rem] sm:text-[12rem] md:text-[14rem] font-black leading-none select-none tracking-tighter gradient-text-primary block">
@@ -109,15 +104,15 @@ export default function NotFound() {
 
           {/* Quick Action Navigation Grid */}
           <div className="flex flex-wrap gap-3 justify-center pt-2">
-            <Link href="/" onClick={() => sfx.playClick()} className="lg-btn-primary text-xs">
+            <Link href="/" className="lg-btn-primary text-xs">
               <Home size={14} /> Return Home
             </Link>
 
-            <Link href="/projects" onClick={() => sfx.playClick()} className="lg-btn-glass text-xs">
+            <Link href="/projects" className="lg-btn-glass text-xs">
               <Layers size={14} className="text-cyan-300" /> Explore Projects
             </Link>
 
-            <Link href="/articles" onClick={() => sfx.playClick()} className="lg-btn-glass text-xs">
+            <Link href="/articles" className="lg-btn-glass text-xs">
               <Compass size={14} className="text-emerald-300" /> Read Articles
             </Link>
 

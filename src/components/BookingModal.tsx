@@ -1,9 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Calendar, Clock, Globe, X, Sparkles, CheckCircle2, User, Mail, MessageSquare, ArrowRight } from 'lucide-react';
-import { sfx } from '@/lib/soundEffects';
-import confetti from 'canvas-confetti';
+import { Calendar, Clock, Globe, X, Sparkles, CheckCircle2, User, Mail, MessageSquare, ArrowRight } from 'lucide-react';import confetti from 'canvas-confetti';
 
 const TIME_SLOTS = [
   '10:00 AM',
@@ -44,7 +42,6 @@ export default function BookingModal() {
 
   useEffect(() => {
     const handleOpen = () => {
-      sfx.playWarp();
       setIsOpen(true);
       setIsSubmitted(false);
     };
@@ -66,8 +63,6 @@ export default function BookingModal() {
 
     setLoading(true);
     setSubmitError(null);
-    sfx.playClick();
-
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -85,7 +80,6 @@ export default function BookingModal() {
       }
 
       setIsSubmitted(true);
-      sfx.playChime();
       confetti({
         particleCount: 70,
         spread: 65,
@@ -112,7 +106,6 @@ export default function BookingModal() {
         onClick={(e) => e.stopPropagation()}
         className="relative w-full max-w-xl bg-[#07111f]/95 border border-cyan-400/30 rounded-3xl p-6 sm:p-8 shadow-[0_0_60px_rgba(6,182,212,0.22)] max-h-[90dvh] overflow-y-auto scrollbar-thin scrollbar-thumb-white/10"
       >
-        
         {/* Close button */}
         <button
           onClick={() => setIsOpen(false)}
@@ -180,7 +173,6 @@ export default function BookingModal() {
                     type="button"
                     key={slot}
                     onClick={() => {
-                      sfx.playClick();
                       setSelectedSlot(slot);
                     }}
                     className={`py-2 px-2.5 rounded-xl text-xs font-mono font-bold border transition-all cursor-pointer text-center ${

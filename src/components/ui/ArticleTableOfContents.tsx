@@ -1,9 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { List, ChevronRight, BookOpen } from 'lucide-react';
-import { sfx } from '@/lib/soundEffects';
-
+import { List, ChevronRight, BookOpen } from 'lucide-react';
 interface TOCItem {
   id: string;
   text: string;
@@ -22,7 +20,6 @@ export default function ArticleTableOfContents({ content }: ArticleTableOfConten
   useEffect(() => {
     // 1. Scan the article container in DOM for real headings or construct from content
     const headingElements = Array.from(document.querySelectorAll('article h2, article h3'));
-    
     if (headingElements.length > 0) {
       const items: TOCItem[] = headingElements.map((el, idx) => {
         if (!el.id) {
@@ -63,7 +60,6 @@ export default function ArticleTableOfContents({ content }: ArticleTableOfConten
   if (headings.length === 0) return null;
 
   const scrollToHeading = (id: string) => {
-    sfx.playClick();
     setActiveId(id);
     const element = document.getElementById(id);
     if (element) {

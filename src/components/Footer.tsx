@@ -16,31 +16,25 @@ import {
   ShieldCheck,
   Zap,
 } from 'lucide-react';
-import { personalInfo, portfolioStats } from '@/lib/realData';
-import { sfx } from '@/lib/soundEffects';
-
+import { personalInfo, portfolioStats } from '@/lib/realData';
 export default function Footer() {
   const [copied, setCopied] = useState(false);
 
   const scrollToTop = () => {
-    sfx.playWarp();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const copyEmail = () => {
     navigator.clipboard?.writeText(personalInfo.email).catch(() => {});
-    sfx.playChime();
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
   };
 
   const openBooking = () => {
-    sfx.playWarp();
     window.dispatchEvent(new CustomEvent('open-booking-modal'));
   };
 
   const openCommandPalette = () => {
-    sfx.playWarp();
     window.dispatchEvent(new CustomEvent('open-command-palette'));
   };
 

@@ -4,9 +4,7 @@ import { useState, useEffect } from 'react';
 import { Article } from '@/lib/db';
 import { Heart, UserPlus, Share2, ArrowRight, Bookmark } from 'lucide-react';
 import Link from 'next/link';
-import confetti from 'canvas-confetti';
-import { sfx } from '@/lib/soundEffects';
-import { isArticleSaved, toggleArticleSaved } from '@/lib/bookmarkStore';
+import confetti from 'canvas-confetti';import { isArticleSaved, toggleArticleSaved } from '@/lib/bookmarkStore';
 
 interface ArticleCardProps {
   article: Article;
@@ -27,10 +25,8 @@ function isNew(publishedAt: string): boolean {
 export default function ArticleCard({ article }: ArticleCardProps) {
   const [likes, setLikes] = useState(article.likes);
   const [isLiked, setIsLiked] = useState(false);
-  
   const [followers, setFollowers] = useState(article.followers);
   const [isFollowed, setIsFollowed] = useState(false);
-  
   const [shares, setShares] = useState(article.shares);
   const [isShared, setIsShared] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
@@ -50,14 +46,12 @@ export default function ArticleCard({ article }: ArticleCardProps) {
   const handleBookmarkToggle = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    sfx.playClick();
     const nextSaved = toggleArticleSaved(article.slug);
     setIsSaved(nextSaved);
   };
 
   // Sync click events to database using API routes
   const handleInteraction = async (action: 'likes' | 'followers' | 'shares') => {
-    sfx.playClick();
     // 1. Optimistic updates
     if (action === 'likes') {
       if (isLiked) return;
@@ -86,7 +80,6 @@ export default function ArticleCard({ article }: ArticleCardProps) {
       if (isShared) return;
       setIsShared(true);
       setShares(prev => prev + 1);
-      
       // Copy to clipboard helper
       const url = `${window.location.origin}/articles/${article.slug}`;
       navigator.clipboard.writeText(url);
@@ -192,10 +185,8 @@ export default function ArticleCard({ article }: ArticleCardProps) {
         {/* 3. Discover Interactive Actions Area */}
         <div className="border-t border-white/5 pt-4 mt-auto">
           <div className="flex justify-between items-center gap-4">
-            
             {/* LIKES, FOLLOWS, SHARES buttons */}
             <div className="flex gap-4 items-center">
-              
               {/* Heart/Like Button */}
               <button 
                 onClick={() => handleInteraction('likes')}

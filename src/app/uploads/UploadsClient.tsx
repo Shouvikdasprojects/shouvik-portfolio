@@ -4,9 +4,7 @@ import { useState, useMemo } from 'react';
 import TiltCard from '@/components/ui/TiltCard';
 import SafeImage from '@/components/ui/SafeImage';
 import { ExternalLink, Sparkles, Film, Image as ImageIcon, Globe } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { sfx } from '@/lib/soundEffects';
-
+import { motion, AnimatePresence } from 'framer-motion';
 interface Upload {
   title: string;
   description: string;
@@ -70,11 +68,8 @@ export default function UploadsClient({ uploads }: Props) {
             type="button"
             data-active={activeFilter === f.label}
             onClick={() => {
-              sfx.playClick();
               setActiveFilter(f.label);
-            }}
-            onMouseEnter={() => sfx.playHover()}
-            className="lg-chip !min-h-[40px] !px-4 cursor-pointer font-mono font-bold tracking-wider"
+            }}            className="lg-chip !min-h-[40px] !px-4 cursor-pointer font-mono font-bold tracking-wider"
           >
             {f.icon} {f.label.toUpperCase()}
           </button>
@@ -117,7 +112,6 @@ export default function UploadsClient({ uploads }: Props) {
                         fallbackSrc={post.source.includes("Anime Nation India") ? "/assets/animenation.webp" : "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=600&auto=format&fit=crop&q=60"}
                       />
                     </div>
-                    
                     {/* Media Type Badge */}
                     <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-md text-white text-[9px] font-bold font-mono px-2.5 py-1 rounded flex items-center gap-1">
                       {post.type === 'Video' || post.type === 'Vlog' 
@@ -146,7 +140,6 @@ export default function UploadsClient({ uploads }: Props) {
                     {post.title}
                     {post.title.toLowerCase().includes('anime') && <Sparkles size={12} className="text-primary shrink-0" />}
                   </h3>
-                  
                   <p className="text-gray-400 text-xs mb-5 leading-relaxed flex-grow">
                     {post.description}
                   </p>

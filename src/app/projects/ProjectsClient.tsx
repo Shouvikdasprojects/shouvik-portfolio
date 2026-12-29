@@ -6,9 +6,7 @@ import Footer from '@/components/Footer';
 import GlassCard from '@/components/ui/GlassCard';
 import { projectsList as staticProjects } from '@/lib/realData';
 import { ExternalLink, Sparkles, X, CheckCircle2, Layers, Cpu, Database, Terminal, Globe, ChevronRight, Filter } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { sfx } from '@/lib/soundEffects';
-
+import { motion, AnimatePresence } from 'framer-motion';
 const FILTER_TABS = [
   { label: 'All', key: 'all' },
   { label: 'Full-Stack / API', key: 'fullstack' },
@@ -95,7 +93,6 @@ export default function ProjectsClient() {
       <main>
       <section className="relative min-h-screen pt-32 pb-24 overflow-hidden bg-transparent">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-          
           {/* Header */}
           <div className="flex flex-col items-center text-center mb-10 gap-3">
             <span className="text-xs font-bold text-cyan-300 font-mono tracking-widest uppercase">
@@ -132,9 +129,7 @@ export default function ProjectsClient() {
                 key={tab.key}
                 type="button"
                 data-active={activeFilter === tab.key}
-                onClick={() => { sfx.playClick(); setActiveFilter(tab.key); }}
-                onMouseEnter={() => sfx.playHover()}
-                className="lg-chip !min-h-[40px] !px-4 cursor-pointer"
+                onClick={() => { setActiveFilter(tab.key); }}                className="lg-chip !min-h-[40px] !px-4 cursor-pointer"
               >
                 {tab.label}
               </button>
@@ -185,7 +180,6 @@ export default function ProjectsClient() {
                 <h3 className="text-xl font-bold text-white mb-2 flex items-center gap-2 group-hover:text-cyan-300 transition-colors duration-300">
                   {project.title}
                 </h3>
-                
                 <p className="text-slate-300 text-xs md:text-sm mb-5 leading-relaxed line-clamp-3 flex-grow">
                   {project.description}
                 </p>
@@ -208,21 +202,15 @@ export default function ProjectsClient() {
                       <button 
                         type="button"
                         onClick={() => {
-                          sfx.playWarp();
                           setSelectedProject(project);
-                        }}
-                        onMouseEnter={() => sfx.playHover()}
-                        className="lg-btn-glass flex-grow !min-h-[42px] !py-2 !text-xs"
+                        }}                        className="lg-btn-glass flex-grow !min-h-[42px] !py-2 !text-xs"
                       >
                         Specs <Sparkles size={12} className="text-cyan-300" />
                       </button>
                       <a 
                         href={project.demoUrl || '#'} 
                         target="_blank" 
-                        rel="noreferrer" 
-                        onClick={() => sfx.playClick()}
-                        onMouseEnter={() => sfx.playHover()}
-                        className="lg-btn-primary !min-h-[42px] !px-4 !py-2 !text-xs"
+                        rel="noreferrer"                        className="lg-btn-primary !min-h-[42px] !px-4 !py-2 !text-xs"
                         aria-label={`Launch ${project.title}`}
                       >
                         <ExternalLink size={14} />
@@ -232,10 +220,7 @@ export default function ProjectsClient() {
                     <a 
                       href={project.demoUrl || '#'} 
                       target="_blank" 
-                      rel="noreferrer" 
-                      onClick={() => sfx.playClick()}
-                      onMouseEnter={() => sfx.playHover()}
-                      className="lg-btn-primary w-full !min-h-[42px] !text-xs"
+                      rel="noreferrer"                      className="lg-btn-primary w-full !min-h-[42px] !text-xs"
                     >
                       Explore Application <ExternalLink size={12} />
                     </a>

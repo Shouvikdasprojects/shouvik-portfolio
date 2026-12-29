@@ -11,9 +11,7 @@ import {
   Clock, Wifi, Loader2, X, Tag
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import confetti from 'canvas-confetti';
-import { sfx } from '@/lib/soundEffects';
-import { getSavedArticleSlugs } from '@/lib/bookmarkStore';
+import confetti from 'canvas-confetti';import { getSavedArticleSlugs } from '@/lib/bookmarkStore';
 
 interface BlogListingProps {
   articles: Article[];
@@ -88,7 +86,6 @@ export default function BlogListing({ articles }: BlogListingProps) {
   // Debounced live internet search
   const triggerLiveSearch = useCallback((query: string) => {
     if (debounceTimer.current) clearTimeout(debounceTimer.current);
-    
     if (!query.trim() || query.trim().length < 2) {
       setLiveResults([]);
       setLiveLoading(false);
@@ -167,7 +164,6 @@ export default function BlogListing({ articles }: BlogListingProps) {
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
     if (!emailSub.trim()) return;
-    sfx.playChime();
     setIsSubscribed(true);
     if (typeof window !== 'undefined') {
       localStorage.setItem('shouvik_blog_sub_email', emailSub.trim());
@@ -180,21 +176,18 @@ export default function BlogListing({ articles }: BlogListingProps) {
 
   return (
     <div className="w-full">
-      
       {/* 1. FEATURED COVER STORY */}
       {featuredArticle && !searchTerm && (
         <FeaturedArticleHero article={featuredArticle} />
       )}
 
       <div className="max-w-7xl mx-auto px-6 py-8 relative z-10">
-        
         {/* 2. SEARCH HUD — PREMIUM INTERNET-CONNECTED SEARCH */}
         <div className="relative mb-10 group">
           {/* Glowing background ring */}
           <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 via-secondary/10 to-accent/20 rounded-3xl blur-lg opacity-0 group-focus-within:opacity-100 transition-all duration-500" />
 
           <div className="relative flex flex-col gap-5 p-6 rounded-3xl bg-[#080514]/80 border border-white/8 backdrop-blur-xl">
-            
             {/* Search Row */}
             <div className="flex flex-col lg:flex-row gap-4 items-center">
               {/* Search Input */}
@@ -237,12 +230,9 @@ export default function BlogListing({ articles }: BlogListingProps) {
                     <button
                       key={cat}
                       onClick={() => {
-                        sfx.playClick();
                         setShowBookmarksOnly(false);
                         setActiveCategory(cat);
-                      }}
-                      onMouseEnter={() => sfx.playHover()}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-bold tracking-wider transition-all duration-300 cursor-pointer whitespace-nowrap ${
+                      }}                      className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-bold tracking-wider transition-all duration-300 cursor-pointer whitespace-nowrap ${
                         isActive 
                           ? 'bg-gradient-to-r from-primary to-secondary text-white shadow-[0_0_12px_rgba(255,0,127,0.35)]' 
                           : 'bg-white/5 border border-white/8 text-gray-400 hover:text-white hover:bg-white/10'
@@ -254,11 +244,8 @@ export default function BlogListing({ articles }: BlogListingProps) {
                 })}
                 <button
                   onClick={() => {
-                    sfx.playClick();
                     setShowBookmarksOnly(!showBookmarksOnly);
-                  }}
-                  onMouseEnter={() => sfx.playHover()}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-bold tracking-wider transition-all duration-300 cursor-pointer flex items-center gap-1.5 ${
+                  }}                  className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-bold tracking-wider transition-all duration-300 cursor-pointer flex items-center gap-1.5 ${
                     showBookmarksOnly 
                       ? 'bg-primary text-white shadow-[0_0_12px_rgba(255,0,127,0.4)]' 
                       : 'bg-white/5 border border-white/8 text-gray-400 hover:text-white hover:bg-white/10'
@@ -279,11 +266,8 @@ export default function BlogListing({ articles }: BlogListingProps) {
                 <button
                   key={tag}
                   onClick={() => {
-                    sfx.playClick();
                     handleSearchChange(tag.replace('#', ''));
-                  }}
-                  onMouseEnter={() => sfx.playHover()}
-                  className="px-2.5 py-1 rounded-lg bg-white/4 hover:bg-primary/12 border border-white/6 hover:border-primary/25 text-[11px] font-mono text-gray-400 hover:text-primary transition-all cursor-pointer"
+                  }}                  className="px-2.5 py-1 rounded-lg bg-white/4 hover:bg-primary/12 border border-white/6 hover:border-primary/25 text-[11px] font-mono text-gray-400 hover:text-primary transition-all cursor-pointer"
                 >
                   {tag}
                 </button>
@@ -294,7 +278,6 @@ export default function BlogListing({ articles }: BlogListingProps) {
 
         {/* 3. MAIN CONTENT LAYOUT */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
           {/* Main Articles Column */}
           <div className="lg:col-span-8 flex flex-col gap-10">
 
@@ -351,9 +334,7 @@ export default function BlogListing({ articles }: BlogListingProps) {
                           key={result.id}
                           href={result.url}
                           target="_blank"
-                          rel="noreferrer noopener"
-                          onClick={() => sfx.playClick()}
-                          initial={{ opacity: 0, x: -8 }}
+                          rel="noreferrer noopener"                          initial={{ opacity: 0, x: -8 }}
                           animate={{ opacity: 1, x: 0 }}
                           className="flex gap-3 p-4 rounded-2xl bg-[#080514]/60 border border-white/6 hover:border-emerald-500/30 hover:bg-emerald-500/5 transition-all duration-300 group cursor-pointer"
                         >
@@ -426,7 +407,6 @@ export default function BlogListing({ articles }: BlogListingProps) {
                   {(searchTerm || showBookmarksOnly) && (
                     <button
                       onClick={() => {
-                        sfx.playClick();
                         clearSearch();
                         setShowBookmarksOnly(false);
                         setActiveCategory("All");
@@ -462,7 +442,6 @@ export default function BlogListing({ articles }: BlogListingProps) {
                 <button
                   disabled={currentPage === 1}
                   onClick={() => {
-                    sfx.playClick();
                     setCurrentPage(p => Math.max(1, p - 1));
                     window.scrollTo({ top: 400, behavior: 'smooth' });
                   }}
@@ -476,7 +455,6 @@ export default function BlogListing({ articles }: BlogListingProps) {
                 <button
                   disabled={currentPage === totalPages}
                   onClick={() => {
-                    sfx.playClick();
                     setCurrentPage(p => Math.min(totalPages, p + 1));
                     window.scrollTo({ top: 400, behavior: 'smooth' });
                   }}
@@ -490,7 +468,6 @@ export default function BlogListing({ articles }: BlogListingProps) {
 
           {/* SIDEBAR */}
           <div className="lg:col-span-4 flex flex-col gap-6 lg:sticky lg:top-28">
-            
             {/* Newsletter Box */}
             <GlassCard className="p-6 bg-[#0b0814]/50 border-white/5 rounded-3xl relative overflow-hidden">
               <div className="absolute -top-12 -right-12 w-32 h-32 bg-primary/8 rounded-full blur-2xl pointer-events-none" />

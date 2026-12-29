@@ -210,6 +210,39 @@ export const youtubeChannels = [
 
 export const projectsList = [
   {
+    title: "Sealednotes",
+    description: "A minimalist, zero-knowledge, end-to-end encrypted note and file sharing web app powered by SolidJS, HonoJS, and Cloudflare Pages + KV. Encrypts content locally in the browser using AES-256-GCM & PBKDF2 (SHA-256) with keys stored solely in the URL hash fragment — featuring password protection, auto-expiration (TTL), delete-after-reading self-destruct, client-side QR codes, built-in /docs, 16+ languages, and full SEO/LLM discovery.",
+    techStack: ["SolidJS", "TypeScript", "HonoJS", "UnoCSS", "AES-256-GCM", "PBKDF2", "Cloudflare Pages", "Cloudflare KV", "Vitest", "Playwright"],
+    imageUrl: "/assets/sealednotes.png",
+    demoUrl: "https://sealednotes.pages.dev",
+    githubUrl: "https://github.com/Shouvikdasprojects/sealednotes",
+    featured: true,
+    details: {
+      tagline: "Zero-Knowledge, End-to-End Encrypted Notes & Files on Cloudflare Pages + KV.",
+      overview: "Sealednotes is an open-source (dual MIT / Apache-2.0) private note and file sharing platform built as a pnpm monorepo with SolidJS, HonoJS, UnoCSS, and Cloudflare Pages + KV. All encryption and decryption happen strictly inside the user's browser via the Web Crypto API (AES-256-GCM with keys derived using PBKDF2 SHA-256). Decryption keys live only in the URL hash fragment (#...), which browsers never transmit to the server.",
+      features: [
+        { title: "Client-Side AES-256-GCM Encryption", desc: "Generates a random 32-byte base key in the browser and derives a 256-bit master key via PBKDF2 (SHA-256, 100,000 iterations) before upload." },
+        { title: "Zero-Knowledge URL Hash Fragments", desc: "Stores encryption keys and flags (#pw:dar:<key>) exclusively in the URL hash fragment so the server never sees plaintext or decryption keys." },
+        { title: "True Auto-Deletion & Self-Destruct", desc: "Uses Cloudflare KV native expirationTtl (1h, 1d, 1w, 1m) for automatic purging, plus instant key & metadata deletion on read-once notes." },
+        { title: "Encrypted File Attachments & ZIP Download", desc: "Bundles note text and multiple attached files into CBOR binary payloads; recipients can download files individually or together as a ZIP." },
+        { title: "Client-Side QR Code Sharing", desc: "Renders scannable QR codes entirely in the browser with dark/light styling and PNG, SVG, and SVG-copy export options." },
+        { title: "Built-In /docs & Full SEO / AI Discovery", desc: "Ships with integrated documentation (/docs, /docs/security, /docs/deletion, /docs/cli, /docs/faq), 16+ languages, llms.txt, llms-full.txt, sitemap.xml, and JSON-LD." }
+      ],
+      techStack: {
+        frontend: ["SolidJS", "Solid Router", "UnoCSS", "Kobalte", "Vite 6", "16+ Locales (i18n)"],
+        backend: ["HonoJS", "Unstorage", "Zod", "bcryptjs", "Node.js & Cloudflare Workers"],
+        apis: ["Web Crypto API (AES-256-GCM / PBKDF2)", "CBOR Serialization", "QR Generator (uqr)"],
+        media: ["Multi-File Attachments", "JSZip Download", "PNG/SVG QR Export"],
+        deployment: ["Cloudflare Pages", "Cloudflare KV (expirationTtl)", "GitHub Actions CI & Playwright E2E", "SEO / llms.txt / JSON-LD"]
+      },
+      achievements: [
+        "Shipped a full-stack zero-knowledge E2EE platform with 156 passing unit/integration tests and Playwright E2E coverage running free on Cloudflare Pages + KV.",
+        "Built a custom obsidian/glass UI with inline SVG brand mark, sticky frosted header, integrated 5-section /docs portal, and dual MIT / Apache-2.0 licensing.",
+        "Configured full search engine and AI assistant discoverability via robots.txt, sitemap.xml, llms.txt, llms-full.txt, and Schema.org WebApplication JSON-LD while blocking private note routes."
+      ]
+    }
+  },
+  {
     title: "OverAnime",
     description: "A fast, cinematic, touch-friendly Anime, Manga, Manhwa, Manhua, Light Novel, Character, Cast, Schedule & News discovery web app powered 100% by the AniList GraphQL API. Features clean name-only URLs, local browser auth & watchlist tracker, official Muse India / Ani-One Hindi dub auto-sync via GitHub Actions, synced OP/ED player, Liquid Glass skeletons, animated 404 poster wall, and full SEO/GEO discovery (llms.txt, sitemap.xml, JSON-LD) — deployed on GitHub Pages with zero backend.",
     techStack: ["React 19", "TypeScript", "Vite 8", "Tailwind CSS v4", "AniList GraphQL", "GitHub Actions", "GitHub Pages", "SEO & JSON-LD"],

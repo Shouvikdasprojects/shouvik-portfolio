@@ -2,9 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import confetti from 'canvas-confetti';
-import { sfx } from '@/lib/soundEffects';
-
+import confetti from 'canvas-confetti';
 interface GlowButtonProps {
   children: React.ReactNode;
   onClick?: (e: React.MouseEvent) => void;
@@ -30,12 +28,8 @@ export default function GlowButton({
   type = 'button',
   confettiBurst = true
 }: GlowButtonProps) {
-  
   const handleClick = (e: React.MouseEvent) => {
     if (disabled) return;
-    
-    sfx.playClick();
-
     // Celebrative confetti burst if enabled
     if (confettiBurst) {
       confetti({
@@ -52,8 +46,7 @@ export default function GlowButton({
 
   const handleMouseEnter = () => {
     if (!disabled) {
-      sfx.playHover();
-    }
+      }
   };
 
   const innerContent = (

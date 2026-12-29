@@ -1,9 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { Volume2, Play, Pause, Square, Sparkles, FastForward } from 'lucide-react';
-import { sfx } from '@/lib/soundEffects';
-
+import { Volume2, Play, Pause, Square, Sparkles, FastForward } from 'lucide-react';
 interface AudioArticlePlayerProps {
   title: string;
   content: string;
@@ -37,7 +35,6 @@ export default function AudioArticlePlayer({ title, content }: AudioArticlePlaye
   if (!supported) return null;
 
   const handlePlay = () => {
-    sfx.playClick();
     if (typeof window === 'undefined') return;
 
     if (isPaused) {
@@ -75,8 +72,7 @@ export default function AudioArticlePlayer({ title, content }: AudioArticlePlaye
       setIsPlaying(false);
       setIsPaused(false);
       setProgress(100);
-      sfx.playChime();
-    };
+      };
 
     utterance.onerror = () => {
       setIsPlaying(false);
@@ -88,7 +84,6 @@ export default function AudioArticlePlayer({ title, content }: AudioArticlePlaye
   };
 
   const handlePause = () => {
-    sfx.playClick();
     if (typeof window !== 'undefined') {
       window.speechSynthesis.pause();
       setIsPlaying(false);
@@ -97,7 +92,6 @@ export default function AudioArticlePlayer({ title, content }: AudioArticlePlaye
   };
 
   const handleStop = () => {
-    sfx.playClick();
     if (typeof window !== 'undefined') {
       window.speechSynthesis.cancel();
       setIsPlaying(false);
@@ -107,7 +101,6 @@ export default function AudioArticlePlayer({ title, content }: AudioArticlePlaye
   };
 
   const cyclePlaybackRate = () => {
-    sfx.playHover();
     const rates = [1, 1.25, 1.5];
     const nextRate = rates[(rates.indexOf(playbackRate) + 1) % rates.length];
     setPlaybackRate(nextRate);

@@ -3,9 +3,7 @@
 import { Article } from '@/lib/db';
 import Link from 'next/link';
 import SafeImage from '@/components/ui/SafeImage';
-import { Calendar, Clock, Bookmark, ArrowRight, Sparkles, Flame } from 'lucide-react';
-import { sfx } from '@/lib/soundEffects';
-import { isArticleSaved, toggleArticleSaved } from '@/lib/bookmarkStore';
+import { Calendar, Clock, Bookmark, ArrowRight, Sparkles, Flame } from 'lucide-react';import { isArticleSaved, toggleArticleSaved } from '@/lib/bookmarkStore';
 import { useState, useEffect } from 'react';
 
 interface FeaturedArticleHeroProps {
@@ -30,7 +28,6 @@ export default function FeaturedArticleHero({ article }: FeaturedArticleHeroProp
   const handleBookmarkToggle = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    sfx.playClick();
     const nextState = toggleArticleSaved(article.slug);
     setSaved(nextState);
   };
@@ -38,16 +35,13 @@ export default function FeaturedArticleHero({ article }: FeaturedArticleHeroProp
   return (
     <div className="max-w-7xl mx-auto px-6 mb-16 relative z-10">
       <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#0c0818] via-[#090614] to-[#120a22] border border-primary/25 p-6 sm:p-10 lg:p-12 shadow-[0_0_60px_rgba(255,0,127,0.12)] group">
-        
         {/* Glow corner elements */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-secondary/10 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
-          
           {/* Left Column: Cover Story Info (7 cols) */}
           <div className="lg:col-span-7 flex flex-col gap-5 text-left">
-            
             {/* Badges Row */}
             <div className="flex flex-wrap items-center gap-3">
               <span className="px-3 py-1 rounded-full bg-primary/20 border border-primary/40 text-primary text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase flex items-center gap-1.5 shadow-[0_0_12px_rgba(255,0,127,0.3)]">
@@ -62,7 +56,7 @@ export default function FeaturedArticleHero({ article }: FeaturedArticleHeroProp
             </div>
 
             {/* Title */}
-            <Link href={`/articles/${article.slug}`} onClick={() => sfx.playWarp()}>
+            <Link href={`/articles/${article.slug}`}>
               <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] font-black text-white leading-[1.18] tracking-tight group-hover:text-primary transition-colors">
                 {article.title}
               </h2>
@@ -75,7 +69,6 @@ export default function FeaturedArticleHero({ article }: FeaturedArticleHeroProp
 
             {/* Author and Action Row */}
             <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
-              
               {/* Author Pill */}
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full overflow-hidden border border-primary/40 p-0.5 bg-slate-900 shrink-0">
@@ -111,9 +104,7 @@ export default function FeaturedArticleHero({ article }: FeaturedArticleHeroProp
                 </button>
 
                 <Link
-                  href={`/articles/${article.slug}`}
-                  onClick={() => sfx.playWarp()}
-                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary to-secondary hover:brightness-110 text-white font-mono font-bold text-xs tracking-wider flex items-center gap-2 shadow-[0_0_20px_rgba(255,0,127,0.35)] transition-all cursor-pointer"
+                  href={`/articles/${article.slug}`}                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary to-secondary hover:brightness-110 text-white font-mono font-bold text-xs tracking-wider flex items-center gap-2 shadow-[0_0_20px_rgba(255,0,127,0.35)] transition-all cursor-pointer"
                 >
                   READ DEEP DIVE <ArrowRight size={14} />
                 </Link>
@@ -123,7 +114,7 @@ export default function FeaturedArticleHero({ article }: FeaturedArticleHeroProp
 
           {/* Right Column: Cinematic Image Card (5 cols) */}
           <div className="lg:col-span-5 relative w-full h-64 sm:h-80 lg:h-96 rounded-2xl overflow-hidden border border-white/10 group-hover:border-primary/40 transition-all shadow-2xl">
-            <Link href={`/articles/${article.slug}`} onClick={() => sfx.playWarp()}>
+            <Link href={`/articles/${article.slug}`}>
               <SafeImage
                 src={article.image}
                 alt={article.title}

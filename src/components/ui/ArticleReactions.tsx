@@ -1,9 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import confetti from 'canvas-confetti';
-import { sfx } from '@/lib/soundEffects';
-import { Sparkles, MessageSquareHeart } from 'lucide-react';
+import confetti from 'canvas-confetti';import { Sparkles, MessageSquareHeart } from 'lucide-react';
 
 interface ArticleReactionsProps {
   slug: string;
@@ -40,8 +38,6 @@ export default function ArticleReactions({ slug }: ArticleReactionsProps) {
 
   const handleReact = (id: string, burstColors: string[]) => {
     if (userReacted[id]) return;
-
-    sfx.playChime();
 
     // Trigger colorful confetti burst
     confetti({
@@ -84,9 +80,7 @@ export default function ArticleReactions({ slug }: ArticleReactionsProps) {
           return (
             <button
               key={r.id}
-              onClick={() => handleReact(r.id, r.burst)}
-              onMouseEnter={() => sfx.playHover()}
-              className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl font-mono text-xs font-bold transition-all duration-300 cursor-pointer border ${
+              onClick={() => handleReact(r.id, r.burst)}              className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl font-mono text-xs font-bold transition-all duration-300 cursor-pointer border ${
                 isClicked
                   ? 'bg-primary/20 border-primary text-white shadow-[0_0_20px_rgba(255,0,127,0.35)] scale-105'
                   : 'bg-white/5 border-white/10 text-gray-300 hover:text-white hover:bg-white/10 hover:border-white/20'

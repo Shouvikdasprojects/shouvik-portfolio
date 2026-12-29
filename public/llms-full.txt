@@ -20,19 +20,27 @@ Shouvik Das is an India-based UI/UX Architect, Full-Stack Developer, and digital
 - Cloud & Hosting: Cloudflare Workers (OpenNext), Cloudflare Pages, Vercel, Render Free Tier
 - Design & Media: UI/UX Architecture, Figma, DaVinci Resolve, Adobe Premiere, Photoshop, YouTube SEO
 
-## Shipped Projects (7)
-1. **CodeWA v1.0.1** — https://shouvikdasportfolio.qzz.io/projects/codewa-v101
+## Shipped Projects (9)
+1. **Sealednotes** — https://shouvikdasportfolio.qzz.io/projects/sealednotes
+   - Live Site: https://sealednotes.pages.dev
+   - GitHub: https://github.com/Shouvikdasprojects/sealednotes
+   - Description: Zero-knowledge, end-to-end encrypted note and file sharing web app (SolidJS, HonoJS, AES-256-GCM, PBKDF2 SHA-256, Cloudflare Pages + KV). Features password protection, native TTL expiration, self-destruct after reading, client-side QR codes, integrated /docs portal, and 16+ languages.
+2. **OverAnime** — https://shouvikdasportfolio.qzz.io/projects/overanime
+   - Live Site: https://shouvikdasprojects.github.io/overanime/
+   - GitHub: https://github.com/Shouvikdasprojects/overanime
+   - Description: 100% AniList GraphQL-powered anime, manga, character, cast, schedule & news discovery platform deployed on GitHub Pages with zero backend.
+3. **CodeWA v1.0.1** — https://shouvikdasportfolio.qzz.io/projects/codewa-v101
    - Live Site: https://codewa-website.pages.dev
    - GitHub: https://github.com/Shouvikdasprojects/CodeWA
    - Description: Self-hosted, MIT-licensed WhatsApp API Gateway built with NestJS 11, React 19, Baileys 7.2.4, and Neon PostgreSQL. Ships with 208 REST endpoints, 15-locale dashboard, anti-ban pacing & typing guardrails, HMAC webhooks, 12 sandboxed plugins, and n8n community nodes.
-2. **7MEDIA** — https://shouvikdasportfolio.qzz.io/projects/7media
+4. **7MEDIA** — https://shouvikdasportfolio.qzz.io/projects/7media
    - Live Site: https://7media.pages.dev
    - Description: Entertainment platform built with Next.js 15, React 19, PostgreSQL (Neon), Drizzle ORM, Better-Auth 2FA, Cloudflare Edge caching, AniList GraphQL, and TMDB API.
-3. **Otaku Insider** — https://shouvikdasportfolio.qzz.io/projects/otaku-insider
-4. **AniSpectra** — https://shouvikdasportfolio.qzz.io/projects/anispectra
-5. **ANI Media Online** — https://shouvikdasportfolio.qzz.io/projects/ani-media-online
-6. **Anime Nation India** — https://shouvikdasportfolio.qzz.io/projects/anime-nation-india
-7. **AniOtakuMedia** — https://shouvikdasportfolio.qzz.io/projects/aniotakumedia
+5. **Otaku Insider** — https://shouvikdasportfolio.qzz.io/projects/otaku-insider
+6. **AniSpectra** — https://shouvikdasportfolio.qzz.io/projects/anispectra
+7. **ANI Media Online** — https://shouvikdasportfolio.qzz.io/projects/ani-media-online
+8. **Anime Nation India** — https://shouvikdasportfolio.qzz.io/projects/anime-nation-india
+9. **AniOtakuMedia** — https://shouvikdasportfolio.qzz.io/projects/aniotakumedia
 
 ## Verified Social & Channel Directory
 - 8 unique social profiles (Personal Instagram, Anime Nation India Instagram [25K+ Instagram followers], Personal Facebook, Personal Vlogging FB Page, Anime Nation India FB Page, Shouvik Das Canvas FB Page, Twitter/X @shouvikdas155, GitHub @Shouvikdasprojects).
