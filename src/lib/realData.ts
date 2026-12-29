@@ -210,6 +210,38 @@ export const youtubeChannels = [
 
 export const projectsList = [
   {
+    title: "OverAnime",
+    description: "A fast, cinematic, touch-friendly Anime, Manga, Manhwa, Manhua, Light Novel, Character, Cast, Schedule & News discovery web app powered 100% by the AniList GraphQL API. Features clean name-only URLs, local browser auth & watchlist tracker, official Muse India / Ani-One Hindi dub auto-sync via GitHub Actions, synced OP/ED player, Liquid Glass skeletons, animated 404 poster wall, and full SEO/GEO discovery (llms.txt, sitemap.xml, JSON-LD) — deployed on GitHub Pages with zero backend.",
+    techStack: ["React 19", "TypeScript", "Vite 8", "Tailwind CSS v4", "AniList GraphQL", "GitHub Actions", "GitHub Pages", "SEO & JSON-LD"],
+    imageUrl: "/assets/overanime.svg",
+    demoUrl: "https://shouvikdasprojects.github.io/overanime/",
+    githubUrl: "https://github.com/Shouvikdasprojects/overanime",
+    featured: true,
+    details: {
+      tagline: "100% AniList-Powered Anime, Manga, Characters, Schedule & News Discovery on GitHub Pages.",
+      overview: "OverAnime is an open-source, MIT-licensed, zero-backend anime and manga discovery platform built with React 19, TypeScript, Vite 8, and Tailwind CSS v4. It connects directly to the AniList GraphQL API with smart query batching and persistent browser caching, delivers clean name-only URLs without numeric IDs, supports local browser-based profile login/logout and library backup, auto-syncs official Muse India / Ani-One Asia Hindi dubs via GitHub Actions RSS workflows, and ships with complete SEO and AI-search discovery (llms.txt, robots.txt, sitemap.xml, Schema.org JSON-LD).",
+      features: [
+        { title: "100% AniList GraphQL API (Batched & Cached)", desc: "Combines homepage sections into single GraphQL requests with memory + localStorage caching, in-flight deduplication, and HTTP 429 retry logic." },
+        { title: "Clean Name-Only URLs & SPA Routing", desc: "Readable slugs for anime, manga, characters, cast/staff, and news articles using BrowserRouter + GitHub Pages 404 redirect support." },
+        { title: "Full Character, Cast & Relations Explorer", desc: "Dedicated Character and Voice Actor profiles with spoiler toggles, multi-language voice cast, and categorized Relations & Watch Order tabs with Released/Airing/Upcoming badges." },
+        { title: "Official Hindi Dub Auto-Sync Workflow", desc: "Scheduled GitHub Actions workflow scans Muse India, Ani-One India, Muse Asia & Ani-One Asia RSS feeds every 6 hours for seamless autoplay Hindi dub embeds." },
+        { title: "Local Browser Auth, Tracker & JSON Backup", desc: "Multiple SHA-256 hashed local profiles with private watchlists, status tracking, +1 progress counters, favorites, and export/import JSON backup." },
+        { title: "Liquid Glass UI, Animated 404 & Full SEO/AI", desc: "GPU-accelerated liquid glass shimmer skeletons, lazy route splitting (17 kB gzip main bundle), floating 404 anime poster wall, llms.txt, sitemap.xml, and dynamic JSON-LD." }
+      ],
+      techStack: {
+        frontend: ["React 19", "TypeScript", "Vite 8", "React Router 7", "Tailwind CSS v4", "Lucide React"],
+        apis: ["AniList GraphQL API", "Official YouTube RSS Feeds", "AnimeThemes API (On-Demand)"],
+        media: ["YouTube Autoplay Embeds", "Local Browser HTML5 Video Player", "Synced OP/ED Audio & Video Player"],
+        deployment: ["GitHub Pages", "GitHub Actions CI/CD", "Scheduled Auto-Sync Cron", "SEO / Schema.org / llms.txt"]
+      },
+      achievements: [
+        "Built a zero-backend static platform capable of handling high concurrent traffic on GitHub Pages CDN with a ~17 kB gzipped main bundle and route-level code splitting.",
+        "Implemented clean name-only slug resolution with persistent slug→ID caching, full Schema.org JSON-LD (WebSite, TVSeries, TVEpisode, Book, Person, NewsArticle), and OpenAI/AI crawler discovery via llms.txt.",
+        "Automated official free Hindi-dubbed anime discovery via GitHub Actions scheduled RSS workflows across Muse India, Ani-One India, Muse Asia, and Ani-One Asia."
+      ]
+    }
+  },
+  {
     title: "CodeWA v1.0.1",
     description: "A modern self-hosted WhatsApp API Gateway engineered with NestJS 11, React 19, and a low-RAM Baileys 7.2.4 engine (~30–80 MB/session). Ships with 208 REST endpoints, 15-locale frosted dashboard, built-in anti-ban guardrails, HMAC-SHA256 webhooks, 12 sandboxed plugins, and n8n community nodes — Render Free Tier & Neon PostgreSQL ready with zero Docker required.",
     techStack: ["NestJS 11", "TypeScript 6", "React 19", "Baileys 7.2.4", "PostgreSQL (Neon)", "Socket.IO", "n8n", "Render", "Cloudflare Pages", "Tailwind CSS v4"],
