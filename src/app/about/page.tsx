@@ -10,7 +10,7 @@ import { Mail, Compass, Star, Camera, Film, Palette, MapPin } from 'lucide-react
 import { Suspense } from 'react';
 import TiltCard from '@/components/ui/AboutTiltCardWrapper';
 
-export const revalidate = 60; // Cache for 60 seconds (ISR) to fix slow page loads
+export const revalidate = 3600; // Cache for 1 hour (ISR) to conserve Supabase free egress quota
 
 export const metadata = {
   title: 'About Shouvik Das | Web3D Developer & UI/UX Designer',

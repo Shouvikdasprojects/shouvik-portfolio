@@ -5,7 +5,7 @@ import Footer from '@/components/Footer';
 import DevSyncButton from '@/components/ui/DevSyncButton';
 import { Metadata } from 'next';
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: 'Global Discoveries Blog',

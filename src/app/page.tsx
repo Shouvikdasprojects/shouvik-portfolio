@@ -27,7 +27,7 @@ import {
   Zap,
 } from 'lucide-react';
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 function toSlug(title: string): string {
   return title
