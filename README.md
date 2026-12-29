@@ -9,11 +9,23 @@
 A fast, responsive, **Obsidian Black Liquid Glass** personal portfolio built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS v4** — deploy-ready for both **Vercel** and **Cloudflare Workers (OpenNext)**.
 
 [![Live Site](https://img.shields.io/badge/Live-shouvikdasportfolio.qzz.io-06b6d4?style=for-the-badge&logo=vercel&logoColor=white)](https://shouvikdasportfolio.qzz.io)
+[![Vercel](https://img.shields.io/badge/Vercel-Live-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://shouvikdas-portfolio.vercel.app)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-Live-f38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://shouvik-portfolio.shouvikdaswork.workers.dev)
 [![Next.js](https://img.shields.io/badge/Next.js-16.2.6-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge)](./LICENSE)
 
 </div>
+
+---
+
+## 🌐 Live URLs
+
+| Platform | URL | Role |
+| :--- | :--- | :--- |
+| **Custom Domain** | [shouvikdasportfolio.qzz.io](https://shouvikdasportfolio.qzz.io) | Primary canonical domain |
+| **Vercel (Primary)** | [shouvikdas-portfolio.vercel.app](https://shouvikdas-portfolio.vercel.app) | Vercel production mirror |
+| **Vercel (Alias)** | [shouvikdasportfolio.vercel.app](https://shouvikdasportfolio.vercel.app) | Vercel alternate URL |
+| **Cloudflare Workers** | [shouvik-portfolio.shouvikdaswork.workers.dev](https://shouvik-portfolio.shouvikdaswork.workers.dev) | Edge deployment (OpenNext) |
 
 ---
 
