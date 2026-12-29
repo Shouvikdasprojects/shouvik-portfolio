@@ -703,7 +703,7 @@ export async function getSocialStats(): Promise<SocialStat[]> {
       
     if (error) {
       console.error("❌ Real Supabase getSocialStats Error:", error);
-      throw error;
+      return [];
     }
     
     if (!data || data.length === 0) return [];
@@ -730,7 +730,7 @@ export async function getSocialPosts(limit = 8): Promise<SocialPost[]> {
       
     if (error) {
       console.error("❌ Real Supabase getSocialPosts Error:", error);
-      throw error;
+      return [];
     }
     
     if (!data || data.length === 0) return [];
@@ -829,7 +829,7 @@ export async function getProjects(): Promise<Project[]> {
       
     if (error) {
       console.error("❌ Real Supabase getProjects Error:", error);
-      throw error;
+      return [];
     }
     
     if (!data || data.length === 0) return [];
